@@ -1,17 +1,113 @@
 # Titik Bogor
 
-Bogor Cafe Discovery & Check-In Platform: a Laravel API, a Flutter mobile app and an admin panel.
+Bogor cafe discovery and check-in platform: browse cafes on a map, check in with a GPS-verified visit, earn points and badges, climb the leaderboard and leave reviews.
 
-> Status: Milestone 0, foundation and setup. Full requirements are in [docs/brief.md](docs/brief.md).
+> **Status:** Milestone 0 (foundation) is complete. Next up: authentication. The full requirements, data model and roadmap are in [docs/brief.md](docs/brief.md).
 
-## Repository layout
+## Planned features
 
-| Folder | Purpose |
-|---|---|
-| `backend/` | Laravel API and Filament admin panel |
-| `mobile/` | Flutter app |
-| `docker/` | Local PostgreSQL + PostGIS |
-| `docs/` | Brief, ERD, API docs, decisions |
-| `.github/workflows/` | CI |
+- Browse, search and map the cafes of Bogor, grouped into four categories
+- Check-ins verified on the server against the cafe's location (PostGIS)
+- Points, badges and a leaderboard
+- Reviews, unlocked by a check-in
+- In-app notifications and announcements
+- Admin panel for managing cafes, users and announcements
 
-Setup instructions will be added as each part is built.
+## Architecture
+
+| Part | Technology | Folder |
+|---|---|---|
+| API | Laravel 13, PHP 8.3+, Sanctum token auth, base path `/api/v1` | `backend/` |
+| Database | PostgreSQL 17 + PostGIS 3.5 (Docker) | `docker/` |
+| Mobile app | Flutter (Android first), Riverpod, Dio | `mobile/` |
+| Admin panel | Filament (planned) | `backend/` |
+| CI | GitHub Actions | `.github/workflows/` |
+
+## Prerequisites
+
+- Git
+- PHP 8.3 or newer with these extensions enabled: `curl`, `fileinfo`, `intl`, `mbstring`, `openssl`, `pdo_pgsql`, `pgsql`, `zip`
+- Composer 2
+- Flutter (stable channel; CI uses 3.38.9) with the Android toolchain
+- Docker Desktop
+- An Android emulator or a physical Android phone with USB debugging
+
+## Setup
+
+### 1. Database
+
+```bash
+cd docker
+cp .env.example .env
+```
+
+Edit `docker/.env` and set a local `POSTGRES_PASSWORD`. Then start the database:
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+Wait until the container shows `healthy`. If port 5432 is already used on your machine, set `DB_PORT=5433` in `docker/.env` and use the same port in the backend `.env` below.
+
+### 2. Backend
+
+```bash
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+Edit `backend/.env` and set `DB_PASSWORD` to the password you chose in `docker/.env` (and `DB_PORT` if you changed it). Then:
+
+```bash
+php artisan migrate
+php artisan serve
+```
+
+Check that it works: `http://127.0.0.1:8000/api/v1/health` should return `{"data":{"status":"ok"}}`.
+
+### 3. Mobile app
+
+```bash
+cd mobile
+cp env/example.json env/dev.json
+flutter pub get
+flutter run --dart-define-from-file=env/dev.json
+```
+
+`env/dev.json` holds the API address and is not committed.
+
+- **Android emulator:** the default `http://10.0.2.2:8000/api/v1` works as is.
+- **Physical phone over USB:** forward the port with `adb reverse tcp:8000 tcp:8000` and set `API_BASE_URL` to `http://127.0.0.1:8000/api/v1`. Repeat the `adb reverse` command after reconnecting the phone.
+
+## Running the tests
+
+Create the test database once (tests never touch your dev data):
+
+```bash
+docker exec titik-bogor-db psql -U titik_bogor -d titik_bogor -c "CREATE DATABASE titik_bogor_testing;"
+```
+
+Backend (from `backend/`):
+
+```bash
+php artisan test
+php vendor/bin/pint --test
+```
+
+Mobile (from `mobile/`):
+
+```bash
+flutter analyze
+flutter test
+```
+
+The same checks run on every pull request through GitHub Actions.
+
+## Workflow
+
+- **Branches:** `main` is stable. Work happens on `feature/...`, `fix/...`, `chore/...` or `docs/...` branches and is merged through pull requests (squash and merge).
+- **Commits:** [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(checkin): validate radius with ST_DWithin`.
+- **Secrets:** never commit `.env` files. Templates live in `.env.example` and `env/example.json`.
