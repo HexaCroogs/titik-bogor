@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Logs and local data
+*.log
+*.sqlite
+*.dump
+/docker/**/data/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+mobile/env/dev.json
+
+# Firebase config (injected, never committed)
+google-services.json
+GoogleService-Info.plist
+
+# Raw datasets (the cleaned import is committed separately, once we decide it's public)
+*.xlsx
