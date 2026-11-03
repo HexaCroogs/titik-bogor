@@ -2,13 +2,14 @@
 
 namespace App\Http\Resources;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * The authenticated user's own account. Never use this for other people.
  *
- * @mixin \App\Models\User
+ * @mixin User
  */
 class MeResource extends JsonResource
 {
