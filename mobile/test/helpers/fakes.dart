@@ -35,10 +35,11 @@ class InMemoryTokenStorage implements TokenStorage {
 }
 
 class FakeAuthRepository extends Fake implements AuthRepository {
-  FakeAuthRepository({this.meError, this.loginError});
+  FakeAuthRepository({this.meError, this.loginError, this.registerError});
 
   final ApiError? meError;
   final ApiError? loginError;
+  final ApiError? registerError;
 
   @override
   Future<AppUser> fetchMe({bool handleExpiryLocally = false}) async {
@@ -49,6 +50,17 @@ class FakeAuthRepository extends Fake implements AuthRepository {
   @override
   Future<AppUser> login({required String email, required String password}) async {
     if (loginError != null) throw loginError!;
+    return testUser;
+  }
+
+  @override
+  Future<AppUser> register({
+    required String name,
+    required String username,
+    required String email,
+    required String password,
+  }) async {
+    if (registerError != null) throw registerError!;
     return testUser;
   }
 
