@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../auth/presentation/auth_controller.dart';
 
@@ -24,6 +25,12 @@ class HomeScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             Text('${user.totalPoints} points'),
             const SizedBox(height: 24),
+            FilledButton.tonal(
+              key: const Key('go-profile'),
+              onPressed: () => context.push('/profile'),
+              child: const Text('Profile'),
+            ),
+            const SizedBox(height: 12),
             FilledButton(
               key: const Key('logout'),
               onPressed: () => ref.read(authControllerProvider.notifier).logout(),

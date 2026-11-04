@@ -3,6 +3,7 @@ import 'package:titik_bogor/core/network/api_error.dart';
 import 'package:titik_bogor/core/storage/token_storage.dart';
 import 'package:titik_bogor/features/auth/data/app_user.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
+import 'package:titik_bogor/features/profile/data/profile_repository.dart';
 
 const testUser = AppUser(
   id: 1,
@@ -66,4 +67,39 @@ class FakeAuthRepository extends Fake implements AuthRepository {
 
   @override
   Future<void> logout() async {}
+}
+
+class FakeProfileRepository extends Fake implements ProfileRepository {
+  FakeProfileRepository({this.updateError, this.passwordError, this.deleteError});
+
+  final ApiError? updateError;
+  final ApiError? passwordError;
+  final ApiError? deleteError;
+
+  @override
+  Future<AppUser> updateProfile({required String name, required String username}) async {
+    if (updateError != null) throw updateError!;
+    return AppUser(
+      id: 1,
+      name: name,
+      username: username.toLowerCase(),
+      email: 'test@example.com',
+      role: 'user',
+      totalPoints: 0,
+      totalCheckins: 0,
+    );
+  }
+
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    if (passwordError != null) throw passwordError!;
+  }
+
+  @override
+  Future<void> deleteAccount({required String password}) async {
+    if (deleteError != null) throw deleteError!;
+  }
 }

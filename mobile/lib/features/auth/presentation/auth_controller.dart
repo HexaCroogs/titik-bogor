@@ -55,6 +55,18 @@ class AuthController extends AsyncNotifier<AppUser?> {
     await ref.read(authRepositoryProvider).logout();
     state = const AsyncData(null);
   }
+
+  /// Replaces the signed-in user, e.g. after editing the profile.
+  void updateUser(AppUser user) {
+    state = AsyncData(user);
+  }
+
+  /// Ends the session locally without calling the server
+  /// (used after the account was deleted).
+  Future<void> clearSession() async {
+    await ref.read(tokenStorageProvider).clear();
+    state = const AsyncData(null);
+  }
 }
 
 final authControllerProvider = AsyncNotifierProvider<AuthController, AppUser?>(
