@@ -1,0 +1,564 @@
+openapi: 3.0.3
+info:
+  title: 'Titik Bogor API'
+  description: 'REST API for the Titik Bogor cafe discovery and check-in app.'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost:8000'
+tags:
+  -
+    name: Authentication
+    description: ''
+  -
+    name: Health
+    description: ''
+  -
+    name: Profile
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'You can retrieve your token by visiting your dashboard and clicking <b>Generate API token</b>.'
+security:
+  -
+    default: []
+paths:
+  /api/v1/auth/register:
+    post:
+      summary: Register
+      operationId: register
+      description: 'Creates an account and signs the user in. Usernames and emails are stored in lowercase.'
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    token: 1|abcdef123456
+                    token_type: Bearer
+                    user:
+                      id: 1
+                      name: 'Muhammad Fauzan'
+                      username: fauzan_ngopi
+                      email: fauzan@example.com
+                      role: user
+                      total_points: 0
+                      total_checkins: 0
+                      created_at: '2026-11-03T10:00:00+00:00'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                        example: 1|abcdef123456
+                      token_type:
+                        type: string
+                        example: Bearer
+                      user:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: 'Muhammad Fauzan'
+                          username:
+                            type: string
+                            example: fauzan_ngopi
+                          email:
+                            type: string
+                            example: fauzan@example.com
+                          role:
+                            type: string
+                            example: user
+                          total_points:
+                            type: integer
+                            example: 0
+                          total_checkins:
+                            type: integer
+                            example: 0
+                          created_at:
+                            type: string
+                            example: '2026-11-03T10:00:00+00:00'
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The given data was invalid.'
+                  code: VALIDATION_FAILED
+                  errors:
+                    username:
+                      - 'The username has already been taken.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The given data was invalid.'
+                  code:
+                    type: string
+                    example: VALIDATION_FAILED
+                  errors:
+                    type: object
+                    properties:
+                      username:
+                        type: array
+                        example:
+                          - 'The username has already been taken.'
+                        items:
+                          type: string
+        429:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                  code: TOO_MANY_REQUESTS
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
+                  code:
+                    type: string
+                    example: TOO_MANY_REQUESTS
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: "The user's full name."
+                  example: 'Muhammad Fauzan'
+                username:
+                  type: string
+                  description: 'Lowercase letters, numbers and underscores, 3-20 characters.'
+                  example: fauzan_ngopi
+                email:
+                  type: string
+                  description: 'Must be unique.'
+                  example: fauzan@example.com
+                password:
+                  type: string
+                  description: 'At least 8 characters, with letters and numbers.'
+                  example: secret-pass-123
+                device_name:
+                  type: string
+                  description: 'A label for this device, shown with the token.'
+                  example: 'Pixel 8'
+                  nullable: true
+              required:
+                - name
+                - username
+                - email
+                - password
+      security: []
+  /api/v1/auth/login:
+    post:
+      summary: 'Log in'
+      operationId: logIn
+      description: 'Exchanges an email and password for an API token. Send the token as `Authorization: Bearer <token>`.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    token: 2|abcdef123456
+                    token_type: Bearer
+                    user:
+                      id: 1
+                      name: 'Muhammad Fauzan'
+                      username: fauzan_ngopi
+                      email: fauzan@example.com
+                      role: user
+                      total_points: 0
+                      total_checkins: 0
+                      created_at: '2026-11-03T10:00:00+00:00'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                        example: 2|abcdef123456
+                      token_type:
+                        type: string
+                        example: Bearer
+                      user:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: 'Muhammad Fauzan'
+                          username:
+                            type: string
+                            example: fauzan_ngopi
+                          email:
+                            type: string
+                            example: fauzan@example.com
+                          role:
+                            type: string
+                            example: user
+                          total_points:
+                            type: integer
+                            example: 0
+                          total_checkins:
+                            type: integer
+                            example: 0
+                          created_at:
+                            type: string
+                            example: '2026-11-03T10:00:00+00:00'
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The email or password is incorrect.'
+                  code: INVALID_CREDENTIALS
+                properties:
+                  message:
+                    type: string
+                    example: 'The email or password is incorrect.'
+                  code:
+                    type: string
+                    example: INVALID_CREDENTIALS
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'This account has been disabled.'
+                  code: ACCOUNT_DISABLED
+                properties:
+                  message:
+                    type: string
+                    example: 'This account has been disabled.'
+                  code:
+                    type: string
+                    example: ACCOUNT_DISABLED
+        429:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                  code: TOO_MANY_REQUESTS
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
+                  code:
+                    type: string
+                    example: TOO_MANY_REQUESTS
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: ''
+                  example: fauzan@example.com
+                password:
+                  type: string
+                  description: ''
+                  example: secret-pass-123
+                device_name:
+                  type: string
+                  description: 'A label for this device, shown with the token.'
+                  example: 'Pixel 8'
+                  nullable: true
+              required:
+                - email
+                - password
+      security: []
+  /api/v1/auth/logout:
+    post:
+      summary: 'Log out'
+      operationId: logOut
+      description: 'Revokes the token used for this request (this device only). Returns `204 No Content`.'
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                  code: UNAUTHENTICATED
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+                  code:
+                    type: string
+                    example: UNAUTHENTICATED
+      tags:
+        - Authentication
+  /api/v1/health:
+    get:
+      summary: 'Health check'
+      operationId: healthCheck
+      description: 'Returns `ok` while the API is running. Public, and safe to poll.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    status: ok
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                        example: ok
+      tags:
+        - Health
+      security: []
+  /api/v1/me:
+    get:
+      summary: 'Get my profile'
+      operationId: getMyProfile
+      description: "Returns the signed-in user's own account."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 1
+                    name: 'Muhammad Fauzan'
+                    username: fauzan_ngopi
+                    email: fauzan@example.com
+                    role: user
+                    total_points: 27
+                    total_checkins: 4
+                    created_at: '2026-11-03T10:00:00+00:00'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'Muhammad Fauzan'
+                      username:
+                        type: string
+                        example: fauzan_ngopi
+                      email:
+                        type: string
+                        example: fauzan@example.com
+                      role:
+                        type: string
+                        example: user
+                      total_points:
+                        type: integer
+                        example: 27
+                      total_checkins:
+                        type: integer
+                        example: 4
+                      created_at:
+                        type: string
+                        example: '2026-11-03T10:00:00+00:00'
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                  code: UNAUTHENTICATED
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+                  code:
+                    type: string
+                    example: UNAUTHENTICATED
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'This account has been disabled.'
+                  code: ACCOUNT_DISABLED
+                properties:
+                  message:
+                    type: string
+                    example: 'This account has been disabled.'
+                  code:
+                    type: string
+                    example: ACCOUNT_DISABLED
+      tags:
+        - Profile
+    delete:
+      summary: 'Delete my account'
+      operationId: deleteMyAccount
+      description: 'Permanently deletes the account and all of its tokens. Returns `204 No Content`.'
+      parameters: []
+      responses:
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The given data was invalid.'
+                  code: VALIDATION_FAILED
+                  errors:
+                    password:
+                      - 'The password is incorrect.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The given data was invalid.'
+                  code:
+                    type: string
+                    example: VALIDATION_FAILED
+                  errors:
+                    type: object
+                    properties:
+                      password:
+                        type: array
+                        example:
+                          - 'The password is incorrect.'
+                        items:
+                          type: string
+      tags:
+        - Profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  description: 'The current password, as confirmation.'
+                  example: secret-pass-123
+              required:
+                - password
+  /api/v1/me/password:
+    put:
+      summary: 'Change my password'
+      operationId: changeMyPassword
+      description: 'Signs out every other device; the device that made the request stays signed in. Returns `204 No Content`.'
+      parameters: []
+      responses:
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The given data was invalid.'
+                  code: VALIDATION_FAILED
+                  errors:
+                    current_password:
+                      - 'The password is incorrect.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The given data was invalid.'
+                  code:
+                    type: string
+                    example: VALIDATION_FAILED
+                  errors:
+                    type: object
+                    properties:
+                      current_password:
+                        type: array
+                        example:
+                          - 'The password is incorrect.'
+                        items:
+                          type: string
+        429:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                  code: TOO_MANY_REQUESTS
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
+                  code:
+                    type: string
+                    example: TOO_MANY_REQUESTS
+      tags:
+        - Profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                current_password:
+                  type: string
+                  description: ''
+                  example: secret-pass-123
+                password:
+                  type: string
+                  description: 'At least 8 characters, with letters and numbers, different from the current one.'
+                  example: brand-new-pass-1
+              required:
+                - current_password
+                - password
