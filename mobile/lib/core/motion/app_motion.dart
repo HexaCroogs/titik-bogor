@@ -13,5 +13,6 @@ abstract final class AppMotion {
   static const Duration press = Duration(milliseconds: 120);
   static const Duration slideTrack = Duration(milliseconds: 450);
   static const Duration pop = Duration(milliseconds: 550);
+  static const Duration countUp = Duration(milliseconds: 800);
   static const Duration splashMinimum = Duration(milliseconds: 1900);
 }

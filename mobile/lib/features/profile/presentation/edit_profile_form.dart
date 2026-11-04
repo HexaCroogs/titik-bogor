@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/network/api_error.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/validation/validators.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_text_field.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../data/profile_repository.dart';
 
@@ -53,7 +57,7 @@ class _EditProfileFormState extends ConsumerState<EditProfileForm> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Profile updated')),
+          const SnackBar(content: Text(AppStrings.profileSaved)),
         );
       }
     } on ApiError catch (e) {
@@ -71,46 +75,35 @@ class _EditProfileFormState extends ConsumerState<EditProfileForm> {
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 14,
         children: [
-          TextFormField(
+          AppTextField(
             key: const Key('profile-name'),
+            label: AppStrings.fullName,
             controller: _name,
             textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(
-              labelText: 'Name',
-              errorText: error?.fieldError('name'),
-            ),
+            errorText: error?.fieldError('name'),
             validator: requiredField,
           ),
-          const SizedBox(height: 16),
-          TextFormField(
+          AppTextField(
             key: const Key('profile-username'),
+            label: AppStrings.username,
+            helper: AppStrings.usernameHelper,
             controller: _username,
             autocorrect: false,
-            decoration: InputDecoration(
-              labelText: 'Username',
-              errorText: error?.fieldError('username'),
-            ),
+            errorText: error?.fieldError('username'),
             validator: requiredField,
           ),
-          if (error != null && error.fieldErrors.isEmpty) ...[
-            const SizedBox(height: 12),
+          if (error != null && error.fieldErrors.isEmpty)
             Text(
               error.message,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.red),
             ),
-          ],
-          const SizedBox(height: 16),
-          FilledButton(
+          AppButton(
             key: const Key('profile-save'),
-            onPressed: _saving ? null : _save,
-            child: _saving
-                ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Text('Save changes'),
+            label: AppStrings.save,
+            loading: _saving,
+            onPressed: _save,
           ),
         ],
       ),

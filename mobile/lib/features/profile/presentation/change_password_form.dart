@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/network/api_error.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/validation/validators.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_text_field.dart';
 import '../data/profile_repository.dart';
 
 class ChangePasswordForm extends ConsumerStatefulWidget {
@@ -45,9 +49,7 @@ class _ChangePasswordFormState extends ConsumerState<ChangePasswordForm> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Password changed. Your other devices were signed out.'),
-          ),
+          const SnackBar(content: Text(AppStrings.passwordChanged)),
         );
       }
     } on ApiError catch (e) {
@@ -65,47 +67,35 @@ class _ChangePasswordFormState extends ConsumerState<ChangePasswordForm> {
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 14,
         children: [
-          TextFormField(
+          AppTextField(
             key: const Key('current-password'),
+            label: AppStrings.currentPassword,
             controller: _current,
             obscureText: true,
-            decoration: InputDecoration(
-              labelText: 'Current password',
-              errorText: error?.fieldError('current_password'),
-            ),
+            errorText: error?.fieldError('current_password'),
             validator: requiredField,
           ),
-          const SizedBox(height: 16),
-          TextFormField(
+          AppTextField(
             key: const Key('new-password'),
+            label: AppStrings.newPassword,
+            helper: AppStrings.passwordHelper,
             controller: _new,
             obscureText: true,
-            decoration: InputDecoration(
-              labelText: 'New password',
-              helperText: 'At least 8 characters, with letters and numbers',
-              errorText: error?.fieldError('password'),
-            ),
+            errorText: error?.fieldError('password'),
             validator: passwordField,
           ),
-          if (error != null && error.fieldErrors.isEmpty) ...[
-            const SizedBox(height: 12),
+          if (error != null && error.fieldErrors.isEmpty)
             Text(
               error.message,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.red),
             ),
-          ],
-          const SizedBox(height: 16),
-          FilledButton(
+          AppButton(
             key: const Key('password-save'),
-            onPressed: _saving ? null : _save,
-            child: _saving
-                ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Text('Change password'),
+            label: AppStrings.changePassword,
+            loading: _saving,
+            onPressed: _save,
           ),
         ],
       ),

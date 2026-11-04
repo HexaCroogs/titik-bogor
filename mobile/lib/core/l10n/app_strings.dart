@@ -33,7 +33,6 @@ abstract final class AppStrings {
   static const registerButton = 'Daftar dan mulai';
   static const back = 'Kembali';
 
-
   // Onboarding
   static const next = 'Lanjut';
   static const start = 'Mulai';
@@ -47,4 +46,30 @@ abstract final class AppStrings {
   static const onb3Label = 'Peringkat';
   static const onb3Title = 'Kumpulkan poin dan badge';
   static const onb3Body = 'Naik peringkat dan buka badge dari setiap tempat yang kamu kunjungi.';
+
+  // Home
+  static String homeGreeting(String name) => 'Halo, $name';
+  static String homePoints(int points) => '$points poin';
+  static const homeComingSoon = 'Peta dan daftar tempat segera hadir.';
+
+  // Profile
+  static const profileTitle = 'Profil';
+  static const joined = 'Bergabung';
+  static const statPoints = 'Total poin';
+  static const statCheckins = 'Check-in';
+  static const tabEdit = 'Edit profil';
+  static const tabSecurity = 'Keamanan';
+  static const save = 'Simpan perubahan';
+  static const logout = 'Keluar';
+  static const profileSaved = 'Profil disimpan';
+  static const currentPassword = 'Password saat ini';
+  static const newPassword = 'Password baru';
+  static const changePassword = 'Ubah password';
+  static const passwordChanged = 'Password diubah. Perangkat lain telah dikeluarkan.';
+  static const deleteAccount = 'Hapus akun';
+  static const deleteTitle = 'Hapus akun?';
+  static const deleteBody =
+      'Akunmu dan seluruh datanya dihapus permanen dan tidak bisa dikembalikan. '
+      'Masukkan password untuk konfirmasi.';
+  static const cancel = 'Batal';
 }
