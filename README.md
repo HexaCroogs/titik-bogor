@@ -2,7 +2,7 @@
 
 Bogor cafe discovery and check-in platform: browse cafes on a map, check in with a GPS-verified visit, earn points and badges, climb the leaderboard and leave reviews.
 
-> **Status:** Milestone 0 (foundation) is complete. Next up: authentication. The full requirements, data model and roadmap are in [docs/brief.md](docs/brief.md).
+> **Status:** Milestones 0 (foundation) and 1 (authentication and accounts) are complete. Next up: cafe data and admin CRUD. The full requirements, data model and roadmap are in [docs/brief.md](docs/brief.md).
 
 ## Planned features
 
@@ -81,6 +81,26 @@ flutter run --dart-define-from-file=env/dev.json
 
 - **Android emulator:** the default `http://10.0.2.2:8000/api/v1` works as is.
 - **Physical phone over USB:** forward the port with `adb reverse tcp:8000 tcp:8000` and set `API_BASE_URL` to `http://127.0.0.1:8000/api/v1`. Repeat the `adb reverse` command after reconnecting the phone.
+
+## Creating an admin account
+
+Admins cannot register through the app. Create one from the backend folder; the password is asked interactively and is never stored in your shell history:
+
+```bash
+cd backend
+php artisan app:create-admin --name="Your Name" --username=your_username --email=you@example.com
+```
+
+## API documentation
+
+The API reference is generated with [Scribe](https://scribe.knuckles.wtf/laravel) from the comments in the controllers. To rebuild it after changing an endpoint:
+
+```bash
+cd backend
+php artisan scribe:generate
+```
+
+Open `backend/public/docs/index.html` in a browser. The OpenAPI spec is `backend/public/docs/openapi.yaml`.
 
 ## Running the tests
 

@@ -1,0 +1,339 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost:8000"
+        }
+    ],
+    "info": {
+        "name": "Titik Bogor API",
+        "_postman_id": "58e09721-7a38-4c80-aa37-3b3c60cc65c4",
+        "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "description": "",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/auth\/register",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/auth\/register"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Muhammad Fauzan\",\"username\":\"fauzan_ngopi\",\"email\":\"fauzan@example.com\",\"password\":\"secret-pass-123\",\"device_name\":\"Pixel 8\"}"
+                        },
+                        "description": "Creates an account and signs the user in. Usernames and emails are stored in lowercase.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\":{\"token\":\"1|abcdef123456\",\"token_type\":\"Bearer\",\"user\":{\"id\":1,\"name\":\"Muhammad Fauzan\",\"username\":\"fauzan_ngopi\",\"email\":\"fauzan@example.com\",\"role\":\"user\",\"total_points\":0,\"total_checkins\":0,\"created_at\":\"2026-11-03T10:00:00+00:00\"}}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"username\":[\"The username has already been taken.\"]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 429,
+                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Log in",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/auth\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/auth\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"fauzan@example.com\",\"password\":\"secret-pass-123\",\"device_name\":\"Pixel 8\"}"
+                        },
+                        "description": "Exchanges an email and password for an API token. Send the token as `Authorization: Bearer <token>`.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"token\":\"2|abcdef123456\",\"token_type\":\"Bearer\",\"user\":{\"id\":1,\"name\":\"Muhammad Fauzan\",\"username\":\"fauzan_ngopi\",\"email\":\"fauzan@example.com\",\"role\":\"user\",\"total_points\":0,\"total_checkins\":0,\"created_at\":\"2026-11-03T10:00:00+00:00\"}}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\"message\":\"The email or password is incorrect.\",\"code\":\"INVALID_CREDENTIALS\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\":\"This account has been disabled.\",\"code\":\"ACCOUNT_DISABLED\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 429,
+                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Log out",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/auth\/logout",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/auth\/logout"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Revokes the token used for this request (this device only). Returns `204 No Content`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\",\"code\":\"UNAUTHENTICATED\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Health",
+            "description": "",
+            "item": [
+                {
+                    "name": "Health check",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/health",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/health"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Returns `ok` while the API is running. Public, and safe to poll.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"status\":\"ok\"}}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Profile",
+            "description": "",
+            "item": [
+                {
+                    "name": "Get my profile",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Returns the signed-in user's own account."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":1,\"name\":\"Muhammad Fauzan\",\"username\":\"fauzan_ngopi\",\"email\":\"fauzan@example.com\",\"role\":\"user\",\"total_points\":27,\"total_checkins\":4,\"created_at\":\"2026-11-03T10:00:00+00:00\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\",\"code\":\"UNAUTHENTICATED\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\":\"This account has been disabled.\",\"code\":\"ACCOUNT_DISABLED\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Delete my account",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me"
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"password\":\"secret-pass-123\"}"
+                        },
+                        "description": "Permanently deletes the account and all of its tokens. Returns `204 No Content`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"password\":[\"The password is incorrect.\"]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Change my password",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me\/password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/password"
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"current_password\":\"secret-pass-123\",\"password\":\"brand-new-pass-1\"}"
+                        },
+                        "description": "Signs out every other device; the device that made the request stays signed in. Returns `204 No Content`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"current_password\":[\"The password is incorrect.\"]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 429,
+                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "key",
+                "type": "string"
+            }
+        ]
+    }
+}

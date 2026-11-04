@@ -13,8 +13,28 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * @group Authentication
+ */
 class AuthController extends Controller
 {
+    /**
+     * Register
+     *
+     * Creates an account and signs the user in. Usernames and emails are stored in lowercase.
+     *
+     * @unauthenticated
+     *
+     * @bodyParam name string required The user's full name. Example: Muhammad Fauzan
+     * @bodyParam username string required Lowercase letters, numbers and underscores, 3-20 characters. Example: fauzan_ngopi
+     * @bodyParam email string required Must be unique. Example: fauzan@example.com
+     * @bodyParam password string required At least 8 characters, with letters and numbers. Example: secret-pass-123
+     * @bodyParam device_name string A label for this device, shown with the token. Example: Pixel 8
+     *
+     * @response 201 {"data":{"token":"1|abcdef123456","token_type":"Bearer","user":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","role":"user","total_points":0,"total_checkins":0,"created_at":"2026-11-03T10:00:00+00:00"}}}
+     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"username":["The username has already been taken."]}}
+     * @response 429 {"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}
+     */
     public function register(RegisterRequest $request): JsonResponse
     {
         $user = User::create($request->safe()->only(['name', 'username', 'email', 'password']));
@@ -22,6 +42,22 @@ class AuthController extends Controller
         return $this->tokenResponse($user, $request->validated('device_name'), 201);
     }
 
+    /**
+     * Log in
+     *
+     * Exchanges an email and password for an API token. Send the token as `Authorization: Bearer <token>`.
+     *
+     * @unauthenticated
+     *
+     * @bodyParam email string required Example: fauzan@example.com
+     * @bodyParam password string required Example: secret-pass-123
+     * @bodyParam device_name string A label for this device, shown with the token. Example: Pixel 8
+     *
+     * @response 200 {"data":{"token":"2|abcdef123456","token_type":"Bearer","user":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","role":"user","total_points":0,"total_checkins":0,"created_at":"2026-11-03T10:00:00+00:00"}}}
+     * @response 401 {"message":"The email or password is incorrect.","code":"INVALID_CREDENTIALS"}
+     * @response 403 {"message":"This account has been disabled.","code":"ACCOUNT_DISABLED"}
+     * @response 429 {"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}
+     */
     public function login(LoginRequest $request): JsonResponse
     {
         $user = User::where('email', $request->validated('email'))->first();
@@ -38,6 +74,15 @@ class AuthController extends Controller
         return $this->tokenResponse($user, $request->validated('device_name'), 200);
     }
 
+    /**
+     * Log out
+     *
+     * Revokes the token used for this request (this device only). Returns `204 No Content`.
+     *
+     * @authenticated
+     *
+     * @response 401 {"message":"Unauthenticated.","code":"UNAUTHENTICATED"}
+     */
     public function logout(Request $request): Response
     {
         // Revokes only the token used for this request (this device).
