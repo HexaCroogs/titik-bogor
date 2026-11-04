@@ -2,8 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/network/api_error.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/validation/validators.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_header.dart';
+import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/bottom_action_bar.dart';
 import 'auth_controller.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
@@ -56,112 +62,92 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     final error = _error;
 
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
+      appBar: AppHeader(
+        title: AppStrings.registerTitle,
+        onBack: () => context.go('/login'),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
               child: Form(
                 key: _formKey,
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 14,
                   children: [
-                    Text(
-                      'Create your account',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 32),
-                    TextFormField(
+                    AppTextField(
                       key: const Key('name'),
+                      label: AppStrings.fullName,
+                      hint: AppStrings.fullNameHint,
                       controller: _name,
                       textInputAction: TextInputAction.next,
                       textCapitalization: TextCapitalization.words,
                       autofillHints: const [AutofillHints.name],
-                      decoration: InputDecoration(
-                        labelText: 'Name',
-                        errorText: error?.fieldError('name'),
-                      ),
+                      errorText: error?.fieldError('name'),
                       validator: requiredField,
                     ),
-                    const SizedBox(height: 16),
-                    TextFormField(
+                    AppTextField(
                       key: const Key('username'),
+                      label: AppStrings.username,
+                      hint: AppStrings.usernameHint,
+                      helper: AppStrings.usernameHelper,
                       controller: _username,
                       textInputAction: TextInputAction.next,
                       autocorrect: false,
                       autofillHints: const [AutofillHints.newUsername],
-                      decoration: InputDecoration(
-                        labelText: 'Username',
-                        helperText: 'Lowercase letters, numbers and underscores, 3-20 characters',
-                        errorText: error?.fieldError('username'),
-                      ),
+                      errorText: error?.fieldError('username'),
                       validator: requiredField,
                     ),
-                    const SizedBox(height: 16),
-                    TextFormField(
+                    AppTextField(
                       key: const Key('email'),
+                      label: AppStrings.email,
+                      hint: AppStrings.emailHint,
                       controller: _email,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
-                      decoration: InputDecoration(
-                        labelText: 'Email',
-                        errorText: error?.fieldError('email'),
-                      ),
+                      errorText: error?.fieldError('email'),
                       validator: requiredField,
                     ),
-                    const SizedBox(height: 16),
-                    TextFormField(
+                    AppTextField(
                       key: const Key('password'),
+                      label: AppStrings.password,
+                      hint: AppStrings.passwordHint,
+                      helper: AppStrings.passwordHelper,
                       controller: _password,
                       obscureText: true,
                       textInputAction: TextInputAction.done,
                       autofillHints: const [AutofillHints.newPassword],
-                      decoration: InputDecoration(
-                        labelText: 'Password',
-                        helperText: 'At least 8 characters, with letters and numbers',
-                        errorText: error?.fieldError('password'),
-                      ),
+                      errorText: error?.fieldError('password'),
                       validator: passwordField,
                       onFieldSubmitted: (_) => _submit(),
                     ),
-                    if (error != null && error.fieldErrors.isEmpty) ...[
-                      const SizedBox(height: 16),
+                    if (error != null && error.fieldErrors.isEmpty)
                       Text(
                         error.message,
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Theme.of(context).colorScheme.error),
+                        style: textTheme.bodyMedium?.copyWith(color: AppColors.red),
                       ),
-                    ],
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      key: const Key('submit'),
-                      onPressed: _submitting ? null : _submit,
-                      child: _submitting
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Sign up'),
-                    ),
-                    TextButton(
-                      key: const Key('go-login'),
-                      onPressed: _submitting ? null : () => context.go('/login'),
-                      child: const Text('I already have an account'),
-                    ),
                   ],
                 ),
               ),
             ),
           ),
-        ),
+          BottomActionBar(
+            child: AppButton(
+              key: const Key('submit'),
+              label: AppStrings.registerButton,
+              loading: _submitting,
+              onPressed: _submit,
+            ),
+          ),
+        ],
       ),
     );
   }

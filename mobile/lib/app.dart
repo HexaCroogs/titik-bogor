@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
+import 'core/theme/app_theme.dart';
 
 class TitikBogorApp extends ConsumerWidget {
   const TitikBogorApp({super.key});
@@ -11,10 +12,7 @@ class TitikBogorApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Titik Bogor',
       debugShowCheckedModeBanner: false,
-      // Placeholder theme; the real one comes from the Figma design.
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.brown),
-      ),
+      theme: AppTheme.light(),
       routerConfig: ref.watch(routerProvider),
     );
   }

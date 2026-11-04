@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/network/api_error.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/validation/validators.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_logo.dart';
+import '../../../core/widgets/app_text_field.dart';
 import 'auth_controller.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -49,84 +55,121 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     final error = _error;
 
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'Titik Bogor',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 32),
-                    TextFormField(
-                      key: const Key('email'),
-                      controller: _email,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: const [AutofillHints.email],
-                      decoration: InputDecoration(
-                        labelText: 'Email',
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const _Hero(),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 14,
+                    children: [
+                      Text(AppStrings.loginTitle, style: textTheme.titleMedium),
+                      AppTextField(
+                        key: const Key('email'),
+                        label: AppStrings.email,
+                        controller: _email,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        autofillHints: const [AutofillHints.email],
                         errorText: error?.fieldError('email'),
+                        validator: requiredField,
                       ),
-                      validator: requiredField,
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      key: const Key('password'),
-                      controller: _password,
-                      obscureText: true,
-                      textInputAction: TextInputAction.done,
-                      autofillHints: const [AutofillHints.password],
-                      decoration: InputDecoration(
-                        labelText: 'Password',
+                      AppTextField(
+                        key: const Key('password'),
+                        label: AppStrings.password,
+                        controller: _password,
+                        obscureText: true,
+                        textInputAction: TextInputAction.done,
+                        autofillHints: const [AutofillHints.password],
                         errorText: error?.fieldError('password'),
+                        validator: requiredField,
+                        onFieldSubmitted: (_) => _submit(),
                       ),
-                      validator: requiredField,
-                      onFieldSubmitted: (_) => _submit(),
-                    ),
-                    if (error != null && error.fieldErrors.isEmpty) ...[
-                      const SizedBox(height: 16),
-                      Text(
-                        error.message,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Theme.of(context).colorScheme.error),
+                      if (error != null && error.fieldErrors.isEmpty)
+                        Text(
+                          error.message,
+                          textAlign: TextAlign.center,
+                          style: textTheme.bodyMedium?.copyWith(color: AppColors.red),
+                        ),
+                      AppButton(
+                        key: const Key('submit'),
+                        label: AppStrings.loginButton,
+                        loading: _submitting,
+                        onPressed: _submit,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            AppStrings.noAccount,
+                            style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
+                          ),
+                          TextButton(
+                            key: const Key('go-register'),
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            onPressed: _submitting ? null : () => context.go('/register'),
+                            child: const Text(AppStrings.registerLink),
+                          ),
+                        ],
                       ),
                     ],
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      key: const Key('submit'),
-                      onPressed: _submitting ? null : _submit,
-                      child: _submitting
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Log in'),
-                    ),
-                    TextButton(
-                      key: const Key('go-register'),
-                      onPressed: _submitting ? null : () => context.go('/register'),
-                      child: const Text('Create an account'),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The dark intro block at the top of the login screen.
+class _Hero extends StatelessWidget {
+  const _Hero();
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [AppColors.heroTop, AppColors.heroBottom],
+        ),
+      ),
+      padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 24, 20, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10,
+        children: [
+          const AppLogo(color: AppColors.card),
+          Text(
+            AppStrings.loginEyebrow.toUpperCase(),
+            style: textTheme.labelSmall?.copyWith(color: AppColors.gold),
+          ),
+          Text(
+            AppStrings.tagline,
+            style: textTheme.headlineSmall?.copyWith(color: AppColors.card),
+          ),
+        ],
       ),
     );
   }

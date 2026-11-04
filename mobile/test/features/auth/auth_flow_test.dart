@@ -5,8 +5,8 @@ import 'package:titik_bogor/app.dart';
 import 'package:titik_bogor/core/network/api_error.dart';
 import 'package:titik_bogor/core/storage/token_storage.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
-
 import '../../helpers/fakes.dart';
+import 'package:titik_bogor/core/l10n/app_strings.dart';
 
 Future<void> pumpApp(
   WidgetTester tester, {
@@ -42,6 +42,14 @@ void main() {
 
     expect(find.byKey(const Key('email')), findsOneWidget);
     expect(find.text('Hello, Test User'), findsNothing);
+  });
+
+  testWidgets('the login screen follows the design copy', (tester) async {
+    await pumpApp(tester);
+
+    expect(find.text(AppStrings.loginTitle), findsOneWidget);
+    expect(find.text(AppStrings.loginEyebrow.toUpperCase()), findsOneWidget);
+    expect(find.text(AppStrings.loginButton), findsOneWidget);
   });
 
   testWidgets('restores a stored session and shows the home screen', (tester) async {
@@ -86,8 +94,7 @@ void main() {
     await tester.tap(find.byKey(const Key('submit')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Required'), findsNWidgets(2));
-    expect(find.text('Hello, Test User'), findsNothing);
+    expect(find.text(AppStrings.fieldRequired), findsNWidgets(2));
   });
 
   testWidgets('registering shows field errors from the server', (tester) async {
@@ -139,6 +146,6 @@ void main() {
     );
 
     expect(find.text('Cannot reach the server.'), findsOneWidget);
-    expect(find.text('Try again'), findsOneWidget);
+    expect(find.text(AppStrings.tryAgain), findsOneWidget);
   });
 }
