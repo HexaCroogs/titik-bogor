@@ -10,6 +10,7 @@ import '../../../core/validation/validators.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/rise_in.dart';
 import 'auth_controller.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -74,27 +75,39 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: 14,
                     children: [
-                      Text(AppStrings.loginTitle, style: textTheme.titleMedium),
-                      AppTextField(
-                        key: const Key('email'),
-                        label: AppStrings.email,
-                        controller: _email,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        autofillHints: const [AutofillHints.email],
-                        errorText: error?.fieldError('email'),
-                        validator: requiredField,
+                      RiseIn(
+                        key: const ValueKey('rise-title'),
+                        index: 0,
+                        child: Text(AppStrings.loginTitle, style: textTheme.titleMedium),
                       ),
-                      AppTextField(
-                        key: const Key('password'),
-                        label: AppStrings.password,
-                        controller: _password,
-                        obscureText: true,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const [AutofillHints.password],
-                        errorText: error?.fieldError('password'),
-                        validator: requiredField,
-                        onFieldSubmitted: (_) => _submit(),
+                      RiseIn(
+                        key: const ValueKey('rise-email'),
+                        index: 1,
+                        child: AppTextField(
+                          key: const Key('email'),
+                          label: AppStrings.email,
+                          controller: _email,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                          autofillHints: const [AutofillHints.email],
+                          errorText: error?.fieldError('email'),
+                          validator: requiredField,
+                        ),
+                      ),
+                      RiseIn(
+                        key: const ValueKey('rise-password'),
+                        index: 2,
+                        child: AppTextField(
+                          key: const Key('password'),
+                          label: AppStrings.password,
+                          controller: _password,
+                          obscureText: true,
+                          textInputAction: TextInputAction.done,
+                          autofillHints: const [AutofillHints.password],
+                          errorText: error?.fieldError('password'),
+                          validator: requiredField,
+                          onFieldSubmitted: (_) => _submit(),
+                        ),
                       ),
                       if (error != null && error.fieldErrors.isEmpty)
                         Text(
@@ -102,30 +115,38 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           textAlign: TextAlign.center,
                           style: textTheme.bodyMedium?.copyWith(color: AppColors.red),
                         ),
-                      AppButton(
-                        key: const Key('submit'),
-                        label: AppStrings.loginButton,
-                        loading: _submitting,
-                        onPressed: _submit,
+                      RiseIn(
+                        key: const ValueKey('rise-button'),
+                        index: 3,
+                        child: AppButton(
+                          key: const Key('submit'),
+                          label: AppStrings.loginButton,
+                          loading: _submitting,
+                          onPressed: _submit,
+                        ),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            AppStrings.noAccount,
-                            style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
-                          ),
-                          TextButton(
-                            key: const Key('go-register'),
-                            style: TextButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      RiseIn(
+                        key: const ValueKey('rise-register'),
+                        index: 4,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              AppStrings.noAccount,
+                              style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
                             ),
-                            onPressed: _submitting ? null : () => context.go('/register'),
-                            child: const Text(AppStrings.registerLink),
-                          ),
-                        ],
+                            TextButton(
+                              key: const Key('go-register'),
+                              style: TextButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                                minimumSize: Size.zero,
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              ),
+                              onPressed: _submitting ? null : () => context.push('/register'),
+                              child: const Text(AppStrings.registerLink),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

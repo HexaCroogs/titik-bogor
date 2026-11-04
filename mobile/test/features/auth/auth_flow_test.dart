@@ -7,6 +7,8 @@ import 'package:titik_bogor/core/storage/token_storage.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
 import '../../helpers/fakes.dart';
 import 'package:titik_bogor/core/l10n/app_strings.dart';
+import 'package:titik_bogor/core/router/splash_minimum.dart';
+import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 
 Future<void> pumpApp(
   WidgetTester tester, {
@@ -24,6 +26,8 @@ Future<void> pumpApp(
       overrides: [
         tokenStorageProvider.overrideWithValue(storage ?? InMemoryTokenStorage()),
         authRepositoryProvider.overrideWithValue(repository ?? FakeAuthRepository()),
+        onboardingStorageProvider.overrideWithValue(InMemoryOnboardingStorage(seen: true)),
+        splashMinimumProvider.overrideWith((ref) async {}),
       ],
       child: const TitikBogorApp(),
     ),

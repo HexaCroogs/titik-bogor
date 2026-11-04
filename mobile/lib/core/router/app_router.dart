@@ -7,42 +7,81 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/onboarding/presentation/onboarding_controller.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import 'app_transitions.dart';
+import 'splash_minimum.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // GoRouter re-runs `redirect` whenever this notifier changes.
-  final authChanged = ValueNotifier<int>(0);
-  ref.listen(authControllerProvider, (_, _) => authChanged.value++);
-  ref.onDispose(authChanged.dispose);
+  final changed = ValueNotifier<int>(0);
+  ref.listen(authControllerProvider, (_, _) => changed.value++);
+  ref.listen(onboardingControllerProvider, (_, _) => changed.value++);
+  ref.listen(splashMinimumProvider, (_, _) => changed.value++);
+  ref.onDispose(changed.dispose);
 
   final router = GoRouter(
     initialLocation: '/splash',
-    refreshListenable: authChanged,
+    refreshListenable: changed,
     redirect: (context, state) {
       final auth = ref.read(authControllerProvider);
+      final onboarding = ref.read(onboardingControllerProvider);
+      final splash = ref.read(splashMinimumProvider);
       final location = state.matchedLocation;
 
-      // Still checking the stored session, or the check failed:
-      // the splash screen shows a spinner or a retry button.
-      if (auth.isLoading || auth.hasError) {
+      // The session check failed: the splash screen offers a retry.
+      if (auth.hasError && !auth.isLoading) {
         return location == '/splash' ? null : '/splash';
       }
 
-      final signedIn = auth.value != null;
-      final onAuthScreen = location == '/login' || location == '/register';
-
-      if (!signedIn) {
-        return onAuthScreen ? null : '/login';
+      // Still starting up: keep the splash screen on.
+      if (splash.isLoading || auth.isLoading || onboarding.isLoading) {
+        return location == '/splash' ? null : '/splash';
       }
 
-      return (onAuthScreen || location == '/splash') ? '/' : null;
+      const authRoutes = {'/login', '/register'};
+
+      if (auth.value != null) {
+        final leaving = authRoutes.contains(location) ||
+            location == '/splash' ||
+            location == '/onboarding';
+        return leaving ? '/' : null;
+      }
+
+      // Signed out. On the very first launch, show the introduction once.
+      final seenOnboarding = onboarding.value ?? true;
+      if (!seenOnboarding) {
+        return location == '/onboarding' ? null : '/onboarding';
+      }
+
+      return authRoutes.contains(location) ? null : '/login';
     },
     routes: [
-      GoRoute(path: '/splash', builder: (context, state) => const SplashScreen()),
-      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
-      GoRoute(path: '/register', builder: (context, state) => const RegisterScreen()),
-      GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
-      GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),
+      GoRoute(
+        path: '/splash',
+        pageBuilder: (context, state) => fadePage(state, const SplashScreen()),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        pageBuilder: (context, state) => fadePage(state, const OnboardingScreen()),
+      ),
+      GoRoute(
+        path: '/login',
+        pageBuilder: (context, state) => fadePage(state, const LoginScreen()),
+      ),
+      GoRoute(
+        path: '/register',
+        pageBuilder: (context, state) => slidePage(state, const RegisterScreen()),
+      ),
+      GoRoute(
+        path: '/',
+        pageBuilder: (context, state) => fadePage(state, const HomeScreen()),
+      ),
+      GoRoute(
+        path: '/profile',
+        pageBuilder: (context, state) => slidePage(state, const ProfileScreen()),
+      ),
     ],
   );
 

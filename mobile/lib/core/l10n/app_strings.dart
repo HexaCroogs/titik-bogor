@@ -32,4 +32,19 @@ abstract final class AppStrings {
   static const passwordHelper = 'Gunakan kombinasi huruf dan angka';
   static const registerButton = 'Daftar dan mulai';
   static const back = 'Kembali';
+
+
+  // Onboarding
+  static const next = 'Lanjut';
+  static const start = 'Mulai';
+  static const skip = 'Lewati';
+  static const onb1Label = 'Jelajah';
+  static const onb1Title = 'Temukan titik ngopi';
+  static const onb1Body = 'Lihat kafe, warkop, dan warmindo terdekat di peta Bogor.';
+  static const onb2Label = 'Check-in';
+  static const onb2Title = 'Buktikan dengan check-in';
+  static const onb2Body = 'Datang ke tempatnya, lalu check-in dalam radius 100 m untuk dapat poin.';
+  static const onb3Label = 'Peringkat';
+  static const onb3Title = 'Kumpulkan poin dan badge';
+  static const onb3Body = 'Naik peringkat dan buka badge dari setiap tempat yang kamu kunjungi.';
 }

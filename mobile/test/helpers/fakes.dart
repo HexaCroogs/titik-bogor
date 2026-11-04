@@ -4,6 +4,7 @@ import 'package:titik_bogor/core/storage/token_storage.dart';
 import 'package:titik_bogor/features/auth/data/app_user.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
 import 'package:titik_bogor/features/profile/data/profile_repository.dart';
+import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 
 const testUser = AppUser(
   id: 1,
@@ -101,5 +102,19 @@ class FakeProfileRepository extends Fake implements ProfileRepository {
   @override
   Future<void> deleteAccount({required String password}) async {
     if (deleteError != null) throw deleteError!;
+  }
+}
+
+class InMemoryOnboardingStorage implements OnboardingStorage {
+  InMemoryOnboardingStorage({this.seen = false});
+
+  bool seen;
+
+  @override
+  Future<bool> isSeen() async => seen;
+
+  @override
+  Future<void> markSeen() async {
+    seen = true;
   }
 }

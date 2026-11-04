@@ -10,6 +10,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_header.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
+import '../../../core/widgets/rise_in.dart';
 import 'auth_controller.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
@@ -68,7 +69,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return Scaffold(
       appBar: AppHeader(
         title: AppStrings.registerTitle,
-        onBack: () => context.go('/login'),
+        onBack: () => context.canPop() ? context.pop() : context.go('/login'),
       ),
       body: Column(
         children: [
@@ -81,52 +82,68 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 14,
                   children: [
-                    AppTextField(
-                      key: const Key('name'),
-                      label: AppStrings.fullName,
-                      hint: AppStrings.fullNameHint,
-                      controller: _name,
-                      textInputAction: TextInputAction.next,
-                      textCapitalization: TextCapitalization.words,
-                      autofillHints: const [AutofillHints.name],
-                      errorText: error?.fieldError('name'),
-                      validator: requiredField,
+                    RiseIn(
+                      key: const ValueKey('rise-name'),
+                      index: 0,
+                      child: AppTextField(
+                        key: const Key('name'),
+                        label: AppStrings.fullName,
+                        hint: AppStrings.fullNameHint,
+                        controller: _name,
+                        textInputAction: TextInputAction.next,
+                        textCapitalization: TextCapitalization.words,
+                        autofillHints: const [AutofillHints.name],
+                        errorText: error?.fieldError('name'),
+                        validator: requiredField,
+                      ),
                     ),
-                    AppTextField(
-                      key: const Key('username'),
-                      label: AppStrings.username,
-                      hint: AppStrings.usernameHint,
-                      helper: AppStrings.usernameHelper,
-                      controller: _username,
-                      textInputAction: TextInputAction.next,
-                      autocorrect: false,
-                      autofillHints: const [AutofillHints.newUsername],
-                      errorText: error?.fieldError('username'),
-                      validator: requiredField,
+                    RiseIn(
+                      key: const ValueKey('rise-username'),
+                      index: 1,
+                      child: AppTextField(
+                        key: const Key('username'),
+                        label: AppStrings.username,
+                        hint: AppStrings.usernameHint,
+                        helper: AppStrings.usernameHelper,
+                        controller: _username,
+                        textInputAction: TextInputAction.next,
+                        autocorrect: false,
+                        autofillHints: const [AutofillHints.newUsername],
+                        errorText: error?.fieldError('username'),
+                        validator: requiredField,
+                      ),
                     ),
-                    AppTextField(
-                      key: const Key('email'),
-                      label: AppStrings.email,
-                      hint: AppStrings.emailHint,
-                      controller: _email,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: const [AutofillHints.email],
-                      errorText: error?.fieldError('email'),
-                      validator: requiredField,
+                    RiseIn(
+                      key: const ValueKey('rise-email'),
+                      index: 2,
+                      child: AppTextField(
+                        key: const Key('email'),
+                        label: AppStrings.email,
+                        hint: AppStrings.emailHint,
+                        controller: _email,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        autofillHints: const [AutofillHints.email],
+                        errorText: error?.fieldError('email'),
+                        validator: requiredField,
+                      ),
                     ),
-                    AppTextField(
-                      key: const Key('password'),
-                      label: AppStrings.password,
-                      hint: AppStrings.passwordHint,
-                      helper: AppStrings.passwordHelper,
-                      controller: _password,
-                      obscureText: true,
-                      textInputAction: TextInputAction.done,
-                      autofillHints: const [AutofillHints.newPassword],
-                      errorText: error?.fieldError('password'),
-                      validator: passwordField,
-                      onFieldSubmitted: (_) => _submit(),
+                    RiseIn(
+                      key: const ValueKey('rise-password'),
+                      index: 3,
+                      child: AppTextField(
+                        key: const Key('password'),
+                        label: AppStrings.password,
+                        hint: AppStrings.passwordHint,
+                        helper: AppStrings.passwordHelper,
+                        controller: _password,
+                        obscureText: true,
+                        textInputAction: TextInputAction.done,
+                        autofillHints: const [AutofillHints.newPassword],
+                        errorText: error?.fieldError('password'),
+                        validator: passwordField,
+                        onFieldSubmitted: (_) => _submit(),
+                      ),
                     ),
                     if (error != null && error.fieldErrors.isEmpty)
                       Text(
