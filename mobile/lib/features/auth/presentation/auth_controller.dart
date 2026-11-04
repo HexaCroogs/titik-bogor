@@ -1,0 +1,62 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/network/api_error.dart';
+import '../../../core/storage/token_storage.dart';
+import '../data/app_user.dart';
+import '../data/auth_repository.dart';
+
+/// Who is signed in: `null` means signed out.
+///
+/// On startup it restores the session from the stored token. Login and
+/// register errors are thrown to the calling screen so it can show them.
+class AuthController extends AsyncNotifier<AppUser?> {
+  @override
+  Future<AppUser?> build() async {
+    final tokens = ref.read(tokenStorageProvider);
+
+    if (await tokens.read() == null) {
+      return null;
+    }
+
+    try {
+      return await ref.read(authRepositoryProvider).fetchMe(handleExpiryLocally: true);
+    } on ApiError catch (e) {
+      if (e.isUnauthenticated) {
+        // The token expired or was revoked: start signed out.
+        await tokens.clear();
+        return null;
+      }
+      // Network or server trouble: keep the token and surface the error.
+      rethrow;
+    }
+  }
+
+  Future<void> login({required String email, required String password}) async {
+    final user = await ref.read(authRepositoryProvider).login(email: email, password: password);
+    state = AsyncData(user);
+  }
+
+  Future<void> register({
+    required String name,
+    required String username,
+    required String email,
+    required String password,
+  }) async {
+    final user = await ref.read(authRepositoryProvider).register(
+          name: name,
+          username: username,
+          email: email,
+          password: password,
+        );
+    state = AsyncData(user);
+  }
+
+  Future<void> logout() async {
+    await ref.read(authRepositoryProvider).logout();
+    state = const AsyncData(null);
+  }
+}
+
+final authControllerProvider = AsyncNotifierProvider<AuthController, AppUser?>(
+  AuthController.new,
+);

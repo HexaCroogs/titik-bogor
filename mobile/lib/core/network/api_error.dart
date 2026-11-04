@@ -1,0 +1,79 @@
+import 'package:dio/dio.dart';
+
+/// One error type for everything the API (or the network) can throw at us.
+class ApiError implements Exception {
+  const ApiError({
+    required this.message,
+    required this.code,
+    this.statusCode,
+    this.fieldErrors = const {},
+  });
+
+  /// Builds an [ApiError] from a failed Dio request, following the
+  /// `{ message, code, errors? }` envelope our API uses.
+  factory ApiError.fromDio(DioException e) {
+    final response = e.response;
+    final data = response?.data;
+
+    if (response != null && data is Map<String, dynamic> && data['code'] is String) {
+      final fields = <String, List<String>>{};
+      final rawErrors = data['errors'];
+
+      if (rawErrors is Map<String, dynamic>) {
+        rawErrors.forEach((field, messages) {
+          if (messages is List) {
+            fields[field] = messages.map((m) => m.toString()).toList();
+          }
+        });
+      }
+
+      return ApiError(
+        message: (data['message'] as String?) ?? 'Request failed.',
+        code: data['code'] as String,
+        statusCode: response.statusCode,
+        fieldErrors: fields,
+      );
+    }
+
+    if (response != null) {
+      return ApiError(
+        message: 'Unexpected server response.',
+        code: 'UNKNOWN',
+        statusCode: response.statusCode,
+      );
+    }
+
+    return const ApiError(
+      message: 'Cannot reach the server. Check your connection and try again.',
+      code: 'NETWORK_ERROR',
+    );
+  }
+
+  final String message;
+  final String code;
+  final int? statusCode;
+  final Map<String, List<String>> fieldErrors;
+
+  /// The token is missing, invalid, expired or revoked.
+  bool get isUnauthenticated => code == 'UNAUTHENTICATED';
+
+  bool get isNetworkError => code == 'NETWORK_ERROR';
+
+  /// First validation message for [field], if any.
+  String? fieldError(String field) {
+    final messages = fieldErrors[field];
+    return (messages == null || messages.isEmpty) ? null : messages.first;
+  }
+
+  @override
+  String toString() => 'ApiError($code: $message)';
+}
+
+/// Runs an API call and converts Dio failures into [ApiError].
+Future<T> guardApi<T>(Future<T> Function() call) async {
+  try {
+    return await call();
+  } on DioException catch (e) {
+    throw ApiError.fromDio(e);
+  }
+}
