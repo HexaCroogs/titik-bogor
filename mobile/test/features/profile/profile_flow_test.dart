@@ -6,6 +6,8 @@ import 'package:titik_bogor/core/network/api_error.dart';
 import 'package:titik_bogor/core/storage/token_storage.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
 import 'package:titik_bogor/features/profile/data/profile_repository.dart';
+import 'package:titik_bogor/core/router/splash_minimum.dart';
+import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 
 import '../../helpers/fakes.dart';
 
@@ -23,6 +25,8 @@ Future<void> openProfile(WidgetTester tester, {FakeProfileRepository? profile}) 
         tokenStorageProvider.overrideWithValue(InMemoryTokenStorage('stored-token')),
         authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
         profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
+        onboardingStorageProvider.overrideWithValue(InMemoryOnboardingStorage(seen: true)),
+        splashMinimumProvider.overrideWith((ref) async {}),
       ],
       child: const TitikBogorApp(),
     ),
