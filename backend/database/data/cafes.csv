@@ -1,0 +1,348 @@
+source_type,source_id,name,category,latitude,longitude,address,phone,website,opening_hours,is_active,needs_review,review_note
+node,854228464,Bambula,Kafe,-6.6120429,106.8144126,,,,,true,yes,no keyword in the name: please check the category
+node,856136568,Tanpa Nama,Lainnya,-6.6217457,106.8175569,,,,,false,yes,unnamed in the source data: imported inactive until an admin names it
+node,856136576,Josh Movie Corner,Kafe,-6.6038305,106.8094459,,,,,true,yes,no keyword in the name: please check the category; may not be a cafe: set is_active to false to hide it
+node,1736977811,Tanpa Nama,Lainnya,-6.6160431,106.8152344,,,,,false,yes,unnamed in the source data: imported inactive until an admin names it
+node,1736977952,Tanpa Nama,Lainnya,-6.6172438,106.8207035,,,,,false,yes,unnamed in the source data: imported inactive until an admin names it
+node,1736977960,Tanpa Nama,Lainnya,-6.6172699,106.8188179,,,,,false,yes,unnamed in the source data: imported inactive until an admin names it
+node,1736978474,Tanpa Nama,Lainnya,-6.6187266,106.8205985,,,,,false,yes,unnamed in the source data: imported inactive until an admin names it
+node,1939340085,Cafe Cisangkuy,Kafe,-6.6083985,106.8168459,,,,,true,no,name contains a coffee / cafe word
+node,2296032496,Coffee Toffee,Kafe,-6.5836791,106.8172173,"Jalan Ahmad Adnawijaya, Kota Bogor",,https://coffeetoffee.co.id/,,true,no,name contains a coffee / cafe word
+node,2389596022,Starbucks,Kafe,-6.6017258,106.8064271,"Jalan Raya Pajajaran, Kota Bogor",,,,true,no,known coffee name or chain
+node,3887179938,Starbucks,Kafe,-6.6156697,106.8038399,,,,,true,no,known coffee name or chain
+node,5507176222,picnicroll,Kafe,-6.5927619,106.8030735,Jalan Halimun,,,Mo-Su 08:00-22:00,true,yes,no keyword in the name: please check the category
+node,5898473685,Maxx Coffee,Kafe,-6.5955754,106.8057135,,,,,true,no,name contains a coffee / cafe word
+node,6227667186,Fat Bubble,Lainnya,-6.5917991,106.8044584,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,6653243402,Kedai Sholawat Bogor,Kafe,-6.5804486,106.7968691,"Jalan Pemuda, Kota Bogor",,,,true,yes,no keyword in the name: please check the category
+node,9559453520,Prolog coffe,Kafe,-6.5735899,106.8115032,"Jalan Kresna Raya, Kota Bogor",,,,true,no,name contains a coffee / cafe word
+node,9676288971,Tous Les Jours - Botani Square Bogor,Lainnya,-6.6018561,106.8075223,,,,,true,yes,name looks like a tea / drink / snack / bakery brand; may not be a cafe: set is_active to false to hide it
+node,9676347600,Raindear Coffeehouse - Kantor Pos,Kafe,-6.6066717,106.8099051,,,,,true,no,name contains a coffee / cafe word
+node,9843285217,Menantea,Kafe,-6.5763098,106.8074003,Jalan Raya Pajajaran,,,,true,yes,no keyword in the name: please check the category
+node,10760532455,Kopi d'Pule,Kafe,-6.5348433,106.7739675,"Jalan Raya Kayumanis, Kota Bogor",+62811113820,https://linktr.ee/kopi_dpule,Mo-Su 11:00-23:00,true,no,name contains a coffee / cafe word
+node,10972389222,Joffee Coffee&Eatery,Kafe,-6.58403,106.8072343,"Jalan Komplek BPT, Kota Bogor",+6282177773686,https://www.instagram.com/j.offeee,Mo-Su 07:00-22:00,true,no,name contains a coffee / cafe word
+node,11687231238,Tomoro Coffee,Kafe,-6.6101916,106.8044558,,,,,true,no,name contains a coffee / cafe word
+node,11765287836,Kura Coffee and Kitchen,Kafe,-6.6230446,106.7926529,"Jalan Raya Gotong Royong, Kota Bogor",+6285693354785,,,true,no,name contains a coffee / cafe word
+node,11933035149,Mie Aceh Anjoeng Kupi 02,Kafe,-6.5689956,106.7542329,,,,,true,yes,name contains a coffee / cafe word; may not be a cafe: set is_active to false to hide it
+node,11933894823,Your Tea,Lainnya,-6.5726445,106.7444247,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11933932942,Kopi Kenangan,Kafe,-6.5724209,106.7426888,,,,,true,no,name contains a coffee / cafe word
+node,11933948802,Bittersweet by Najla,Kafe,-6.5728047,106.7448217,,,,,true,yes,no keyword in the name: please check the category
+node,11933951434,Susu Mbok Darmi,Lainnya,-6.5728353,106.7452119,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11934089680,Zama House,Kafe,-6.5709885,106.739765,,,,,true,yes,no keyword in the name: please check the category
+node,11934092893,Kopi Nu Sae,Kafe,-6.5717641,106.7402039,,,,,true,no,name contains a coffee / cafe word
+node,11934100700,Es Teh Indonesia,Lainnya,-6.5721584,106.7404331,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11934124375,D'Sruput,Kafe,-6.5722984,106.7404899,,,,,true,yes,"no keyword in the name: please check the category; spelling unified from ""D'sruput"""
+node,11934194999,Your Tea,Lainnya,-6.5735154,106.7411001,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11934196574,Point Coffee,Kafe,-6.569143,106.7424182,,,,,true,no,name contains a coffee / cafe word
+node,11934215181,Gorillaz Cafe,Kafe,-6.5716889,106.7510233,,,,,true,no,name contains a coffee / cafe word
+node,11934296561,Warmindo Miko,Warmindo,-6.5717029,106.750923,,,,,true,no,"name contains ""warmindo"""
+node,11934803280,Forest Coffee,Kafe,-6.5632327,106.7517525,,,,,true,no,name contains a coffee / cafe word
+node,11936009805,Kopi dari Hati & Toast,Kafe,-6.57026,106.766919,,,,,true,no,name contains a coffee / cafe word
+node,11936021949,Can Ngopi,Kafe,-6.5695325,106.7668299,,,,,true,no,known coffee name or chain
+node,11936034428,Kopi Kenangan,Kafe,-6.5706424,106.7676379,,,,,true,no,name contains a coffee / cafe word
+node,11936036133,Kopi Abu Amad,Kafe,-6.5692268,106.7665435,,,,,true,no,name contains a coffee / cafe word
+node,11936038790,D'Sruput,Kafe,-6.5739877,106.7702349,,,,,true,yes,no keyword in the name: please check the category
+node,11936073295,Janji Jiwa Toast,Kafe,-6.5811481,106.777723,,,,,true,no,known coffee name or chain
+node,11936100482,Makkah,Kafe,-6.5839225,106.773473,,,,,true,yes,no keyword in the name: please check the category; may not be a cafe: set is_active to false to hide it
+node,11936118592,Warunk Kopi Pemuda,Warkop,-6.5825559,106.7687678,,,,,true,no,"name contains ""warkop"" / ""warung kopi"""
+node,11937139945,Bean Spot,Kafe,-6.5557637,106.761902,,,,,true,no,known coffee name or chain
+node,11937165664,Teguk,Kafe,-6.5552081,106.7614346,,,,,true,yes,no keyword in the name: please check the category
+node,11937185675,Bean Spot,Kafe,-6.5526427,106.7609934,,,,,true,no,known coffee name or chain
+node,11939471977,Fore Coffee,Kafe,-6.5725989,106.7453055,,,,,true,no,name contains a coffee / cafe word
+node,11939626785,Cerita Nona Coffee & Eatery,Kafe,-6.5857134,106.7715522,,,,,true,no,name contains a coffee / cafe word
+node,11939826945,Bean Spot,Kafe,-6.579907,106.7626289,,,,,true,no,known coffee name or chain
+node,11941573386,Chatime,Lainnya,-6.5561421,106.7758428,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11941595030,Waffelicious,Kafe,-6.5560848,106.7756791,,,,,true,yes,no keyword in the name: please check the category
+node,11941605912,Tomoro Coffee,Kafe,-6.5562793,106.7756563,,,,,true,no,name contains a coffee / cafe word
+node,11941650305,Toko Kopi TUKU - SPBU bp Sholeh Iskandar,Kafe,-6.5565938,106.7794812,,,,,true,no,name contains a coffee / cafe word
+node,11941673795,Ruang Tengah,Kafe,-6.5566317,106.7824236,,,,,true,yes,no keyword in the name: please check the category
+node,11941829660,J.Co,Lainnya,-6.5585456,106.7852023,,,,,true,no,"name looks like a tea / drink / snack / bakery brand; spelling unified from ""JCo"""
+node,11943431418,Harmony Juice & Salad Bar,Lainnya,-6.5576303,106.7726684,,,,,true,no,"name looks like a tea / drink / snack / bakery brand; spelling unified from ""Harmony Juice and Salad Bar"""
+node,11943437052,Chatime,Lainnya,-6.5570961,106.7715324,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11943473597,Chigo X Flip,Kafe,-6.557657,106.7727287,,,,,true,yes,no keyword in the name: please check the category
+node,11944024159,Summer Mini Bar,Kafe,-6.5608199,106.7800076,,,,,true,yes,no keyword in the name: please check the category
+node,11944028118,Sari Rasa Johar,Kafe,-6.5576343,106.7780368,,,,,true,yes,no keyword in the name: please check the category
+node,11944125965,Taste of Tokyo,Kafe,-6.5608446,106.7800089,,,,,true,yes,no keyword in the name: please check the category; may not be a cafe: set is_active to false to hide it
+node,11944137448,Cafe Therapy,Kafe,-6.5593364,106.7790178,,,,,true,no,name contains a coffee / cafe word
+node,11944403784,Kopi Aceh,Kafe,-6.5628837,106.7816786,,,,,true,no,name contains a coffee / cafe word
+node,11944456227,Tanpa Nama,Lainnya,-6.5652212,106.7832591,,,,,false,yes,unnamed in the source data: imported inactive until an admin names it
+node,11944471544,Background Coffee & Munch,Kafe,-6.5658694,106.7837935,,,,,true,no,name contains a coffee / cafe word
+node,11944479734,Point Coffee,Kafe,-6.5653291,106.7830063,,,,,true,no,name contains a coffee / cafe word
+node,11944531023,Susu Mbok Darmi,Lainnya,-6.56596,106.7835192,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11944558684,Point Coffee,Kafe,-6.5700248,106.7861377,,,,,true,no,name contains a coffee / cafe word
+node,11944567160,Bean Spot,Kafe,-6.5695652,106.782897,,,,,true,no,known coffee name or chain
+node,11945035528,Surabi Duren Bang Kumis,Lainnya,-6.5917748,106.7757274,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11945106004,Byon Coffee & Eatery,Kafe,-6.5915583,106.7755531,,,,,true,no,name contains a coffee / cafe word
+node,11946905446,Haus!,Lainnya,-6.5904009,106.7859195,,,,,true,no,"name looks like a tea / drink / snack / bakery brand; spelling unified from ""Haus"""
+node,11947121158,Savana,Kafe,-6.5860628,106.7828071,,,,,true,yes,no keyword in the name: please check the category
+node,11947139459,Kedai De Javu 88,Kafe,-6.5851109,106.7817195,,,,,true,yes,no keyword in the name: please check the category
+node,11947151479,Waroeng Uncal,Warkop,-6.5852887,106.7819501,,,,,true,yes,"""warung"" but not clearly a coffee stall: please check"
+node,11947625791,Btari Coffee,Kafe,-6.5825669,106.7787288,,,,,true,no,name contains a coffee / cafe word
+node,11947652726,Teras Semboja,Kafe,-6.5891636,106.7833436,,,,,true,yes,no keyword in the name: please check the category
+node,11949239209,Maa Maa Milk Corner,Lainnya,-6.5721192,106.7429066,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11949319962,Homing Brew,Kafe,-6.5722324,106.7428341,,,,,true,no,name contains a coffee / cafe word
+node,11949330285,Es Oyen,Lainnya,-6.5721552,106.7429213,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11949350969,Raja Softi,Lainnya,-6.5722271,106.7427523,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11952624878,Bean Spot,Kafe,-6.5892968,106.7876659,,,,,true,no,known coffee name or chain
+node,11952630529,Kopi Kenangan,Kafe,-6.5954631,106.7897084,,,,,true,no,name contains a coffee / cafe word
+node,11952711206,Shu Coffee,Kafe,-6.5921092,106.7879777,,,,,true,no,name contains a coffee / cafe word
+node,11953447777,The Gade Coffe & Gold,Kafe,-6.5843748,106.7878302,,,,,true,no,name contains a coffee / cafe word
+node,11953460642,Melati Coffee & Beauty,Kafe,-6.5826708,106.7899827,,,,,true,no,name contains a coffee / cafe word
+node,11953464325,Kanca,Kafe,-6.5810681,106.7953947,,,,,true,yes,no keyword in the name: please check the category
+node,11955055119,Point Coffee,Kafe,-6.5822019,106.7968766,,,,,true,no,name contains a coffee / cafe word
+node,11955068455,Wedang Ronde Gg Aut,Lainnya,-6.5816263,106.7969001,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11955073949,Kopi Kenangan,Kafe,-6.5818848,106.7968545,,,,,true,no,name contains a coffee / cafe word
+node,11955075892,Bean Spot,Kafe,-6.5827228,106.7969424,,,,,true,no,known coffee name or chain
+node,11955321860,Janji Jiwa Toast,Kafe,-6.586134,106.7970376,,,,,true,no,known coffee name or chain
+node,11955338093,Tomoro Coffee,Kafe,-6.5890164,106.7968538,,,,,true,no,name contains a coffee / cafe word
+node,11955338379,Yung Bangka Es,Lainnya,-6.5892135,106.7968445,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11955524331,Bean Spot,Kafe,-6.5917122,106.796473,,,,,true,no,known coffee name or chain
+node,11955604044,Point Coffee,Kafe,-6.5805798,106.796473,,,,,true,no,name contains a coffee / cafe word
+node,11955641795,Point Coffee,Kafe,-6.5703912,106.7982868,,,,,true,no,name contains a coffee / cafe word
+node,11955661865,Warung Kopi Pemuda,Warkop,-6.5790824,106.7965581,,,,,true,no,"name contains ""warkop"" / ""warung kopi"""
+node,11955662150,Kawula Coffee,Kafe,-6.5720239,106.7976028,,,,,true,no,name contains a coffee / cafe word
+node,11955666350,Circuloo Coffee & Cat,Kafe,-6.5737293,106.7966601,,,,,true,no,name contains a coffee / cafe word
+node,11955676970,Oopy Malabar,Kafe,-6.5739651,106.7967211,,,,,true,yes,no keyword in the name: please check the category
+node,11957023894,Anami Coffe,Kafe,-6.5756991,106.8001483,,,,,true,no,name contains a coffee / cafe word
+node,11957024566,Seremoni,Kafe,-6.5711186,106.8003595,,,,,true,yes,no keyword in the name: please check the category
+node,11957038365,Aumont Kofie,Kafe,-6.5708362,106.8043506,,,,,true,no,name contains a coffee / cafe word
+node,11957042654,Tentang Kopi Latte,Kafe,-6.57025,106.804761,,,,,true,no,name contains a coffee / cafe word
+node,11957059396,Coffe Right,Kafe,-6.5746459,106.8010321,,,,,true,no,name contains a coffee / cafe word
+node,11957070188,Sejenak Coffee,Kafe,-6.5706737,106.8045303,,,,,true,no,name contains a coffee / cafe word
+node,11957073929,Mamang Coffee,Kafe,-6.5707016,106.8027332,,,,,true,no,name contains a coffee / cafe word
+node,11957081158,Bango Coffee House,Kafe,-6.5713465,106.8026662,,,,,true,no,name contains a coffee / cafe word
+node,11957089757,Bhumi Living Space,Kafe,-6.5726255,106.8029438,,,,,true,yes,no keyword in the name: please check the category
+node,11957097119,Kopi Surplus,Kafe,-6.5737526,106.8016282,,,,,true,no,name contains a coffee / cafe word
+node,11957101596,The Teras Dara,Kafe,-6.575815,106.8004721,,,,,true,yes,no keyword in the name: please check the category
+node,11957116639,Serenity Coffee,Kafe,-6.5763172,106.7998961,,,,,true,no,name contains a coffee / cafe word
+node,11959234454,Cafe Makaroni Nachos,Kafe,-6.5801435,106.7983143,,,,,true,no,name contains a coffee / cafe word
+node,11959245421,Sweet Pot & Coffee,Kafe,-6.5802195,106.7982821,,,,,true,no,name contains a coffee / cafe word
+node,11959257967,Et Al Coffee,Kafe,-6.5721285,106.7982942,,,,,true,no,name contains a coffee / cafe word
+node,11959349352,Tomoro Coffee,Kafe,-6.5692961,106.8081406,,,,,true,no,name contains a coffee / cafe word
+node,11959361993,Bean Spot,Kafe,-6.5700488,106.8090914,,,,,true,no,known coffee name or chain
+node,11959366772,Yuu Cafe,Kafe,-6.568975,106.8075062,,,,,true,no,name contains a coffee / cafe word
+node,11959942270,Kopi Kenangan,Kafe,-6.5788859,106.8065648,,,,,true,no,name contains a coffee / cafe word
+node,11960540412,Point Coffee,Kafe,-6.589845,106.8050145,,,,,true,no,name contains a coffee / cafe word
+node,11960554851,Sequoia Coffee,Kafe,-6.5842442,106.805744,,,,,true,no,name contains a coffee / cafe word
+node,11960618235,Klappertaart Huize Cafe,Kafe,-6.5889711,106.8047047,,,,,true,no,name contains a coffee / cafe word
+node,11961573232,Artisan Coffee Indonesia,Kafe,-6.5956829,106.8063274,,,,,true,no,name contains a coffee / cafe word
+node,11961611000,Janji Jiwa,Kafe,-6.5953685,106.8059841,,,,,true,no,known coffee name or chain
+node,11961626062,BooTheIn Coffe,Kafe,-6.5951487,106.8053149,,,,,true,no,name contains a coffee / cafe word
+node,11961647901,Usisatoko,Kafe,-6.5949595,106.8059988,,,,,true,yes,no keyword in the name: please check the category
+node,11961651613,Kopi Ketan,Kafe,-6.5950367,106.8059801,,,,,true,no,name contains a coffee / cafe word
+node,11961660277,Kawula Coffee,Kafe,-6.5975813,106.8058433,,,,,true,no,name contains a coffee / cafe word
+node,11961661848,Kopitagram,Kafe,-6.5949675,106.8062443,,,,,true,no,name contains a coffee / cafe word
+node,11961676871,Brascoff Coffee & Space,Kafe,-6.5970491,106.8048656,,,,,true,no,name contains a coffee / cafe word
+node,11962360253,Auntie Anne's,Lainnya,-6.6013435,106.8072514,,,,,true,yes,name looks like a tea / drink / snack / bakery brand; may not be a cafe: set is_active to false to hide it
+node,11962383937,Susu Mbok Darmi,Lainnya,-6.6011663,106.8075907,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11962384704,Joomba,Kafe,-6.6014114,106.8073305,,,,,true,yes,no keyword in the name: please check the category
+node,11962387982,J.Co,Lainnya,-6.6012569,106.8071508,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11962400534,Share Tea,Lainnya,-6.6012702,106.8076377,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11962774100,Askara Coffee & Kitchen,Kafe,-6.5773804,106.7577177,,,,,true,no,name contains a coffee / cafe word
+node,11964255759,Serasa Coffee,Kafe,-6.5594756,106.7495122,,,,,true,no,name contains a coffee / cafe word
+node,11964273019,Genus Coffee & Boutique,Kafe,-6.5612289,106.7492688,,,,,true,no,name contains a coffee / cafe word
+node,11964277119,Bean Spot,Kafe,-6.5604002,106.7896313,,,,,true,no,known coffee name or chain
+node,11964293769,Ciforu,Kafe,-6.5596062,106.7495155,,,,,true,yes,no keyword in the name: please check the category
+node,11964305973,Point Coffee,Kafe,-6.5608119,106.7912815,,,,,true,no,name contains a coffee / cafe word
+node,11965720242,Monero Cafe,Kafe,-6.5630622,106.796528,,,,,true,no,name contains a coffee / cafe word
+node,11965727106,Bean Spot,Kafe,-6.5663077,106.8097781,,,,,true,no,known coffee name or chain
+node,11965742193,Kedai Tjangkir Kodja,Kafe,-6.5618664,106.806841,,,,,true,no,known coffee name or chain
+node,11965768155,Bean Spot,Kafe,-6.5616366,106.807641,,,,,true,no,known coffee name or chain
+node,11965775036,Jawara Bakery & Coffee,Kafe,-6.5674988,106.8091303,,,,,true,no,name contains a coffee / cafe word
+node,11965859193,KOBA Coffee,Kafe,-6.6008792,106.7921472,,,,,true,no,name contains a coffee / cafe word
+node,11965920618,Favela Sunset Cafe,Kafe,-6.6014301,106.793141,,,,,true,no,name contains a coffee / cafe word
+node,11965945781,Janji Jiwa,Kafe,-6.596234,106.790439,,,,,true,no,known coffee name or chain
+node,11965949043,Point Coffee,Kafe,-6.5956909,106.7899244,,,,,true,no,name contains a coffee / cafe word
+node,11965953749,Tomoro Coffee,Kafe,-6.5962165,106.7903675,,,,,true,no,"name contains a coffee / cafe word; spelling unified from ""TOMORO Coffee"""
+node,11965990538,Maraca Books & Coffee,Kafe,-6.5933062,106.8031517,,,,,true,no,name contains a coffee / cafe word
+node,11966015677,Niji Coffee Bar,Kafe,-6.593935,106.7898647,,,,,true,no,name contains a coffee / cafe word
+node,11966017450,Stuck Coffee & Drinks,Kafe,-6.5936619,106.8032576,,,,,true,no,name contains a coffee / cafe word
+node,11966021230,Samsara,Kafe,-6.5938597,106.8035144,,,,,true,yes,no keyword in the name: please check the category
+node,11966042505,Dimitree Coffee Eatery,Kafe,-6.5895979,106.8025086,,,,,true,no,name contains a coffee / cafe word
+node,11966302112,Bean Spot,Kafe,-6.6078327,106.7959097,,,,,true,no,known coffee name or chain
+node,11966307405,Arah Kopi,Kafe,-6.6048485,106.7958507,,,,,true,no,name contains a coffee / cafe word
+node,11966308559,Chatime,Lainnya,-6.6045847,106.7961766,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11966313162,89 Cafe,Kafe,-6.6095885,106.7982291,,,,,true,no,name contains a coffee / cafe word
+node,11966322757,Tomoro Coffee,Kafe,-6.6047366,106.7957836,,,,,true,no,name contains a coffee / cafe word
+node,11966324780,Outspoken Coffee Crew,Kafe,-6.6095305,106.7981822,,,,,true,no,name contains a coffee / cafe word
+node,11984815566,Bean Spot,Kafe,-6.5968259,106.7792706,,,,,true,no,known coffee name or chain
+node,11984823012,Es Teh Indonesia,Lainnya,-6.600768,106.779341,,,,,true,no,"name looks like a tea / drink / snack / bakery brand; spelling unified from ""Es•Teh Indonesia"""
+node,11984833976,Tomoro Coffee,Kafe,-6.5980236,106.7789863,,,,,true,no,name contains a coffee / cafe word
+node,11984861267,Daily Brew Express,Kafe,-6.6143777,106.8037002,,,,,true,no,name contains a coffee / cafe word
+node,11984871017,Bean Spot,Kafe,-6.6012809,106.7791841,,,,,true,no,known coffee name or chain
+node,11984895037,XiBoba,Lainnya,-6.613266,106.8031624,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11984898832,Warnabumi Sub-Tea-Coffee,Kafe,-6.6009838,106.782962,,,,,true,no,name contains a coffee / cafe word
+node,11984900919,Bean Spot,Kafe,-6.6049991,106.7921332,,,,,true,no,known coffee name or chain
+node,11984908505,Janji Jiwa,Kafe,-6.615157,106.8038195,,,,,true,no,known coffee name or chain
+node,11984912882,Bean Spot,Kafe,-6.6009418,106.7827106,,,,,true,no,known coffee name or chain
+node,11984935111,Exclusive Cafe & Karaoke,Kafe,-6.6172538,106.8115295,,,,,true,no,name contains a coffee / cafe word
+node,11984959866,Bean Spot,Kafe,-6.6171653,106.8050721,,,,,true,no,known coffee name or chain
+node,11984960372,Kopi Nako,Kafe,-6.6232413,106.8090002,,,https://www.kopinako.id/,,true,no,name contains a coffee / cafe word
+node,11984980113,Kanakala Kopi,Kafe,-6.6156193,106.8095018,,,,,true,no,name contains a coffee / cafe word
+node,11984985834,Cinta Lagi Coffee,Kafe,-6.6233079,106.8118038,,,,,true,no,name contains a coffee / cafe word
+node,11984993131,Holly Tea,Lainnya,-6.6173291,106.8116067,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11985000140,Kopi Dari Hati,Kafe,-6.6128597,106.8075471,,,,,true,no,name contains a coffee / cafe word
+node,11985013277,Kupi Noken,Kafe,-6.6163726,106.8105821,,,,,true,no,name contains a coffee / cafe word
+node,11985015759,Kedai Kopi Hopeng,Kafe,-6.6121749,106.806548,,,,,true,no,name contains a coffee / cafe word
+node,11985019527,Jawara Bakery & Coffee,Kafe,-6.6114582,106.8062335,,,,,true,no,name contains a coffee / cafe word
+node,11985083701,Point Coffee,Kafe,-6.6099235,106.8045974,,,,,true,no,name contains a coffee / cafe word
+node,11985088552,Haus!,Lainnya,-6.6102905,106.8045726,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11985092545,Cafe De Aut,Kafe,-6.6098516,106.8044311,,,,,true,no,name contains a coffee / cafe word
+node,11985104697,Daily Brew Express,Kafe,-6.6106869,106.8051908,,,,,true,no,name contains a coffee / cafe word
+node,11985105342,Bean Spot,Kafe,-6.6105137,106.8052243,,,,,true,no,known coffee name or chain
+node,11985111939,iCafe Vaizard,Kafe,-6.6095339,106.8040375,,,,,true,no,name contains a coffee / cafe word
+node,11985184045,Mr Yos Bakery & Cafe,Kafe,-6.6087335,106.8029626,,,,,true,no,name contains a coffee / cafe word
+node,11985228467,Fanaticoffee,Kafe,-6.6073231,106.8016409,,,,,true,no,name contains a coffee / cafe word
+node,11985251210,Belva Huis Coffee Shop,Kafe,-6.6061727,106.8007819,,,,,true,no,name contains a coffee / cafe word
+node,11985254213,Panalama Coffee,Kafe,-6.6066144,106.8013593,,,,,true,no,name contains a coffee / cafe word
+node,11985255217,Cyrano K-Cafe,Kafe,-6.6059589,106.8006049,,,,,true,no,name contains a coffee / cafe word
+node,11985307827,9 Ball Cafe & Billiard,Kafe,-6.6177527,106.8141313,,,,,true,no,name contains a coffee / cafe word
+node,11985346508,Bean Spot,Kafe,-6.6206122,106.8149849,,,,,true,no,known coffee name or chain
+node,11985353001,Kopitiam Serasa,Kafe,-6.6183815,106.815054,,,,,true,no,name contains a coffee / cafe word
+node,11985374164,Kopi Dari Hati,Kafe,-6.6173038,106.8147465,,,,,true,no,name contains a coffee / cafe word
+node,11985390235,Albens Cafe & Resto,Kafe,-6.6181371,106.8157165,,,,,true,no,name contains a coffee / cafe word
+node,11985404751,Kongdjie Coffee,Kafe,-6.613683,106.813167,,,,,true,no,name contains a coffee / cafe word
+node,11985413027,Bean Spot,Kafe,-6.6144023,106.8135902,,,,,true,no,known coffee name or chain
+node,11985426590,Aming Coffee,Kafe,-6.6138108,106.8132763,,,,,true,no,name contains a coffee / cafe word
+node,11985434678,Kala Senja,Kafe,-6.6142718,106.8130255,,,,,true,yes,no keyword in the name: please check the category
+node,11985444938,Harmony Juice & Salad Bar,Lainnya,-6.6126023,106.8133829,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11985455287,Chatime,Lainnya,-6.6117879,106.8121532,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11986176427,Kopi Nako,Kafe,-6.6095465,106.8129699,,,https://www.kopinako.id/,,true,no,name contains a coffee / cafe word
+node,11986196713,Popolo,Kafe,-6.6093598,106.8169449,,,,,true,yes,no keyword in the name: please check the category
+node,11986218220,Kone Kopi,Kafe,-6.6086226,106.8122765,,,,,true,no,name contains a coffee / cafe word
+node,11986219733,D'Fleur Coffee,Kafe,-6.6063299,106.8113391,,,,,true,no,name contains a coffee / cafe word
+node,11986219734,Ahora Coffee,Kafe,-6.606266,106.8114397,,,,,true,no,name contains a coffee / cafe word
+node,11986222975,TR Coffee,Kafe,-6.6096677,106.8130691,,,,,true,no,name contains a coffee / cafe word
+node,11986225659,Miru,Kafe,-6.6117453,106.8143257,,,,,true,yes,no keyword in the name: please check the category
+node,11986237577,Tanmu Coffee,Kafe,-6.6109014,106.814134,,,,,true,no,name contains a coffee / cafe word
+node,11986322070,Sharinc Live Music & Cafe,Kafe,-6.610942,106.8149346,,,,,true,no,name contains a coffee / cafe word
+node,11986322225,Blue Moon Cafe,Kafe,-6.6068122,106.8104768,,,,,true,no,name contains a coffee / cafe word
+node,11986327378,Bulan Madu Brew & Lounge,Kafe,-6.6108181,106.8147683,,,,,true,no,name contains a coffee / cafe word
+node,11986333467,Point Coffee,Kafe,-6.6117005,106.8152025,,,,,true,no,name contains a coffee / cafe word
+node,11986333971,Butterfields Cafe,Kafe,-6.6110113,106.8149775,,,,,true,no,name contains a coffee / cafe word
+node,11986340816,Daruma,Kafe,-6.6044848,106.8101375,,,,,true,yes,no keyword in the name: please check the category
+node,11986357050,Cohere Coffee,Kafe,-6.6054134,106.8124495,,,,,true,no,name contains a coffee / cafe word
+node,11986357601,Kopi Nu Sae,Kafe,-6.6046234,106.8095105,,,,,true,no,name contains a coffee / cafe word
+node,11986369825,Awal Mula Coffee,Kafe,-6.6043183,106.8102072,,,,,true,no,name contains a coffee / cafe word
+node,11986395025,Co. Choc,Kafe,-6.6035863,106.8108241,,,,,true,yes,"no keyword in the name: please check the category; spelling unified from ""Co Choc"""
+node,11986396880,Joempa Coffee,Kafe,-6.6043216,106.8101603,,,,,true,no,name contains a coffee / cafe word
+node,11986412405,Bean Spot,Kafe,-6.6240763,106.819234,,,,,true,no,known coffee name or chain
+node,11986412478,Maradika Coffee,Kafe,-6.604683,106.8081081,,,,,true,no,name contains a coffee / cafe word
+node,11986412691,Stuco,Kafe,-6.6025411,106.8123436,,,,,true,yes,no keyword in the name: please check the category
+node,11986498343,Bean Spot,Kafe,-6.6281908,106.8234909,,,,,true,no,known coffee name or chain
+node,11986513901,Eiger Coffee,Kafe,-6.6223654,106.8170375,,,,,true,no,name contains a coffee / cafe word
+node,11987021012,J.Co,Lainnya,-6.6337592,106.8268892,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11987024759,Co. Choc,Kafe,-6.6334235,106.8269831,,,,,true,yes,no keyword in the name: please check the category
+node,11987044232,Chatime,Lainnya,-6.6336846,106.826672,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11987045900,Kopi Lain Hati,Kafe,-6.6338631,106.8273586,,,,,true,no,name contains a coffee / cafe word
+node,11987050137,Osuki,Kafe,-6.6337885,106.8271306,,,,,true,yes,no keyword in the name: please check the category
+node,11987053944,Hop Hop,Kafe,-6.6336606,106.8269965,,,,,true,yes,no keyword in the name: please check the category
+node,11987054146,JS Cafe & Lounge,Kafe,-6.6341801,106.8269375,,,,,true,no,name contains a coffee / cafe word
+node,11987057388,Kopi Kenangan,Kafe,-6.6333862,106.8271574,,,,,true,no,name contains a coffee / cafe word
+node,11987092701,Susera Eat & Coffee,Kafe,-6.6360624,106.8282706,,,,,true,no,name contains a coffee / cafe word
+node,11987105771,Kedai Kopi Jidda,Kafe,-6.6359259,106.8287232,,,,,true,no,name contains a coffee / cafe word
+node,11987111163,Bean Spot,Kafe,-6.6385068,106.8321061,,,,,true,no,known coffee name or chain
+node,11987121791,Be Coffee,Kafe,-6.6368883,106.8295205,,,,,true,no,name contains a coffee / cafe word
+node,11987126046,Lawson Coffee,Kafe,-6.637196,106.8302038,,,,,true,no,name contains a coffee / cafe word
+node,11987128435,Bean Spot,Kafe,-6.6367131,106.8299335,,,,,true,no,known coffee name or chain
+node,11987131963,Haus!,Lainnya,-6.6386227,106.8322577,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11987134161,We Drink,Kafe,-6.6364061,106.8292952,,,,,true,yes,no keyword in the name: please check the category
+node,11987149778,L.O.S Cafe & Eatery,Kafe,-6.6377535,106.8309796,,,,,true,no,name contains a coffee / cafe word
+node,11987157543,Cafe Teras Ketje,Kafe,-6.6399568,106.8347588,,,,,true,no,name contains a coffee / cafe word
+node,11987415488,Aneka Coffee,Kafe,-6.5699132,106.7424097,,,,,true,no,name contains a coffee / cafe word
+node,11987424577,Kopi Dari Hati,Kafe,-6.5688737,106.746608,,,,,true,no,name contains a coffee / cafe word
+node,11991818232,Kopte Tarik,Lainnya,-6.5691961,106.8075183,,,,,true,yes,looks like a drink or snack brand: please check
+node,11992848230,Haus!,Lainnya,-6.5695146,106.8118004,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11992867185,Roasty Toast,Lainnya,-6.5704592,106.814545,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11992959037,Noba Cerita Rasa,Kafe,-6.5711466,106.8164856,,,,,true,yes,no keyword in the name: please check the category
+node,11992969777,Cangkir Rasa,Kafe,-6.5714824,106.8163797,,,,,true,no,known coffee name or chain
+node,11992985640,Kop'Roll,Lainnya,-6.5724643,106.8171273,,,,,true,yes,looks like a drink or snack brand: please check
+node,11992985642,Es Teh Indonesia,Lainnya,-6.5764405,106.8177982,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11992987918,Arah Coffee,Kafe,-6.5765411,106.8178763,,,,,true,no,name contains a coffee / cafe word
+node,11992990089,Es Teh Special Tea,Lainnya,-6.5777201,106.8177523,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11993003003,Kopi & Chick,Kafe,-6.5704685,106.8155173,,,,,true,no,name contains a coffee / cafe word
+node,11993003468,Skymo,Kafe,-6.571064,106.8164346,,,,,true,yes,no keyword in the name: please check the category
+node,11993003671,Adolescense,Kafe,-6.5733849,106.8173513,,,,,true,yes,no keyword in the name: please check the category
+node,11993005312,Klasik Coffee,Kafe,-6.5737792,106.8174961,,,,,true,no,name contains a coffee / cafe word
+node,11993007232,Seduh Coffee & Eatery,Kafe,-6.5733336,106.8177187,,,,,true,no,name contains a coffee / cafe word
+node,11993010582,Kohvi Coffee Shop,Kafe,-6.5743415,106.8178073,,,,,true,no,name contains a coffee / cafe word
+node,11993011141,Otobull Coffee & Sisha,Kafe,-6.5813799,106.8177778,,,,,true,no,name contains a coffee / cafe word
+node,11993013076,Waroeng 76,Warkop,-6.5755645,106.8175384,,,,,true,yes,"""warung"" but not clearly a coffee stall: please check"
+node,11993014722,Hafa Coffee & Kitchen,Kafe,-6.5744107,106.8178314,,,,,true,no,name contains a coffee / cafe word
+node,11993015438,Naluri Kopi,Kafe,-6.5742069,106.8174425,,,,,true,no,name contains a coffee / cafe word
+node,11993017256,Es Kopi Indonesia,Kafe,-6.5764118,106.8177999,,,,,true,no,name contains a coffee / cafe word
+node,11993022084,Artetic Studio & Coffee,Kafe,-6.5792702,106.8182002,,,,,true,no,name contains a coffee / cafe word
+node,11993024423,No.on,Kafe,-6.5757077,106.81782,,,,,true,yes,no keyword in the name: please check the category
+node,11993025023,Groots Coffee,Kafe,-6.5801149,106.8180983,,,,,true,no,name contains a coffee / cafe word
+node,11993029874,Yarra Coffee,Kafe,-6.5780798,106.8181103,,,,,true,no,name contains a coffee / cafe word
+node,11993033941,Bube Boba Kafe,Kafe,-6.5797212,106.8186012,,,,,true,no,name contains a coffee / cafe word
+node,11993045797,Fairway Cafe,Kafe,-6.5811401,106.8178066,,,,,true,no,name contains a coffee / cafe word
+node,11993047958,A Coffee,Kafe,-6.5797319,106.8187541,,,,,true,no,name contains a coffee / cafe word
+node,11993049105,Surabi Duren Cafe,Kafe,-6.5816044,106.8180694,,,,,true,no,name contains a coffee / cafe word
+node,11993049857,Rumah Tapi Kopi,Kafe,-6.5812367,106.8180862,,,,,true,no,name contains a coffee / cafe word
+node,11993653629,Senandung Coffee,Kafe,-6.5833856,106.817364,,,,,true,no,name contains a coffee / cafe word
+node,11993660945,We Drink,Kafe,-6.5822538,106.8176349,,,,,true,yes,no keyword in the name: please check the category
+node,11993678221,Lawson Coffee,Kafe,-6.5836494,106.8172795,,,,,true,no,name contains a coffee / cafe word
+node,11993686237,Warung Teras,Warkop,-6.584119,106.8171173,,,,,true,yes,"""warung"" but not clearly a coffee stall: please check"
+node,11993686952,Fabaro Kopi,Kafe,-6.5842829,106.817415,,,,,true,no,name contains a coffee / cafe word
+node,11993694286,Bean Spot,Kafe,-6.5839538,106.8175759,,,,,true,no,known coffee name or chain
+node,11993703423,Kumpul Kedai Pandu,Kafe,-6.5841823,106.817128,,,,,true,yes,no keyword in the name: please check the category
+node,11993712333,Kopi Kenangan,Kafe,-6.5843502,106.8169677,,,,,true,no,name contains a coffee / cafe word
+node,11993756435,Susu Mbok Darmi,Lainnya,-6.5847985,106.8171166,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11993919409,Kuleo Coffee & Beverage,Kafe,-6.5847751,106.8167397,,,,,true,no,name contains a coffee / cafe word
+node,11993966621,Sekoteng Raja,Lainnya,-6.5855938,106.8166365,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,11993978854,Warkop Tampomas,Warkop,-6.5859562,106.8164869,,,,,true,no,"name contains ""warkop"" / ""warung kopi"""
+node,11993981512,Spoke Coffee,Kafe,-6.5856984,106.8166264,,,,,true,no,name contains a coffee / cafe word
+node,11993981557,Warung Kopi Mas Ge,Warkop,-6.586164,106.8163924,,,,,true,no,"name contains ""warkop"" / ""warung kopi"""
+node,11994021505,Beunta Coffee & Kitchen,Kafe,-6.5862206,106.816432,,,,,true,no,name contains a coffee / cafe word
+node,11994021957,Tomoro Coffee,Kafe,-6.587032,106.8163864,,,,,true,no,name contains a coffee / cafe word
+node,11994206921,Justrue,Kafe,-6.5877081,106.8160826,,,,,true,yes,no keyword in the name: please check the category
+node,11994266915,Bean Spot,Kafe,-6.5879153,106.8166076,,,,,true,no,known coffee name or chain
+node,11994396200,Kukikoi Cafe,Kafe,-6.589843,106.81678,,,,,true,no,name contains a coffee / cafe word
+node,11994419502,ChaCha,Kafe,-6.5919986,106.8167793,,,,,true,yes,no keyword in the name: please check the category
+node,11994456701,Agreya Coffee,Kafe,-6.5925794,106.8168658,,,,,true,no,name contains a coffee / cafe word
+node,11997904259,Athologi Coffee & Tea,Kafe,-6.5818342,106.8134802,,,,,true,no,name contains a coffee / cafe word
+node,11997910972,Tsuin Coffee,Kafe,-6.5819687,106.81724,,,,,true,no,name contains a coffee / cafe word
+node,11997917399,Ejji Coffee Corner,Kafe,-6.5817229,106.8167491,,,,,true,no,name contains a coffee / cafe word
+node,11997918701,Snap Cafe,Kafe,-6.5818328,106.813385,,,,,true,no,name contains a coffee / cafe word
+node,11997974478,Bittersweet by Najla,Kafe,-6.5810801,106.8125736,,,,,true,yes,"no keyword in the name: please check the category; spelling unified from ""Bitter Sweet by Najla"""
+node,11997974479,Boen Roti & Kopitiam,Kafe,-6.5812786,106.8123617,,,,,true,no,name contains a coffee / cafe word
+node,11997978693,Rengganis Coffee,Kafe,-6.5812786,106.8118259,,,,,true,no,name contains a coffee / cafe word
+node,12056409456,Kopyor Bogor,Lainnya,-6.6037974,106.7809257,"Jalan Jabaru II, Kota Bogor",,https://www.instagram.com/kopyorbogor/,Mo-Su 10:00-15:30,true,yes,looks like a drink or snack brand: please check
+node,12468074953,Camp Survivor,Kafe,-6.5792625,106.7744682,"Jalan Dr. Sumeru, Kota Bogor",,https://www.instagram.com/campsurvivor/,Mo-Su 10:00-22:00,true,yes,no keyword in the name: please check the category
+node,12610288281,Duta Jus,Lainnya,-6.6014052,106.7786486,Jalan Raya Ciomas,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,12942594176,Kopi Nako,Kafe,-6.5568032,106.7729764,,,https://www.kopinako.id/,,true,no,name contains a coffee / cafe word
+node,13118726074,Alinuy Cafe,Kafe,-6.5691605,106.7420553,,,,,true,no,name contains a coffee / cafe word
+node,13783931288,Mixue,Lainnya,-6.5341759,106.7863744,,,,,true,no,name looks like a tea / drink / snack / bakery brand
+node,14188854174,Kopi Nako,Kafe,-6.591465,106.8017603,,,https://www.kopinako.id/,,true,no,name contains a coffee / cafe word
+way,158845420,Cabin,Kafe,-6.6087283,106.8110604,,,,,true,yes,no keyword in the name: please check the category
+way,160668328,Kedai Malaka,Kafe,-6.5721806,106.7420202,Jalan Dramaga,,,,true,yes,no keyword in the name: please check the category
+way,163100683,Tanpa Nama,Lainnya,-6.6011634,106.805617,,,,,false,yes,unnamed in the source data: imported inactive until an admin names it
+way,163100874,Kedai Telapak Cafe,Kafe,-6.6024145,106.8062813,,,,,true,no,name contains a coffee / cafe word
+way,163110604,Kebun Kita,Kafe,-6.5948553,106.8064769,,,,,true,yes,no keyword in the name: please check the category
+way,163110610,Starbucks Reserve Bogor,Kafe,-6.5904839,106.8044164,,,,,true,no,known coffee name or chain
+way,183498871,Kopi Tugoh Signature,Kafe,-6.5886948,106.8046772,,,,,true,no,name contains a coffee / cafe word
+way,191351132,Kopi Jalan Pintas,Kafe,-6.5711923,106.7525586,,,,,true,no,name contains a coffee / cafe word
+way,451213522,UD Djaya Coffee House,Kafe,-6.5641204,106.78872,,,,Mo-Su 09:00-21:00,true,no,name contains a coffee / cafe word
+way,481004782,Futura Cafe,Kafe,-6.5679573,106.7465095,,,,,true,no,name contains a coffee / cafe word
+way,481489848,Tenda Kuliner Basis HMS,Kafe,-6.5596372,106.7884538,"Jalan Sholeh Iskandar, Kota Bogor",,,Mo-Su 09:00-21:00,true,yes,no keyword in the name: please check the category
+way,491439941,Amara House,Kafe,-6.5794634,106.7716793,,,,,true,yes,no keyword in the name: please check the category
+way,500713890,Joffee Coffee&Eatery,Kafe,-6.5840812,106.8072272,"Jalan Komplek BPT, Kota Bogor",+6282177773686,https://www.instagram.com/j.offeee,Mo-Su 07:00-22:00,true,no,name contains a coffee / cafe word
+way,588880983,Gerimis Coffee,Kafe,-6.586999,106.788958,Jalan Ciwaringin II,,,,true,no,name contains a coffee / cafe word
+way,973646537,Drink Station - Cibogor,Kafe,-6.5955425,106.7894196,,,,,true,yes,no keyword in the name: please check the category
+way,1038914173,Raindear Coffee and Kitchen - Baranangsiang,Kafe,-6.6034457,106.8102025,,,,,true,no,name contains a coffee / cafe word
+way,1100752121,DPR by HMS,Kafe,-6.5613018,106.7923613,,,,,true,yes,no keyword in the name: please check the category
+way,1120695950,Sisi Barat Cafe,Kafe,-6.5618896,106.7441684,,,,,true,no,name contains a coffee / cafe word
+way,1268573603,Kopi Satu Tudju,Kafe,-6.5981222,106.7899598,"Jalan Paledang, Kota Bogor",,,,true,no,name contains a coffee / cafe word
+way,1286206584,Koloni Food and Space,Kafe,-6.5541569,106.748552,,,,,true,yes,no keyword in the name: please check the category
+way,1286206919,Kebin,Kafe,-6.5691191,106.7571451,,,,,true,yes,no keyword in the name: please check the category
+way,1286207694,Mie Gacoan Yasmin,Lainnya,-6.5647112,106.7629836,,,,,true,yes,name looks like a tea / drink / snack / bakery brand; may not be a cafe: set is_active to false to hide it
+way,1286569416,Madam Coffee,Kafe,-6.5683534,106.7588174,,,,,true,no,name contains a coffee / cafe word
+way,1286802628,Senandung Kopi,Kafe,-6.5774716,106.757495,,,,,true,no,name contains a coffee / cafe word
+way,1286954148,Ulin-Ulin Coffee Park,Kafe,-6.5806132,106.775886,,,,,true,no,name contains a coffee / cafe word
+way,1286955235,Uniko Coffee & Gallery,Kafe,-6.5840617,106.7742019,,,,,true,no,name contains a coffee / cafe word
+way,1287600865,Golden Black,Kafe,-6.556779,106.773831,,,,,true,yes,no keyword in the name: please check the category
+way,1292957594,Kopi Nako,Kafe,-6.603747,106.8110497,,,https://www.kopinako.id/,,true,no,name contains a coffee / cafe word
+way,1422649086,Bingxue,Lainnya,-6.6014314,106.779507,,,,Mo-Su 10:00-22:30,true,no,name looks like a tea / drink / snack / bakery brand
+way,1422649088,Fore Coffee,Kafe,-6.601431,106.7794551,,,,Mo-Fr 07:00-22:00; Sa-Su 07:00-23:00,true,no,name contains a coffee / cafe word
+way,1422650243,Janji Jiwa,Kafe,-6.601444,106.7797458,,,,,true,no,known coffee name or chain
+way,1422650247,Kopi Kenangan,Kafe,-6.6014441,106.779712,,,,,true,no,name contains a coffee / cafe word
