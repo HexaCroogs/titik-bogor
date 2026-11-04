@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:titik_bogor/app.dart';
+import 'package:titik_bogor/core/l10n/app_strings.dart';
 import 'package:titik_bogor/core/network/api_error.dart';
+import 'package:titik_bogor/core/router/splash_minimum.dart';
 import 'package:titik_bogor/core/storage/token_storage.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
-import 'package:titik_bogor/features/profile/data/profile_repository.dart';
-import 'package:titik_bogor/core/router/splash_minimum.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
+import 'package:titik_bogor/features/profile/data/profile_repository.dart';
 
 import '../../helpers/fakes.dart';
 
@@ -37,12 +38,35 @@ Future<void> openProfile(WidgetTester tester, {FakeProfileRepository? profile}) 
   await tester.pumpAndSettle();
 }
 
+Future<void> openSecurityTab(WidgetTester tester) async {
+  await tester.tap(find.byKey(const Key('segment-1')));
+  await tester.pumpAndSettle();
+}
+
+const _invalid = 'The given data was invalid.';
+
 void main() {
-  testWidgets('shows the account details', (tester) async {
+  testWidgets('shows the profile card, stats and tabs', (tester) async {
     await openProfile(tester);
 
-    expect(find.text('test@example.com'), findsOneWidget);
-    expect(find.text('Edit profile'), findsOneWidget);
+    final header = find.byKey(const Key('profile-header'));
+    expect(find.descendant(of: header, matching: find.text('Test User')), findsOneWidget);
+    expect(find.descendant(of: header, matching: find.text('@test_user')), findsOneWidget);
+    expect(find.text(AppStrings.statPoints), findsOneWidget);
+    expect(find.text(AppStrings.statCheckins), findsOneWidget);
+    expect(find.text(AppStrings.tabEdit), findsOneWidget);
+    expect(find.text(AppStrings.tabSecurity), findsOneWidget);
+  });
+
+  testWidgets('switching tabs swaps the forms', (tester) async {
+    await openProfile(tester);
+    expect(find.byKey(const Key('profile-name')), findsOneWidget);
+    expect(find.byKey(const Key('current-password')), findsNothing);
+
+    await openSecurityTab(tester);
+
+    expect(find.byKey(const Key('current-password')), findsOneWidget);
+    expect(find.byKey(const Key('profile-name')), findsNothing);
   });
 
   testWidgets('saving the profile updates the displayed name', (tester) async {
@@ -59,7 +83,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('Profile updated'), findsOneWidget);
+    expect(find.text(AppStrings.profileSaved), findsOneWidget);
   });
 
   testWidgets('shows the server error when the username is taken', (tester) async {
@@ -67,7 +91,7 @@ void main() {
       tester,
       profile: FakeProfileRepository(
         updateError: const ApiError(
-          message: 'The given data was invalid.',
+          message: _invalid,
           code: 'VALIDATION_FAILED',
           statusCode: 422,
           fieldErrors: {
@@ -85,16 +109,14 @@ void main() {
 
   testWidgets('changing the password shows a confirmation', (tester) async {
     await openProfile(tester);
+    await openSecurityTab(tester);
 
     await tester.enterText(find.byKey(const Key('current-password')), 'old-pass-123');
     await tester.enterText(find.byKey(const Key('new-password')), 'brand-new-pass-1');
     await tester.tap(find.byKey(const Key('password-save')));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Password changed. Your other devices were signed out.'),
-      findsOneWidget,
-    );
+    expect(find.text(AppStrings.passwordChanged), findsOneWidget);
   });
 
   testWidgets('a wrong current password shows the server message', (tester) async {
@@ -102,7 +124,7 @@ void main() {
       tester,
       profile: FakeProfileRepository(
         passwordError: const ApiError(
-          message: 'The given data was invalid.',
+          message: _invalid,
           code: 'VALIDATION_FAILED',
           statusCode: 422,
           fieldErrors: {
@@ -111,6 +133,7 @@ void main() {
         ),
       ),
     );
+    await openSecurityTab(tester);
 
     await tester.enterText(find.byKey(const Key('current-password')), 'wrong-pass-123');
     await tester.enterText(find.byKey(const Key('new-password')), 'brand-new-pass-1');
@@ -122,26 +145,27 @@ void main() {
 
   testWidgets('deleting the account signs the user out', (tester) async {
     await openProfile(tester);
+    await openSecurityTab(tester);
 
     await tester.tap(find.byKey(const Key('delete-account')));
     await tester.pumpAndSettle();
-    expect(find.text('Delete account?'), findsOneWidget);
+    expect(find.text(AppStrings.deleteTitle), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('dialog-password')), 'secret-pass-123');
     await tester.tap(find.byKey(const Key('confirm-delete')));
     await tester.pumpAndSettle();
 
-    // Back on the login screen, with the dialog gone.
+    // Back on the login screen, with the sheet gone.
     expect(find.byKey(const Key('email')), findsOneWidget);
-    expect(find.text('Delete account?'), findsNothing);
+    expect(find.text(AppStrings.deleteTitle), findsNothing);
   });
 
-  testWidgets('a wrong password keeps the account and the dialog open', (tester) async {
+  testWidgets('a wrong password keeps the account and the sheet open', (tester) async {
     await openProfile(
       tester,
       profile: FakeProfileRepository(
         deleteError: const ApiError(
-          message: 'The given data was invalid.',
+          message: _invalid,
           code: 'VALIDATION_FAILED',
           statusCode: 422,
           fieldErrors: {
@@ -150,6 +174,7 @@ void main() {
         ),
       ),
     );
+    await openSecurityTab(tester);
 
     await tester.tap(find.byKey(const Key('delete-account')));
     await tester.pumpAndSettle();
@@ -159,6 +184,29 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('The password is incorrect.'), findsOneWidget);
-    expect(find.text('Delete account?'), findsOneWidget);
+    expect(find.text(AppStrings.deleteTitle), findsOneWidget);
+  });
+
+  testWidgets('cancelling the sheet keeps the user signed in', (tester) async {
+    await openProfile(tester);
+    await openSecurityTab(tester);
+
+    await tester.tap(find.byKey(const Key('delete-account')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('cancel-delete')));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.deleteTitle), findsNothing);
+    expect(find.byKey(const Key('current-password')), findsOneWidget);
+  });
+
+  testWidgets('logging out from the profile returns to login', (tester) async {
+    await openProfile(tester);
+
+    await tester.tap(find.byKey(const Key('profile-logout')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('email')), findsOneWidget);
   });
 }

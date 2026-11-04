@@ -1,0 +1,42 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:titik_bogor/core/utils/format.dart';
+import 'package:titik_bogor/features/auth/data/app_user.dart';
+
+void main() {
+  test('initialsOf uses the first two words', () {
+    expect(initialsOf('Muhammad Fauzan'), 'MF');
+    expect(initialsOf('Muhammad Fauzan Abdullah'), 'MF');
+    expect(initialsOf('fauzan'), 'FA');
+    expect(initialsOf('   '), '?');
+  });
+
+  test('monthYear uses Indonesian month names', () {
+    expect(monthYear(DateTime(2026, 9, 3)), 'Sep 2026');
+    expect(monthYear(DateTime(2026, 10, 1)), 'Okt 2026');
+    expect(monthYear(DateTime(2026, 8, 1)), 'Agu 2026');
+  });
+
+  test('formatThousands uses dots', () {
+    expect(formatThousands(0), '0');
+    expect(formatThousands(999), '999');
+    expect(formatThousands(1000), '1.000');
+    expect(formatThousands(1284), '1.284');
+    expect(formatThousands(1234567), '1.234.567');
+  });
+
+  test('AppUser reads the join date and builds initials', () {
+    final user = AppUser.fromJson({
+      'id': 1,
+      'name': 'Muhammad Fauzan',
+      'username': 'fauzan_ngopi',
+      'email': 'fauzan@example.com',
+      'role': 'user',
+      'total_points': 27,
+      'total_checkins': 4,
+      'created_at': '2026-11-03T10:00:00+00:00',
+    });
+
+    expect(user.initials, 'MF');
+    expect(user.createdAt?.year, 2026);
+  });
+}

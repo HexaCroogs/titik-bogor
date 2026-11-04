@@ -45,7 +45,7 @@ void main() {
     await pumpApp(tester);
 
     expect(find.byKey(const Key('email')), findsOneWidget);
-    expect(find.text('Hello, Test User'), findsNothing);
+    expect(find.text(AppStrings.homeGreeting('Test User')), findsNothing);
   });
 
   testWidgets('the login screen follows the design copy', (tester) async {
@@ -59,7 +59,7 @@ void main() {
   testWidgets('restores a stored session and shows the home screen', (tester) async {
     await pumpApp(tester, storage: InMemoryTokenStorage('stored-token'));
 
-    expect(find.text('Hello, Test User'), findsOneWidget);
+    expect(find.text(AppStrings.homeGreeting('Test User')), findsOneWidget);
   });
 
   testWidgets('logging in opens the home screen', (tester) async {
@@ -69,7 +69,7 @@ void main() {
     await tester.tap(find.byKey(const Key('submit')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Hello, Test User'), findsOneWidget);
+    expect(find.text(AppStrings.homeGreeting('Test User')), findsOneWidget);
   });
 
   testWidgets('shows the server message when the login fails', (tester) async {
@@ -89,7 +89,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('The email or password is incorrect.'), findsOneWidget);
-    expect(find.text('Hello, Test User'), findsNothing);
+    expect(find.text(AppStrings.homeGreeting('Test User')), findsNothing);
   });
 
   testWidgets('asks for required fields before calling the server', (tester) async {
@@ -131,13 +131,15 @@ void main() {
 
   testWidgets('logging out returns to the login screen', (tester) async {
     await pumpApp(tester, storage: InMemoryTokenStorage('stored-token'));
-    expect(find.text('Hello, Test User'), findsOneWidget);
+    expect(find.text(AppStrings.homeGreeting('Test User')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('logout')));
+    await tester.tap(find.byKey(const Key('go-profile')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('profile-logout')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('email')), findsOneWidget);
-    expect(find.text('Hello, Test User'), findsNothing);
+    expect(find.text(AppStrings.homeGreeting('Test User')), findsNothing);
   });
 
   testWidgets('offers a retry when the server cannot be reached at startup', (tester) async {

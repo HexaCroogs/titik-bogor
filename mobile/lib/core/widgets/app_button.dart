@@ -12,6 +12,7 @@ class AppButton extends StatefulWidget {
     required this.onPressed,
     this.loading = false,
     this.ghost = false,
+    this.danger = false,
   });
 
   final String label;
@@ -20,6 +21,9 @@ class AppButton extends StatefulWidget {
 
   /// The outlined, transparent style (design: `.btn.ghost`).
   final bool ghost;
+
+  /// Red fill, for destructive actions like deleting the account.
+  final bool danger;
 
   @override
   State<AppButton> createState() => _AppButtonState();
@@ -60,7 +64,13 @@ class _AppButtonState extends State<AppButton> {
           width: double.infinity,
           child: widget.ghost
               ? OutlinedButton(onPressed: onTap, child: child)
-              : FilledButton(onPressed: onTap, child: child),
+              : FilledButton(
+                  style: widget.danger
+                      ? FilledButton.styleFrom(backgroundColor: AppColors.red)
+                      : null,
+                  onPressed: onTap,
+                  child: child,
+                ),
         ),
       ),
     );

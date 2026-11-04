@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/app_strings.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/main_header.dart';
 import '../../auth/presentation/auth_controller.dart';
 
+/// Placeholder home. The map and place list arrive in Milestone 3.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -14,29 +18,38 @@ class HomeScreen extends ConsumerWidget {
     // The router sends signed-out users to login; this is just a safety net.
     if (user == null) return const SizedBox.shrink();
 
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Titik Bogor')),
+      appBar: MainHeader(
+        initials: user.initials,
+        onProfile: () => context.push('/profile'),
+      ),
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Hello, ${user.name}', style: Theme.of(context).textTheme.headlineSmall),
-            Text('@${user.username}'),
-            const SizedBox(height: 8),
-            Text('${user.totalPoints} points'),
-            const SizedBox(height: 24),
-            FilledButton.tonal(
-              key: const Key('go-profile'),
-              onPressed: () => context.push('/profile'),
-              child: const Text('Profile'),
-            ),
-            const SizedBox(height: 12),
-            FilledButton(
-              key: const Key('logout'),
-              onPressed: () => ref.read(authControllerProvider.notifier).logout(),
-              child: const Text('Log out'),
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 8,
+            children: [
+              Text(
+                AppStrings.homeGreeting(user.name),
+                textAlign: TextAlign.center,
+                style: textTheme.headlineSmall,
+              ),
+              Text(
+                '@${user.username}',
+                style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
+              ),
+              Text(AppStrings.homePoints(user.totalPoints), style: textTheme.bodyMedium),
+              const SizedBox(height: 16),
+              Text(
+                AppStrings.homeComingSoon,
+                textAlign: TextAlign.center,
+                style: textTheme.bodySmall,
+              ),
+            ],
+          ),
         ),
       ),
     );
