@@ -39,4 +39,13 @@ void main() {
     expect(user.initials, 'MF');
     expect(user.createdAt?.year, 2026);
   });
+
+    test('formatDistance switches from meters to kilometers', () {
+    expect(formatDistance(0), '0 m');
+    expect(formatDistance(450), '450 m');
+    expect(formatDistance(999), '999 m');
+    expect(formatDistance(1260), '1,3 km');
+    expect(formatDistance(2300), '2,3 km');
+    expect(formatDistance(12040), '12,0 km');
+  });
 }
