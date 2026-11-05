@@ -14,6 +14,29 @@ class Cafe extends Model
     /** @use HasFactory<CafeFactory> */
     use HasFactory, SoftDeletes;
 
+    /** Columns shown in lists. The raw PostGIS `location` is never selected. */
+    public const LIST_COLUMNS = [
+        'cafes.id',
+        'cafes.category_id',
+        'cafes.name',
+        'cafes.address',
+        'cafes.latitude',
+        'cafes.longitude',
+        'cafes.rating_avg',
+        'cafes.rating_count',
+    ];
+
+    public const DETAIL_COLUMNS = [
+        ...self::LIST_COLUMNS,
+        'cafes.description',
+        'cafes.phone',
+        'cafes.website',
+        'cafes.opening_hours',
+    ];
+
+    /** A PostGIS point from two bound values: longitude first, then latitude. */
+    private const POINT_SQL = 'ST_SetSRID(ST_MakePoint(CAST(? AS double precision), CAST(? AS double precision)), 4326)::geography';
+
     /**
      * Rating aggregates and import source fields are deliberately not
      * mass-assignable: the application sets them, not request data.
@@ -58,6 +81,47 @@ class Cafe extends Model
 
     public function scopeActive(Builder $query): void
     {
-        $query->where('is_active', true);
+        $query->where('cafes.is_active', true);
+    }
+
+    /** Selects the list columns and loads the category. Call this before the distance scope. */
+    public function scopeForListing(Builder $query): void
+    {
+        $query->select(self::LIST_COLUMNS)->with('category:id,name,slug');
+    }
+
+    public function scopeForDetail(Builder $query): void
+    {
+        $query->select(self::DETAIL_COLUMNS)->with('category:id,name,slug');
+    }
+
+    /** Adds a `distance_m` column: meters from the given point, calculated by PostGIS. */
+    public function scopeWithDistanceFrom(Builder $query, float $latitude, float $longitude): void
+    {
+        $query->selectRaw(
+            'ST_Distance(cafes.location, '.self::POINT_SQL.') as distance_m',
+            [$longitude, $latitude],
+        );
+    }
+
+    /** Keeps only cafes within $meters of the point (uses the spatial index). */
+    public function scopeWithinRadius(Builder $query, float $latitude, float $longitude, float $meters): void
+    {
+        $query->whereRaw(
+            'ST_DWithin(cafes.location, '.self::POINT_SQL.', CAST(? AS double precision))',
+            [$longitude, $latitude, $meters],
+        );
+    }
+
+    /** Case-insensitive "contains" search on name and address. */
+    public function scopeSearch(Builder $query, string $term): void
+    {
+        // Escape LIKE wildcards so a user typing "%" or "_" searches for those characters.
+        $like = '%'.addcslashes($term, '\\%_').'%';
+
+        $query->where(function (Builder $inner) use ($like) {
+            $inner->where('cafes.name', 'ilike', $like)
+                ->orWhere('cafes.address', 'ilike', $like);
+        });
     }
 }
