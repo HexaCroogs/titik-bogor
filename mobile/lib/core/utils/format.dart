@@ -24,3 +24,11 @@ String monthYear(DateTime date) => '${_months[date.month - 1]} ${date.year}';
 String formatThousands(int value) {
   return value.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
 }
+
+
+/// 450 becomes "450 m", 1260 becomes "1,3 km" (Indonesian decimal comma).
+String formatDistance(int meters) {
+  if (meters < 1000) return '$meters m';
+
+  return '${(meters / 1000).toStringAsFixed(1).replaceAll('.', ',')} km';
+}

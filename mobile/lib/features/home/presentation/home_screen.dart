@@ -6,8 +6,9 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/main_header.dart';
 import '../../auth/presentation/auth_controller.dart';
+import 'location_check_card.dart';
 
-/// Placeholder home. The map and place list arrive in Milestone 3.
+/// Placeholder home. The map and place list arrive in Step 26.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -26,7 +27,7 @@ class HomeScreen extends ConsumerWidget {
         onProfile: () => context.push('/profile'),
       ),
       body: Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -48,6 +49,8 @@ class HomeScreen extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: textTheme.bodySmall,
               ),
+              const SizedBox(height: 16),
+              const LocationCheckCard(),
             ],
           ),
         ),

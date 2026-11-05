@@ -5,6 +5,7 @@ import 'package:titik_bogor/features/auth/data/app_user.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
 import 'package:titik_bogor/features/profile/data/profile_repository.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
+import 'package:titik_bogor/features/location/data/location_service.dart';
 
 const testUser = AppUser(
   id: 1,
@@ -117,4 +118,49 @@ class InMemoryOnboardingStorage implements OnboardingStorage {
   Future<void> markSeen() async {
     seen = true;
   }
+}
+
+final bogorLocation = UserLocation(
+  latitude: -6.5950,
+  longitude: 106.7942,
+  accuracyMeters: 12,
+  capturedAt: DateTime(2026, 11, 5, 10),
+);
+
+class FakeLocationService implements LocationService {
+  FakeLocationService({
+    this.currentStatus = LocationStatus.granted,
+    this.requestResult,
+    this.failure,
+  });
+
+  LocationStatus currentStatus;
+
+  /// What the permission prompt returns; defaults to [currentStatus].
+  LocationStatus? requestResult;
+  LocationException? failure;
+  int requestCalls = 0;
+  int readCalls = 0;
+
+  @override
+  Future<LocationStatus> status() async => currentStatus;
+
+  @override
+  Future<LocationStatus> requestPermission() async {
+    requestCalls++;
+    return requestResult ?? currentStatus;
+  }
+
+  @override
+  Future<UserLocation> currentLocation() async {
+    readCalls++;
+    if (failure != null) throw failure!;
+    return bogorLocation;
+  }
+
+  @override
+  Future<bool> openAppSettings() async => true;
+
+  @override
+  Future<bool> openLocationSettings() async => true;
 }
