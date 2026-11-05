@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "58e09721-7a38-4c80-aa37-3b3c60cc65c4",
+        "_postman_id": "3df5a33d-cce8-4468-97ae-f3b34237f556",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -153,6 +153,316 @@
                             "header": [],
                             "code": 401,
                             "body": "{\"message\":\"Unauthenticated.\",\"code\":\"UNAUTHENTICATED\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Cafes",
+            "description": "",
+            "item": [
+                {
+                    "name": "List categories",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/categories",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/categories"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "The four categories, in display order."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"},{\"id\":2,\"name\":\"Warkop\",\"slug\":\"warkop\"},{\"id\":3,\"name\":\"Warmindo\",\"slug\":\"warmindo\"},{\"id\":4,\"name\":\"Lainnya\",\"slug\":\"lainnya\"}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "List cafes",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/cafes",
+                            "query": [
+                                {
+                                    "key": "q",
+                                    "value": "kopi",
+                                    "description": "Search by name or address, case-insensitive.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "category_id",
+                                    "value": "1",
+                                    "description": "Only this category.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "min_rating",
+                                    "value": "4",
+                                    "description": "Minimum average rating, 0 to 5.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lat",
+                                    "value": "-6.595",
+                                    "description": "Your latitude. Required with `lng`, `max_distance_m` or `sort=distance`.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "106.7942",
+                                    "description": "Your longitude.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "max_distance_m",
+                                    "value": "3000",
+                                    "description": "Only cafes within this many meters (needs `lat` and `lng`).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "distance",
+                                    "description": "`distance` (default when a location is given), `rating`, or `name` (default otherwise).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "20",
+                                    "description": "Page size, 1 to 50 (default 20).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Page number.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes?q=kopi&category_id=1&min_rating=4&lat=-6.595&lng=106.7942&max_distance_m=3000&sort=distance&per_page=20&page=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"distance\",\"per_page\":1}"
+                        },
+                        "description": "Active cafes only, paginated. Search, filters and sorting can be combined. When `lat` and `lng` are sent, every cafe includes `distance_m` (meters, calculated by PostGIS)."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"},\"address\":null,\"latitude\":-6.5953,\"longitude\":106.7948,\"rating_avg\":0.0,\"rating_count\":0,\"distance_m\":75}],\"links\":{\"first\":\"http:\/\/localhost:8000\/api\/v1\/cafes?page=1\",\"last\":\"http:\/\/localhost:8000\/api\/v1\/cafes?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":1}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"lat\":[\"The lat field is required when sort is distance.\"]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Nearby cafes",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/cafes\/nearby",
+                            "query": [
+                                {
+                                    "key": "lat",
+                                    "value": "-6.595",
+                                    "description": "Your latitude.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "106.7942",
+                                    "description": "Your longitude.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "radius_m",
+                                    "value": "1500",
+                                    "description": "Search radius in meters.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/nearby?lat=-6.595&lng=106.7942&radius_m=1500"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"lat\":-89,\"lng\":-179,\"radius_m\":1}"
+                        },
+                        "description": "The closest active cafes to a point, nearest first. The radius defaults to 3 km and is capped at 20 km; at most 50 cafes are returned."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"},\"address\":null,\"latitude\":-6.5953,\"longitude\":106.7948,\"rating_avg\":0.0,\"rating_count\":0,\"distance_m\":75}]}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"lat\":[\"The lat field is required.\"]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Map markers",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/cafes\/map",
+                            "query": [
+                                {
+                                    "key": "bbox",
+                                    "value": "106.78,-6.61,106.81,-6.58",
+                                    "description": "West, south, east, north in decimal degrees.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "category_id",
+                                    "value": "1",
+                                    "description": "Only this category.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/map?bbox=106.78%2C-6.61%2C106.81%2C-6.58&category_id=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"category_id\":16,\"bbox\":\"1,42.3268)))\"}"
+                        },
+                        "description": "Every active cafe as a small record (id, name, position, category), for drawing pins. Pass `bbox` to get only the cafes in the visible part of the map."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":12,\"name\":\"Bean Spot\",\"latitude\":-6.5953,\"longitude\":106.7948,\"category_id\":1}]}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"bbox\":[\"The bbox must be west,south,east,north with west < east and south < north.\"]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cafe details",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/cafes\/:id",
+                            "query": [
+                                {
+                                    "key": "lat",
+                                    "value": "-6.595",
+                                    "description": "Your latitude.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "106.7942",
+                                    "description": "Your longitude.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/:id?lat=-6.595&lng=106.7942",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 12,
+                                    "description": "The cafe id."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"lat\":-89,\"lng\":-179}"
+                        },
+                        "description": "Everything about one active cafe. Send `lat` and `lng` to also get `distance_m`. Hidden, deleted and unknown cafes all answer `404`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"},\"address\":\"Jalan Raya Pajajaran, Kota Bogor\",\"latitude\":-6.5953,\"longitude\":106.7948,\"rating_avg\":0.0,\"rating_count\":0,\"distance_m\":75,\"description\":null,\"phone\":\"+6281234567890\",\"website\":\"https:\/\/example.com\",\"opening_hours\":\"Mo-Su 08:00-22:00\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         }
                     ]

@@ -11,6 +11,9 @@ tags:
     name: Authentication
     description: ''
   -
+    name: Cafes
+    description: ''
+  -
     name: Health
     description: ''
   -
@@ -331,6 +334,801 @@ paths:
                     example: UNAUTHENTICATED
       tags:
         - Authentication
+  /api/v1/categories:
+    get:
+      summary: 'List categories'
+      operationId: listCategories
+      description: 'The four categories, in display order.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      name: Kafe
+                      slug: kafe
+                    -
+                      id: 2
+                      name: Warkop
+                      slug: warkop
+                    -
+                      id: 3
+                      name: Warmindo
+                      slug: warmindo
+                    -
+                      id: 4
+                      name: Lainnya
+                      slug: lainnya
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        name: Kafe
+                        slug: kafe
+                      -
+                        id: 2
+                        name: Warkop
+                        slug: warkop
+                      -
+                        id: 3
+                        name: Warmindo
+                        slug: warmindo
+                      -
+                        id: 4
+                        name: Lainnya
+                        slug: lainnya
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        name:
+                          type: string
+                          example: Kafe
+                        slug:
+                          type: string
+                          example: kafe
+      tags:
+        - Cafes
+  /api/v1/cafes:
+    get:
+      summary: 'List cafes'
+      operationId: listCafes
+      description: 'Active cafes only, paginated. Search, filters and sorting can be combined. When `lat` and `lng` are sent, every cafe includes `distance_m` (meters, calculated by PostGIS).'
+      parameters:
+        -
+          in: query
+          name: q
+          description: 'Search by name or address, case-insensitive.'
+          example: kopi
+          required: false
+          schema:
+            type: string
+            description: 'Search by name or address, case-insensitive.'
+            example: kopi
+        -
+          in: query
+          name: category_id
+          description: 'Only this category.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Only this category.'
+            example: 1
+        -
+          in: query
+          name: min_rating
+          description: 'Minimum average rating, 0 to 5.'
+          example: 4.0
+          required: false
+          schema:
+            type: number
+            description: 'Minimum average rating, 0 to 5.'
+            example: 4.0
+        -
+          in: query
+          name: lat
+          description: 'Your latitude. Required with `lng`, `max_distance_m` or `sort=distance`.'
+          example: -6.595
+          required: false
+          schema:
+            type: number
+            description: 'Your latitude. Required with `lng`, `max_distance_m` or `sort=distance`.'
+            example: -6.595
+        -
+          in: query
+          name: lng
+          description: 'Your longitude.'
+          example: 106.7942
+          required: false
+          schema:
+            type: number
+            description: 'Your longitude.'
+            example: 106.7942
+        -
+          in: query
+          name: max_distance_m
+          description: 'Only cafes within this many meters (needs `lat` and `lng`).'
+          example: 3000
+          required: false
+          schema:
+            type: integer
+            description: 'Only cafes within this many meters (needs `lat` and `lng`).'
+            example: 3000
+        -
+          in: query
+          name: sort
+          description: '`distance` (default when a location is given), `rating`, or `name` (default otherwise).'
+          example: distance
+          required: false
+          schema:
+            type: string
+            description: '`distance` (default when a location is given), `rating`, or `name` (default otherwise).'
+            example: distance
+        -
+          in: query
+          name: per_page
+          description: 'Page size, 1 to 50 (default 20).'
+          example: 20
+          required: false
+          schema:
+            type: integer
+            description: 'Page size, 1 to 50 (default 20).'
+            example: 20
+        -
+          in: query
+          name: page
+          description: 'Page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Page number.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 12
+                      name: 'Bean Spot'
+                      category:
+                        id: 1
+                        name: Kafe
+                        slug: kafe
+                      address: null
+                      latitude: -6.5953
+                      longitude: 106.7948
+                      rating_avg: 0.0
+                      rating_count: 0
+                      distance_m: 75
+                  links:
+                    first: 'http://localhost:8000/api/v1/cafes?page=1'
+                    last: 'http://localhost:8000/api/v1/cafes?page=1'
+                    prev: null
+                    next: null
+                  meta:
+                    current_page: 1
+                    last_page: 1
+                    per_page: 20
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 12
+                        name: 'Bean Spot'
+                        category:
+                          id: 1
+                          name: Kafe
+                          slug: kafe
+                        address: null
+                        latitude: -6.5953
+                        longitude: 106.7948
+                        rating_avg: 0
+                        rating_count: 0
+                        distance_m: 75
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 12
+                        name:
+                          type: string
+                          example: 'Bean Spot'
+                        category:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: Kafe
+                            slug:
+                              type: string
+                              example: kafe
+                        address:
+                          type: string
+                          example: null
+                          nullable: true
+                        latitude:
+                          type: number
+                          example: -6.5953
+                        longitude:
+                          type: number
+                          example: 106.7948
+                        rating_avg:
+                          type: number
+                          example: 0.0
+                        rating_count:
+                          type: integer
+                          example: 0
+                        distance_m:
+                          type: integer
+                          example: 75
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://localhost:8000/api/v1/cafes?page=1'
+                      last:
+                        type: string
+                        example: 'http://localhost:8000/api/v1/cafes?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 1
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The given data was invalid.'
+                  code: VALIDATION_FAILED
+                  errors:
+                    lat:
+                      - 'The lat field is required when sort is distance.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The given data was invalid.'
+                  code:
+                    type: string
+                    example: VALIDATION_FAILED
+                  errors:
+                    type: object
+                    properties:
+                      lat:
+                        type: array
+                        example:
+                          - 'The lat field is required when sort is distance.'
+                        items:
+                          type: string
+      tags:
+        - Cafes
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                q:
+                  type: string
+                  description: 'Must not be greater than 100 characters.'
+                  example: b
+                  nullable: true
+                category_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                min_rating:
+                  type: number
+                  description: 'Must be between 0 and 5.'
+                  example: 1
+                  nullable: true
+                lat:
+                  type: number
+                  description: 'This field is required when <code>lng</code> or <code>max_distance_m</code> is present. This field is required when <code>sort</code> is <code>distance</code>. Must be between -90 and 90.'
+                  example: -90
+                  nullable: true
+                lng:
+                  type: number
+                  description: 'This field is required when <code>lat</code> or <code>max_distance_m</code> is present. This field is required when <code>sort</code> is <code>distance</code>. Must be between -180 and 180.'
+                  example: -179
+                  nullable: true
+                max_distance_m:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 100000.'
+                  example: 17
+                  nullable: true
+                sort:
+                  type: string
+                  description: ''
+                  example: distance
+                  enum:
+                    - distance
+                    - rating
+                    - name
+                  nullable: true
+                per_page:
+                  type: integer
+                  description: 'Must be between 1 and 50.'
+                  example: 1
+                  nullable: true
+  /api/v1/cafes/nearby:
+    get:
+      summary: 'Nearby cafes'
+      operationId: nearbyCafes
+      description: 'The closest active cafes to a point, nearest first. The radius defaults to 3 km and is capped at 20 km; at most 50 cafes are returned.'
+      parameters:
+        -
+          in: query
+          name: lat
+          description: 'Your latitude.'
+          example: -6.595
+          required: true
+          schema:
+            type: number
+            description: 'Your latitude.'
+            example: -6.595
+        -
+          in: query
+          name: lng
+          description: 'Your longitude.'
+          example: 106.7942
+          required: true
+          schema:
+            type: number
+            description: 'Your longitude.'
+            example: 106.7942
+        -
+          in: query
+          name: radius_m
+          description: 'Search radius in meters.'
+          example: 1500
+          required: false
+          schema:
+            type: integer
+            description: 'Search radius in meters.'
+            example: 1500
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 12
+                      name: 'Bean Spot'
+                      category:
+                        id: 1
+                        name: Kafe
+                        slug: kafe
+                      address: null
+                      latitude: -6.5953
+                      longitude: 106.7948
+                      rating_avg: 0.0
+                      rating_count: 0
+                      distance_m: 75
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 12
+                        name: 'Bean Spot'
+                        category:
+                          id: 1
+                          name: Kafe
+                          slug: kafe
+                        address: null
+                        latitude: -6.5953
+                        longitude: 106.7948
+                        rating_avg: 0
+                        rating_count: 0
+                        distance_m: 75
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 12
+                        name:
+                          type: string
+                          example: 'Bean Spot'
+                        category:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            name:
+                              type: string
+                              example: Kafe
+                            slug:
+                              type: string
+                              example: kafe
+                        address:
+                          type: string
+                          example: null
+                          nullable: true
+                        latitude:
+                          type: number
+                          example: -6.5953
+                        longitude:
+                          type: number
+                          example: 106.7948
+                        rating_avg:
+                          type: number
+                          example: 0.0
+                        rating_count:
+                          type: integer
+                          example: 0
+                        distance_m:
+                          type: integer
+                          example: 75
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The given data was invalid.'
+                  code: VALIDATION_FAILED
+                  errors:
+                    lat:
+                      - 'The lat field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The given data was invalid.'
+                  code:
+                    type: string
+                    example: VALIDATION_FAILED
+                  errors:
+                    type: object
+                    properties:
+                      lat:
+                        type: array
+                        example:
+                          - 'The lat field is required.'
+                        items:
+                          type: string
+      tags:
+        - Cafes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  description: 'Must be between -90 and 90.'
+                  example: -89
+                lng:
+                  type: number
+                  description: 'Must be between -180 and 180.'
+                  example: -179
+                radius_m:
+                  type: integer
+                  description: 'Must be between 1 and 20000.'
+                  example: 1
+                  nullable: true
+              required:
+                - lat
+                - lng
+  /api/v1/cafes/map:
+    get:
+      summary: 'Map markers'
+      operationId: mapMarkers
+      description: 'Every active cafe as a small record (id, name, position, category), for drawing pins. Pass `bbox` to get only the cafes in the visible part of the map.'
+      parameters:
+        -
+          in: query
+          name: bbox
+          description: 'West, south, east, north in decimal degrees.'
+          example: '106.78,-6.61,106.81,-6.58'
+          required: false
+          schema:
+            type: string
+            description: 'West, south, east, north in decimal degrees.'
+            example: '106.78,-6.61,106.81,-6.58'
+        -
+          in: query
+          name: category_id
+          description: 'Only this category.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Only this category.'
+            example: 1
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 12
+                      name: 'Bean Spot'
+                      latitude: -6.5953
+                      longitude: 106.7948
+                      category_id: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 12
+                        name: 'Bean Spot'
+                        latitude: -6.5953
+                        longitude: 106.7948
+                        category_id: 1
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 12
+                        name:
+                          type: string
+                          example: 'Bean Spot'
+                        latitude:
+                          type: number
+                          example: -6.5953
+                        longitude:
+                          type: number
+                          example: 106.7948
+                        category_id:
+                          type: integer
+                          example: 1
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The given data was invalid.'
+                  code: VALIDATION_FAILED
+                  errors:
+                    bbox:
+                      - 'The bbox must be west,south,east,north with west < east and south < north.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The given data was invalid.'
+                  code:
+                    type: string
+                    example: VALIDATION_FAILED
+                  errors:
+                    type: object
+                    properties:
+                      bbox:
+                        type: array
+                        example:
+                          - 'The bbox must be west,south,east,north with west < east and south < north.'
+                        items:
+                          type: string
+      tags:
+        - Cafes
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                  nullable: true
+                bbox:
+                  type: string
+                  description: 'Must match the regex /^-?\d+(\.\d+)?(,-?\d+(\.\d+)?){3}$/.'
+                  example: '1,42.3268)))'
+                  nullable: true
+  '/api/v1/cafes/{id}':
+    get:
+      summary: 'Cafe details'
+      operationId: cafeDetails
+      description: 'Everything about one active cafe. Send `lat` and `lng` to also get `distance_m`. Hidden, deleted and unknown cafes all answer `404`.'
+      parameters:
+        -
+          in: query
+          name: lat
+          description: 'Your latitude.'
+          example: -6.595
+          required: false
+          schema:
+            type: number
+            description: 'Your latitude.'
+            example: -6.595
+        -
+          in: query
+          name: lng
+          description: 'Your longitude.'
+          example: 106.7942
+          required: false
+          schema:
+            type: number
+            description: 'Your longitude.'
+            example: 106.7942
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 12
+                    name: 'Bean Spot'
+                    category:
+                      id: 1
+                      name: Kafe
+                      slug: kafe
+                    address: 'Jalan Raya Pajajaran, Kota Bogor'
+                    latitude: -6.5953
+                    longitude: 106.7948
+                    rating_avg: 0.0
+                    rating_count: 0
+                    distance_m: 75
+                    description: null
+                    phone: '+6281234567890'
+                    website: 'https://example.com'
+                    opening_hours: 'Mo-Su 08:00-22:00'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 12
+                      name:
+                        type: string
+                        example: 'Bean Spot'
+                      category:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: Kafe
+                          slug:
+                            type: string
+                            example: kafe
+                      address:
+                        type: string
+                        example: 'Jalan Raya Pajajaran, Kota Bogor'
+                      latitude:
+                        type: number
+                        example: -6.5953
+                      longitude:
+                        type: number
+                        example: 106.7948
+                      rating_avg:
+                        type: number
+                        example: 0.0
+                      rating_count:
+                        type: integer
+                        example: 0
+                      distance_m:
+                        type: integer
+                        example: 75
+                      description:
+                        type: string
+                        example: null
+                        nullable: true
+                      phone:
+                        type: string
+                        example: '+6281234567890'
+                      website:
+                        type: string
+                        example: 'https://example.com'
+                      opening_hours:
+                        type: string
+                        example: 'Mo-Su 08:00-22:00'
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Resource not found.'
+                  code: NOT_FOUND
+                properties:
+                  message:
+                    type: string
+                    example: 'Resource not found.'
+                  code:
+                    type: string
+                    example: NOT_FOUND
+      tags:
+        - Cafes
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  description: 'This field is required when <code>lng</code> is present. Must be between -90 and 90.'
+                  example: -89
+                  nullable: true
+                lng:
+                  type: number
+                  description: 'This field is required when <code>lat</code> is present. Must be between -180 and 180.'
+                  example: -179
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The cafe id.'
+        example: 12
+        required: true
+        schema:
+          type: integer
   /api/v1/health:
     get:
       summary: 'Health check'
