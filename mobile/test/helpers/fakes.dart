@@ -214,7 +214,7 @@ class FakeCafeRepository extends Fake implements CafeRepository {
   bool failFirstList;
   final List<CafeMarker> markerList;
 
-  /// Specific details by cafe id; other ids get a generic "Detail <id>".
+  /// Specific details by cafe id; other ids get a generic "Detail id".
   final Map<int, CafeDetail> details;
   final ApiError? detailError;
 
