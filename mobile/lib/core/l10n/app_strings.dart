@@ -52,6 +52,9 @@ abstract final class AppStrings {
   static String homePoints(int points) => '$points poin';
   static const homeComingSoon = 'Peta dan daftar tempat segera hadir.';
 
+  // Navigation
+  static const navExplore = 'Jelajah';
+
   // Explore
   static const exploreTitle = 'Jelajah Bogor';
   static String exploreCount(int count) => '$count titik ngopi ditemukan';
@@ -65,6 +68,18 @@ abstract final class AppStrings {
   static const emptyBody = 'Coba kata kunci lain atau perluas jarak pencarian.';
   static const loadError = 'Gagal memuat tempat.';
   static const noReviews = 'Belum ada ulasan';
+
+  // Cafe detail
+  static const detailTitle = 'Detail tempat';
+  static const openingHours = 'Jam buka';
+  static const fromYou = 'dari lokasimu';
+  static String reviewCount(int count) => '$count ulasan';
+  static const reviewsTitle = 'Ulasan';
+  static const reviewsPlaceholder = 'Ulasan akan muncul di sini.';
+  static const directions = 'Petunjuk arah';
+  static const call = 'Telepon';
+  static const website = 'Situs web';
+  static const cannotOpen = 'Tidak bisa membuka aplikasi untuk ini.';
 
   // Location prompt
   static const locationPrompt =

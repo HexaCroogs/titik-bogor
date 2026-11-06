@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/config/app_config.dart';
 import '../../../core/l10n/app_strings.dart';
@@ -192,7 +193,7 @@ class _SelectedCafe extends ConsumerWidget {
     return detail.when(
       data: (cafe) => KeyedSubtree(
         key: const Key('selected-card'),
-        child: CafeCard(cafe: cafe),
+        child: CafeCard(cafe: cafe, onTap: () => context.push('/cafes/${cafe.id}')),
       ),
       loading: () => const Card(
         child: SizedBox(height: 108, child: Center(child: CircularProgressIndicator())),
