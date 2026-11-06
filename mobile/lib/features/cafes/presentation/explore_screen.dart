@@ -18,6 +18,7 @@ import 'cafe_list_controller.dart';
 import 'explore_filters.dart';
 import 'filter_sheet.dart';
 import 'widgets/cafe_card.dart';
+import 'cafe_map_view.dart';
 
 /// The "Jelajah Bogor" screen: search, category chips, and the list of cafes.
 class ExploreScreen extends ConsumerStatefulWidget {
@@ -54,6 +55,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   }
 
   void _onScroll() {
+    if (_view != 0) return;
     if (_scroll.hasClients && _scroll.position.extentAfter < 300) {
       ref.read(cafeListControllerProvider.notifier).loadMore();
     }
@@ -150,14 +152,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       return const [
         SliverPadding(
           padding: EdgeInsets.all(16),
-          sliver: SliverToBoxAdapter(
-            child: Card(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Center(child: Text(AppStrings.mapSoon)),
-              ),
-            ),
-          ),
+          sliver: SliverToBoxAdapter(child: CafeMapView()),
         ),
       ];
     }

@@ -120,10 +120,14 @@ class CafeController extends Controller
     /**
      * Map markers
      *
-     * Every active cafe as a small record (id, name, position, category), for drawing pins. Pass `bbox` to get only the cafes in the visible part of the map.
+     * Every active cafe as a small record (id, name, position, category), for drawing pins. It accepts the same search and filters as the list, so the map and the list show the same places. Pass `bbox` to get only the cafes in the visible part of the map.
      *
      * @queryParam bbox string West, south, east, north in decimal degrees. Example: 106.78,-6.61,106.81,-6.58
      * @queryParam category_id integer Only this category. Example: 1
+     * @queryParam q string Search by name or address, case-insensitive. Example: kopi
+     * @queryParam lat number Your latitude. Required with `lng` or `max_distance_m`. Example: -6.595
+     * @queryParam lng number Your longitude. Example: 106.7942
+     * @queryParam max_distance_m integer Only cafes within this many meters (needs `lat` and `lng`). Example: 3000
      *
      * @response 200 {"data":[{"id":12,"name":"Bean Spot","latitude":-6.5953,"longitude":106.7948,"category_id":1}]}
      * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"bbox":["The bbox must be west,south,east,north with west < east and south < north."]}}
@@ -137,6 +141,18 @@ class CafeController extends Controller
 
         if ($request->validated('category_id') !== null) {
             $query->where('cafes.category_id', $request->validated('category_id'));
+        }
+
+        if ($request->validated('q') !== null) {
+            $query->search($request->validated('q'));
+        }
+
+        if ($request->validated('max_distance_m') !== null) {
+            $query->withinRadius(
+                (float) $request->validated('lat'),
+                (float) $request->validated('lng'),
+                (float) $request->validated('max_distance_m'),
+            );
         }
 
         if ($request->validated('bbox') !== null) {

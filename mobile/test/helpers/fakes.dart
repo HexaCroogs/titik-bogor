@@ -201,14 +201,20 @@ CafePage onePage(List<Cafe> items) {
 }
 
 class FakeCafeRepository extends Fake implements CafeRepository {
-  FakeCafeRepository({this.pages = const [], this.failFirstList = false});
+  FakeCafeRepository({
+    this.pages = const [],
+    this.failFirstList = false,
+    this.markerList = const [],
+  });
 
   /// Page n of the results is `pages[n - 1]`. No pages means no results.
   final List<CafePage> pages;
   bool failFirstList;
+  final List<CafeMarker> markerList;
 
-  /// One entry per call to [list], so tests can check what was asked.
+  /// One entry per call, so tests can check what was asked.
   final List<Map<String, Object?>> listCalls = [];
+  final List<Map<String, Object?>> markerCalls = [];
 
   @override
   Future<List<CafeCategory>> categories() async => defaultCategories;
@@ -244,5 +250,39 @@ class FakeCafeRepository extends Fake implements CafeRepository {
     }
 
     return pages[page - 1];
+  }
+
+  @override
+  Future<List<CafeMarker>> markers({
+    String? bbox,
+    int? categoryId,
+    String? query,
+    double? latitude,
+    double? longitude,
+    int? maxDistanceM,
+  }) async {
+    markerCalls.add({
+      'categoryId': categoryId,
+      'query': query,
+      'latitude': latitude,
+      'maxDistanceM': maxDistanceM,
+    });
+
+    return markerList;
+  }
+
+  @override
+  Future<CafeDetail> detail(int id, {double? latitude, double? longitude}) async {
+    return CafeDetail(
+      id: id,
+      name: 'Detail $id',
+      category: const CafeCategory(id: 1, name: 'Kafe', slug: 'kafe'),
+      latitude: -6.595,
+      longitude: 106.794,
+      ratingAvg: 0,
+      ratingCount: 0,
+      address: 'Jl. Contoh',
+      distanceM: latitude == null ? null : 75,
+    );
   }
 }

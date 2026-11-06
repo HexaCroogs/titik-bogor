@@ -60,6 +60,7 @@ abstract final class AppStrings {
   static const viewList = 'Daftar';
   static const viewMap = 'Peta';
   static const mapSoon = 'Tampilan peta hadir di langkah berikutnya.';
+  static const myLocation = 'Lokasiku';
   static const emptyTitle = 'Tempat tidak ditemukan';
   static const emptyBody = 'Coba kata kunci lain atau perluas jarak pencarian.';
   static const loadError = 'Gagal memuat tempat.';

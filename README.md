@@ -102,6 +102,10 @@ php artisan scribe:generate
 
 Open `backend/public/docs/index.html` in a browser. The OpenAPI spec is `backend/public/docs/openapi.yaml`.
 
+## Credits
+
+Map and cafe data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. The app shows this credit on the map. When the map tiles are switched to a provider before release (`TILE_URL_TEMPLATE` in `mobile/env`), add that provider's credit through `TILE_ATTRIBUTION`.
+
 ## Running the tests
 
 Create the test database once (tests never touch your dev data):

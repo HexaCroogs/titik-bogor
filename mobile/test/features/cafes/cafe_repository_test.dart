@@ -166,4 +166,24 @@ void main() {
       throwsA(isA<ApiError>().having((e) => e.code, 'code', 'NOT_FOUND')),
     );
   });
+
+  test('map markers send the same search and filters as the list', () async {
+    final adapter = FakeHttpAdapter({'data': <Object>[]});
+
+    await repositoryFor(adapter).markers(
+      query: ' bean ',
+      categoryId: 2,
+      latitude: -6.595,
+      longitude: 106.7942,
+      maxDistanceM: 3000,
+    );
+
+    final params = adapter.lastRequest!.queryParameters;
+    expect(params['q'], 'bean');
+    expect(params['category_id'], 2);
+    expect(params['lat'], -6.595);
+    expect(params['lng'], 106.7942);
+    expect(params['max_distance_m'], 3000);
+    expect(params.containsKey('bbox'), isFalse);
+  });
 }
