@@ -32,7 +32,7 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
             'name' => ['sometimes', 'required', 'string', 'max:100'],
-            'username' => ['sometimes', 'required', ...UsernameRules::make($this->user()->id)],
+            'username' => ['sometimes', 'required', ...UsernameRules::make($this->user()?->id)],
         ];
     }
 }

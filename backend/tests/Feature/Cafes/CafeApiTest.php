@@ -236,6 +236,37 @@ class CafeApiTest extends TestCase
             ->assertJsonValidationErrors('bbox');
     }
 
+    public function test_map_markers_can_be_searched_by_name(): void
+    {
+        $this->signIn();
+        Cafe::factory()->create(['name' => 'Kopi Tepi Kali']);
+        Cafe::factory()->create(['name' => 'Warung Biasa']);
+
+        $this->getJson('/api/v1/cafes/map?q=tepi')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.name', 'Kopi Tepi Kali');
+    }
+
+    public function test_map_markers_can_be_limited_by_distance(): void
+    {
+        $this->signIn();
+        $this->threeCafes();
+
+        $this->getJson('/api/v1/cafes/map?lat='.self::LAT.'&lng='.self::LNG.'&max_distance_m=1000')
+            ->assertOk()
+            ->assertJsonCount(2, 'data');
+    }
+
+    public function test_the_map_distance_filter_needs_a_location(): void
+    {
+        $this->signIn();
+
+        $this->getJson('/api/v1/cafes/map?max_distance_m=1000')
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['lat', 'lng']);
+    }
+
     public function test_the_detail_shows_everything_about_a_cafe(): void
     {
         $this->signIn();

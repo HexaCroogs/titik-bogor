@@ -72,14 +72,25 @@ class CafeRepository {
     });
   }
 
-  /// Pins for the map. Pass [bbox] (see [boundingBox]) for the visible area only.
-  Future<List<CafeMarker>> markers({String? bbox, int? categoryId}) {
+  /// Pins for the map. Takes the same search and filters as [list]. Pass [bbox]
+  /// (see [boundingBox]) for the visible area only.
+  Future<List<CafeMarker>> markers({
+    String? bbox,
+    int? categoryId,
+    String? query,
+    double? latitude,
+    double? longitude,
+    int? maxDistanceM,
+  }) {
     return guardApi(() async {
       final response = await _dio.get<Map<String, dynamic>>(
         '/cafes/map',
         queryParameters: {
           'bbox': ?bbox,
           'category_id': ?categoryId,
+          if (query != null && query.trim().isNotEmpty) 'q': query.trim(),
+          if (latitude != null && longitude != null) ...{'lat': latitude, 'lng': longitude},
+          'max_distance_m': ?maxDistanceM,
         },
       );
 

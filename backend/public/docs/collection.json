@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "3df5a33d-cce8-4468-97ae-f3b34237f556",
+        "_postman_id": "2a725ec8-5c76-480c-9991-98a672d881d6",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -369,9 +369,33 @@
                                     "value": "1",
                                     "description": "Only this category.",
                                     "disabled": false
+                                },
+                                {
+                                    "key": "q",
+                                    "value": "kopi",
+                                    "description": "Search by name or address, case-insensitive.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lat",
+                                    "value": "-6.595",
+                                    "description": "Your latitude. Required with `lng` or `max_distance_m`.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "106.7942",
+                                    "description": "Your longitude.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "max_distance_m",
+                                    "value": "3000",
+                                    "description": "Only cafes within this many meters (needs `lat` and `lng`).",
+                                    "disabled": false
                                 }
                             ],
-                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/map?bbox=106.78%2C-6.61%2C106.81%2C-6.58&category_id=1"
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/map?bbox=106.78%2C-6.61%2C106.81%2C-6.58&category_id=1&q=kopi&lat=-6.595&lng=106.7942&max_distance_m=3000"
                         },
                         "method": "GET",
                         "header": [
@@ -386,9 +410,9 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"category_id\":16,\"bbox\":\"1,42.3268)))\"}"
+                            "raw": "{\"category_id\":16,\"bbox\":\"1,42.3268)))\",\"q\":\"k\",\"lat\":-90,\"lng\":-180,\"max_distance_m\":8}"
                         },
-                        "description": "Every active cafe as a small record (id, name, position, category), for drawing pins. Pass `bbox` to get only the cafes in the visible part of the map."
+                        "description": "Every active cafe as a small record (id, name, position, category), for drawing pins. It accepts the same search and filters as the list, so the map and the list show the same places. Pass `bbox` to get only the cafes in the visible part of the map."
                     },
                     "response": [
                         {
@@ -554,6 +578,47 @@
                             "header": [],
                             "code": 403,
                             "body": "{\"message\":\"This account has been disabled.\",\"code\":\"ACCOUNT_DISABLED\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update my profile",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me"
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Muhammad Fauzan\",\"username\":\"fauzan_ngopi\"}"
+                        },
+                        "description": "Changes the name and\/or username. Email, role and points cannot be changed here."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":1,\"name\":\"Muhammad Fauzan\",\"username\":\"fauzan_ngopi\",\"email\":\"fauzan@example.com\",\"role\":\"user\",\"total_points\":27,\"total_checkins\":4,\"created_at\":\"2026-11-03T10:00:00+00:00\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"username\":[\"The username has already been taken.\"]}}",
                             "name": ""
                         }
                     ]
