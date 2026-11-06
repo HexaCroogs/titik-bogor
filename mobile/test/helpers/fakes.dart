@@ -205,12 +205,18 @@ class FakeCafeRepository extends Fake implements CafeRepository {
     this.pages = const [],
     this.failFirstList = false,
     this.markerList = const [],
+    this.details = const {},
+    this.detailError,
   });
 
   /// Page n of the results is `pages[n - 1]`. No pages means no results.
   final List<CafePage> pages;
   bool failFirstList;
   final List<CafeMarker> markerList;
+
+  /// Specific details by cafe id; other ids get a generic "Detail id".
+  final Map<int, CafeDetail> details;
+  final ApiError? detailError;
 
   /// One entry per call, so tests can check what was asked.
   final List<Map<String, Object?>> listCalls = [];
@@ -273,6 +279,30 @@ class FakeCafeRepository extends Fake implements CafeRepository {
 
   @override
   Future<CafeDetail> detail(int id, {double? latitude, double? longitude}) async {
+    if (detailError != null) throw detailError!;
+
+    final specific = details[id];
+    if (specific != null) {
+      // Like the real API, the distance is only known when a position is sent.
+      return latitude == null
+          ? specific
+          : CafeDetail(
+              id: specific.id,
+              name: specific.name,
+              category: specific.category,
+              address: specific.address,
+              latitude: specific.latitude,
+              longitude: specific.longitude,
+              ratingAvg: specific.ratingAvg,
+              ratingCount: specific.ratingCount,
+              distanceM: 75,
+              description: specific.description,
+              phone: specific.phone,
+              website: specific.website,
+              openingHours: specific.openingHours,
+            );
+    }
+
     return CafeDetail(
       id: id,
       name: 'Detail $id',

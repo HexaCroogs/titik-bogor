@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -44,10 +44,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     if (user == null) return const SizedBox.shrink();
 
     return Scaffold(
-      appBar: AppHeader(
-        title: AppStrings.profileTitle,
-        onBack: () => context.canPop() ? context.pop() : context.go('/'),
-      ),
+      appBar: const AppHeader(title: AppStrings.profileTitle),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

@@ -6,10 +6,12 @@ import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/cafes/presentation/cafe_detail_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/onboarding_controller.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../widgets/app_shell.dart';
 import 'app_transitions.dart';
 import 'splash_minimum.dart';
 
@@ -74,13 +76,37 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/register',
         pageBuilder: (context, state) => slidePage(state, const RegisterScreen()),
       ),
+      // Full screen, above the bottom navigation bar.
       GoRoute(
-        path: '/',
-        pageBuilder: (context, state) => fadePage(state, const HomeScreen()),
+        path: '/cafes/:id',
+        pageBuilder: (context, state) => slidePage(
+          state,
+          CafeDetailScreen(id: int.tryParse(state.pathParameters['id'] ?? '')),
+        ),
       ),
-      GoRoute(
-        path: '/profile',
-        pageBuilder: (context, state) => slidePage(state, const ProfileScreen()),
+      // The main tabs, with the bottom navigation bar.
+      StatefulShellRoute.indexedStack(
+        pageBuilder: (context, state, navigationShell) =>
+            fadePage(state, AppShell(navigationShell: navigationShell)),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                pageBuilder: (context, state) => const NoTransitionPage<void>(child: HomeScreen()),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/profile',
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage<void>(child: ProfileScreen()),
+              ),
+            ],
+          ),
+        ],
       ),
     ],
   );

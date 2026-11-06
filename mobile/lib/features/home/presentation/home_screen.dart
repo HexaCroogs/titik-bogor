@@ -6,7 +6,7 @@ import '../../../core/widgets/main_header.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../cafes/presentation/explore_screen.dart';
 
-/// The home screen is the explore screen.
+/// The first tab: the explore screen.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -20,7 +20,7 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: MainHeader(
         initials: user.initials,
-        onProfile: () => context.push('/profile'),
+        onProfile: () => context.go('/profile'),
       ),
       body: const ExploreScreen(),
     );

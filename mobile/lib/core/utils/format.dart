@@ -32,3 +32,23 @@ String formatDistance(int meters) {
 
   return '${(meters / 1000).toStringAsFixed(1).replaceAll('.', ',')} km';
 }
+
+/// Turns OpenStreetMap opening hours into Indonesian,
+/// e.g. "Mo-Su 08:00-22:00" becomes "Setiap hari 08:00-22:00".
+String localizeOpeningHours(String hours) {
+  const days = {
+    'Mo': 'Sen',
+    'Tu': 'Sel',
+    'We': 'Rab',
+    'Th': 'Kam',
+    'Fr': 'Jum',
+    'Sa': 'Sab',
+    'Su': 'Min',
+  };
+
+  return hours
+      .replaceAll('Mo-Su', 'Setiap hari')
+      .replaceAllMapped(RegExp(r'\b(Mo|Tu|We|Th|Fr|Sa|Su)\b'), (m) => days[m[1]]!)
+      .replaceAll(RegExp(r'\boff\b'), 'tutup')
+      .replaceAll(RegExp(r'\bPH\b'), 'hari libur');
+}

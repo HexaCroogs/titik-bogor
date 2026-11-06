@@ -40,12 +40,24 @@ void main() {
     expect(user.createdAt?.year, 2026);
   });
 
-    test('formatDistance switches from meters to kilometers', () {
+  test('formatDistance switches from meters to kilometers', () {
     expect(formatDistance(0), '0 m');
     expect(formatDistance(450), '450 m');
     expect(formatDistance(999), '999 m');
     expect(formatDistance(1260), '1,3 km');
     expect(formatDistance(2300), '2,3 km');
     expect(formatDistance(12040), '12,0 km');
+  });
+
+  test('localizeOpeningHours writes the days in Indonesian', () {
+    expect(localizeOpeningHours('Mo-Su 08:00-22:00'), 'Setiap hari 08:00-22:00');
+    expect(
+      localizeOpeningHours('Mo-Fr 08:00-17:00; Sa 09:00-12:00'),
+      'Sen-Jum 08:00-17:00; Sab 09:00-12:00',
+    );
+    expect(
+      localizeOpeningHours('Mo-Su 08:00-22:00; PH off'),
+      'Setiap hari 08:00-22:00; hari libur tutup',
+    );
   });
 }
