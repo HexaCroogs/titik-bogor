@@ -9,6 +9,8 @@ import 'package:titik_bogor/core/storage/token_storage.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 import 'package:titik_bogor/features/profile/data/profile_repository.dart';
+import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
+import 'package:titik_bogor/features/location/data/location_service.dart';
 
 import '../../helpers/fakes.dart';
 
@@ -28,6 +30,10 @@ Future<void> openProfile(WidgetTester tester, {FakeProfileRepository? profile}) 
         profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
         onboardingStorageProvider.overrideWithValue(InMemoryOnboardingStorage(seen: true)),
         splashMinimumProvider.overrideWith((ref) async {}),
+        cafeRepositoryProvider.overrideWithValue(FakeCafeRepository()),
+        locationServiceProvider.overrideWithValue(
+          FakeLocationService(currentStatus: LocationStatus.denied),
+        ),
       ],
       child: const TitikBogorApp(),
     ),

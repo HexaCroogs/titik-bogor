@@ -47,10 +47,44 @@ abstract final class AppStrings {
   static const onb3Title = 'Kumpulkan poin dan badge';
   static const onb3Body = 'Naik peringkat dan buka badge dari setiap tempat yang kamu kunjungi.';
 
-  // Home
+  // Home (older placeholder strings, kept for now)
   static String homeGreeting(String name) => 'Halo, $name';
   static String homePoints(int points) => '$points poin';
   static const homeComingSoon = 'Peta dan daftar tempat segera hadir.';
+
+  // Explore
+  static const exploreTitle = 'Jelajah Bogor';
+  static String exploreCount(int count) => '$count titik ngopi ditemukan';
+  static const searchHint = '\u{1F50D}  Cari nama tempat atau alamat\u2026';
+  static const all = 'Semua';
+  static const viewList = 'Daftar';
+  static const viewMap = 'Peta';
+  static const mapSoon = 'Tampilan peta hadir di langkah berikutnya.';
+  static const emptyTitle = 'Tempat tidak ditemukan';
+  static const emptyBody = 'Coba kata kunci lain atau perluas jarak pencarian.';
+  static const loadError = 'Gagal memuat tempat.';
+  static const noReviews = 'Belum ada ulasan';
+
+  // Location prompt
+  static const locationPrompt =
+      'Izinkan lokasi untuk melihat jarak ke tiap tempat dan mengurutkan dari yang terdekat.';
+  static const locationDenied =
+      'Izin lokasi belum diberikan. Izinkan untuk melihat jarak ke tiap tempat.';
+  static const locationBlocked =
+      'Izin lokasi dimatikan untuk aplikasi ini. Aktifkan lewat pengaturan untuk melihat jarak.';
+  static const locationOff = 'Layanan lokasi di ponselmu mati. Nyalakan untuk melihat jarak.';
+  static const locationFailed = 'Lokasimu belum ditemukan. Coba lagi.';
+  static const allowLocation = 'Izinkan lokasi';
+  static const later = 'Nanti';
+  static const openSettings = 'Buka pengaturan';
+  static const turnOnLocation = 'Nyalakan lokasi';
+
+  // Filter sheet
+  static const filterTitle = 'Filter';
+  static const maxDistance = 'Jarak maksimal';
+  static const distanceNeedsLocation = 'Aktifkan lokasi untuk memfilter jarak.';
+  static const reset = 'Reset';
+  static const apply = 'Terapkan';
 
   // Profile
   static const profileTitle = 'Profil';
