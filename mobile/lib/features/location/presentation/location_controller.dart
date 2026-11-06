@@ -42,12 +42,17 @@ class LocationController extends Notifier<LocationState> {
   /// Reads the position only if permission was already granted. Never prompts,
   /// so it is safe to call when a screen opens.
   Future<void> restore() async {
-    final status = await ref.read(locationServiceProvider).status();
+    try {
+      final status = await ref.read(locationServiceProvider).status();
 
-    if (status == LocationStatus.granted) {
-      await _read();
-    } else if (status != LocationStatus.denied) {
-      state = LocationUnavailable(status);
+      if (status == LocationStatus.granted) {
+        await _read();
+      } else if (status != LocationStatus.denied) {
+        state = LocationUnavailable(status);
+      }
+    } on Exception {
+      // Location is optional: if it cannot even be checked, browse without distances.
+      state = const LocationIdle();
     }
   }
 
@@ -55,12 +60,16 @@ class LocationController extends Notifier<LocationState> {
   Future<void> request() async {
     state = const LocationLoading();
 
-    final status = await ref.read(locationServiceProvider).requestPermission();
+    try {
+      final status = await ref.read(locationServiceProvider).requestPermission();
 
-    if (status == LocationStatus.granted) {
-      await _read();
-    } else {
-      state = LocationUnavailable(status);
+      if (status == LocationStatus.granted) {
+        await _read();
+      } else {
+        state = LocationUnavailable(status);
+      }
+    } on Exception catch (e) {
+      state = LocationFailed(e.toString());
     }
   }
 

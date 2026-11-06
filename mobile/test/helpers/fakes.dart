@@ -6,6 +6,8 @@ import 'package:titik_bogor/features/auth/data/auth_repository.dart';
 import 'package:titik_bogor/features/profile/data/profile_repository.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
+import 'package:titik_bogor/features/cafes/data/cafe_models.dart';
+import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
 
 const testUser = AppUser(
   id: 1,
@@ -163,4 +165,84 @@ class FakeLocationService implements LocationService {
 
   @override
   Future<bool> openLocationSettings() async => true;
+}
+
+const defaultCategories = [
+  CafeCategory(id: 1, name: 'Kafe', slug: 'kafe'),
+  CafeCategory(id: 2, name: 'Warkop', slug: 'warkop'),
+  CafeCategory(id: 3, name: 'Warmindo', slug: 'warmindo'),
+  CafeCategory(id: 4, name: 'Lainnya', slug: 'lainnya'),
+];
+
+Cafe makeCafe(
+  int id, {
+  String? name,
+  String slug = 'kafe',
+  double rating = 0,
+  int ratings = 0,
+  int? distance,
+  String? address,
+}) {
+  return Cafe(
+    id: id,
+    name: name ?? 'Cafe $id',
+    category: CafeCategory(id: 1, name: 'Kafe', slug: slug),
+    address: address,
+    latitude: -6.595,
+    longitude: 106.794,
+    ratingAvg: rating,
+    ratingCount: ratings,
+    distanceM: distance,
+  );
+}
+
+CafePage onePage(List<Cafe> items) {
+  return CafePage(items: items, currentPage: 1, lastPage: 1, total: items.length);
+}
+
+class FakeCafeRepository extends Fake implements CafeRepository {
+  FakeCafeRepository({this.pages = const [], this.failFirstList = false});
+
+  /// Page n of the results is `pages[n - 1]`. No pages means no results.
+  final List<CafePage> pages;
+  bool failFirstList;
+
+  /// One entry per call to [list], so tests can check what was asked.
+  final List<Map<String, Object?>> listCalls = [];
+
+  @override
+  Future<List<CafeCategory>> categories() async => defaultCategories;
+
+  @override
+  Future<CafePage> list({
+    String? query,
+    int? categoryId,
+    double? minRating,
+    double? latitude,
+    double? longitude,
+    int? maxDistanceM,
+    CafeSort? sort,
+    int page = 1,
+    int perPage = 20,
+  }) async {
+    listCalls.add({
+      'query': query,
+      'categoryId': categoryId,
+      'latitude': latitude,
+      'maxDistanceM': maxDistanceM,
+      'sort': sort,
+      'page': page,
+    });
+
+    if (failFirstList) {
+      failFirstList = false;
+      throw const ApiError(message: 'Server error.', code: 'SERVER_ERROR', statusCode: 500);
+    }
+
+    if (pages.isEmpty) {
+      return const CafePage(items: [], currentPage: 1, lastPage: 1, total: 0);
+    }
+
+    return pages[page - 1];
+  }
 }

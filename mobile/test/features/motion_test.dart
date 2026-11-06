@@ -11,6 +11,8 @@ import 'package:titik_bogor/core/widgets/rise_in.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
 import 'package:titik_bogor/features/auth/presentation/splash_screen.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
+import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
+import 'package:titik_bogor/features/location/data/location_service.dart';
 
 import '../helpers/fakes.dart';
 
@@ -33,6 +35,10 @@ Future<void> pumpApp(
         authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
         onboardingStorageProvider.overrideWithValue(onboarding),
         splashMinimumProvider.overrideWith((ref) => splashGate ?? Future<void>.value()),
+        cafeRepositoryProvider.overrideWithValue(FakeCafeRepository()),
+        locationServiceProvider.overrideWithValue(
+          FakeLocationService(currentStatus: LocationStatus.denied),
+        ),
       ],
       child: const TitikBogorApp(),
     ),

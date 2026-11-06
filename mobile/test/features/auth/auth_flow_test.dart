@@ -9,6 +9,8 @@ import '../../helpers/fakes.dart';
 import 'package:titik_bogor/core/l10n/app_strings.dart';
 import 'package:titik_bogor/core/router/splash_minimum.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
+import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
+import 'package:titik_bogor/features/location/data/location_service.dart';
 
 Future<void> pumpApp(
   WidgetTester tester, {
@@ -28,6 +30,10 @@ Future<void> pumpApp(
         authRepositoryProvider.overrideWithValue(repository ?? FakeAuthRepository()),
         onboardingStorageProvider.overrideWithValue(InMemoryOnboardingStorage(seen: true)),
         splashMinimumProvider.overrideWith((ref) async {}),
+        cafeRepositoryProvider.overrideWithValue(FakeCafeRepository()),
+        locationServiceProvider.overrideWithValue(
+          FakeLocationService(currentStatus: LocationStatus.denied),
+        ),
       ],
       child: const TitikBogorApp(),
     ),
@@ -45,7 +51,7 @@ void main() {
     await pumpApp(tester);
 
     expect(find.byKey(const Key('email')), findsOneWidget);
-    expect(find.text(AppStrings.homeGreeting('Test User')), findsNothing);
+    expect(find.text(AppStrings.exploreTitle), findsNothing);
   });
 
   testWidgets('the login screen follows the design copy', (tester) async {
@@ -59,7 +65,7 @@ void main() {
   testWidgets('restores a stored session and shows the home screen', (tester) async {
     await pumpApp(tester, storage: InMemoryTokenStorage('stored-token'));
 
-    expect(find.text(AppStrings.homeGreeting('Test User')), findsOneWidget);
+    expect(find.text(AppStrings.exploreTitle), findsOneWidget);
   });
 
   testWidgets('logging in opens the home screen', (tester) async {
@@ -69,7 +75,7 @@ void main() {
     await tester.tap(find.byKey(const Key('submit')));
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.homeGreeting('Test User')), findsOneWidget);
+    expect(find.text(AppStrings.exploreTitle), findsOneWidget);
   });
 
   testWidgets('shows the server message when the login fails', (tester) async {
@@ -89,7 +95,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('The email or password is incorrect.'), findsOneWidget);
-    expect(find.text(AppStrings.homeGreeting('Test User')), findsNothing);
+    expect(find.text(AppStrings.exploreTitle), findsNothing);
   });
 
   testWidgets('asks for required fields before calling the server', (tester) async {
@@ -131,7 +137,7 @@ void main() {
 
   testWidgets('logging out returns to the login screen', (tester) async {
     await pumpApp(tester, storage: InMemoryTokenStorage('stored-token'));
-    expect(find.text(AppStrings.homeGreeting('Test User')), findsOneWidget);
+    expect(find.text(AppStrings.exploreTitle), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('go-profile')));
     await tester.pumpAndSettle();
@@ -139,7 +145,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('email')), findsOneWidget);
-    expect(find.text(AppStrings.homeGreeting('Test User')), findsNothing);
+    expect(find.text(AppStrings.exploreTitle), findsNothing);
   });
 
   testWidgets('offers a retry when the server cannot be reached at startup', (tester) async {
