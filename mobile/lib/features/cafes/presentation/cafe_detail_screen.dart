@@ -56,18 +56,16 @@ class _DetailBody extends ConsumerWidget {
 
   final CafeDetail cafe;
 
-  Future<void> _openDirections(BuildContext context, WidgetRef ref) async {
-    final open = ref.read(urlOpenerProvider);
-    final lat = cafe.latitude;
-    final lng = cafe.longitude;
+    Future<void> _openGoogleMaps(BuildContext context, WidgetRef ref) async {
+    // Google Maps starts from the user's current position by itself.
+    final uri = Uri.https('www.google.com', '/maps/dir/', {
+      'api': '1',
+      'destination': '${cafe.latitude},${cafe.longitude}',
+    });
 
-    // First try a map app on the phone; fall back to the OpenStreetMap website.
-    final geo = Uri.parse('geo:$lat,$lng?q=$lat,$lng(${Uri.encodeComponent(cafe.name)})');
-    final web = Uri.parse('https://www.openstreetmap.org/?mlat=$lat&mlon=$lng#map=18/$lat/$lng');
-
-    if (await open(geo) || await open(web)) return;
-
-    if (context.mounted) _showCannotOpen(context);
+    if (!await ref.read(urlOpenerProvider)(uri) && context.mounted) {
+      _showCannotOpen(context);
+    }
   }
 
   Future<void> _open(BuildContext context, WidgetRef ref, Uri? uri) async {
@@ -193,9 +191,9 @@ class _DetailBody extends ConsumerWidget {
             spacing: 8,
             children: [
               AppButton(
-                key: const Key('directions'),
-                label: AppStrings.directions,
-                onPressed: () => _openDirections(context, ref),
+                key: const Key('google-maps'),
+                label: AppStrings.openInGoogleMaps,
+                onPressed: () => _openGoogleMaps(context, ref),
               ),
               if (phone != null || website != null)
                 Row(

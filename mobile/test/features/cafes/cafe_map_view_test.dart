@@ -12,6 +12,7 @@ import 'package:titik_bogor/features/cafes/data/cafe_models.dart';
 import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../helpers/blank_tile_provider.dart';
 import '../../helpers/fakes.dart';
@@ -125,5 +126,72 @@ void main() {
     );
 
     expect(find.byKey(const Key('recenter')), findsOneWidget);
+  });
+
+  group('auto-fit', () {
+    // Two places far enough apart that the default view cannot show both.
+    const north = CafeMarker(id: 10, name: 'Utara', latitude: -6.50, longitude: 106.74, categoryId: 1);
+    const south = CafeMarker(id: 11, name: 'Selatan', latitude: -6.68, longitude: 106.88, categoryId: 1);
+    const lone = CafeMarker(id: 12, name: 'Tunggal', latitude: -6.56, longitude: 106.85, categoryId: 1);
+
+    MapController controllerOf(WidgetTester tester) {
+      return tester.widget<FlutterMap>(find.byType(FlutterMap)).mapController!;
+    }
+
+    bool shows(MapController controller, CafeMarker pin) {
+      return controller.camera.visibleBounds.contains(LatLng(pin.latitude, pin.longitude));
+    }
+
+    testWidgets('the camera fits every result when the map opens', (tester) async {
+      await pumpMap(tester, repo: FakeCafeRepository(markerList: [north, south]));
+
+      final controller = controllerOf(tester);
+      expect(shows(controller, north), isTrue);
+      expect(shows(controller, south), isTrue);
+    });
+
+    testWidgets('a new search refits the camera to the new results', (tester) async {
+      final repo = FakeCafeRepository(
+        markerBuilder: (query) => query == 'bean' ? [lone] : [north, south],
+      );
+      await pumpMap(tester, repo: repo);
+
+      await tester.enterText(find.byKey(const Key('search')), 'bean');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+
+      final controller = controllerOf(tester);
+      expect(shows(controller, lone), isTrue);
+      // A single result is not zoomed in past the limit.
+      expect(controller.camera.zoom, lessThanOrEqualTo(16));
+    });
+
+    testWidgets('panning by hand does not refit the camera', (tester) async {
+      final repo = FakeCafeRepository(markerList: [north, south]);
+      await pumpMap(tester, repo: repo);
+      final callsBefore = repo.markerCalls.length;
+
+      final controller = controllerOf(tester);
+      controller.move(const LatLng(-6.60, 106.80), 14);
+      await tester.pumpAndSettle();
+
+      expect(controller.camera.center.latitude, closeTo(-6.60, 0.0001));
+      expect(repo.markerCalls.length, callsBefore);
+    });
+
+    testWidgets('the show-all button refits the camera', (tester) async {
+      await pumpMap(tester, repo: FakeCafeRepository(markerList: [north, south]));
+
+      final controller = controllerOf(tester);
+      controller.move(const LatLng(-7.50, 108.00), 12);
+      await tester.pumpAndSettle();
+      expect(shows(controller, north), isFalse);
+
+      await tester.tap(find.byKey(const Key('fit-results')));
+      await tester.pumpAndSettle();
+
+      expect(shows(controller, north), isTrue);
+      expect(shows(controller, south), isTrue);
+    });
   });
 }
