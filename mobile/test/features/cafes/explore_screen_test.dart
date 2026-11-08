@@ -208,4 +208,73 @@ void main() {
     expect(repo.listCalls.map((call) => call['page']), [1, 2]);
     expect(find.text('Cafe 22'), findsOneWidget);
   });
+
+  testWidgets('the location button asks for permission and reads the position', (tester) async {
+    final repo = FakeCafeRepository(pages: [onePage([makeCafe(1, distance: 450)])]);
+    final location = FakeLocationService(
+      currentStatus: LocationStatus.denied,
+      requestResult: LocationStatus.granted,
+    );
+
+    await pumpExplore(tester, repo: repo, location: location);
+    expect(find.byIcon(Icons.location_off), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('location-button')));
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.my_location), findsOneWidget);
+    expect(repo.listCalls.last['latitude'], -6.5950);
+  });
+
+  testWidgets('the location button still works after the prompt was dismissed', (tester) async {
+    final repo = FakeCafeRepository(pages: [onePage([makeCafe(1)])]);
+    final location = FakeLocationService(
+      currentStatus: LocationStatus.denied,
+      requestResult: LocationStatus.granted,
+    );
+
+    await pumpExplore(tester, repo: repo, location: location);
+    await tester.tap(find.byKey(const Key('dismiss-location')));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.locationPrompt), findsNothing);
+
+    await tester.tap(find.byKey(const Key('location-button')));
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.my_location), findsOneWidget);
+  });
+
+  testWidgets('turning the phone location on removes the warning and adds distances',
+      (tester) async {
+    final repo = FakeCafeRepository(pages: [onePage([makeCafe(1, distance: 450)])]);
+    final location = FakeLocationService(currentStatus: LocationStatus.serviceDisabled);
+
+    await pumpExplore(tester, repo: repo, location: location);
+    expect(find.text(AppStrings.locationOff), findsOneWidget);
+
+    location.currentStatus = LocationStatus.granted;
+    location.emitServiceChange(true);
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.locationOff), findsNothing);
+    expect(repo.listCalls.last['latitude'], -6.5950);
+  });
+
+  testWidgets('coming back to the app re-checks the location', (tester) async {
+    final repo = FakeCafeRepository(pages: [onePage([makeCafe(1)])]);
+    final location = FakeLocationService(currentStatus: LocationStatus.deniedForever);
+
+    await pumpExplore(tester, repo: repo, location: location);
+    expect(find.text(AppStrings.locationBlocked), findsOneWidget);
+
+    // The user grants permission in the phone's app settings and returns.
+    location.currentStatus = LocationStatus.granted;
+    // A phone always passes through "inactive" when leaving and returning.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.locationBlocked), findsNothing);
+    expect(repo.listCalls.last['latitude'], -6.5950);
+  });
 }

@@ -118,4 +118,42 @@ void main() {
 
     expect(service.readCalls, 2);
   });
+
+  test('browsing accepts a remembered position', () async {
+    final service = FakeLocationService();
+    final container = makeContainer(service);
+
+    await container.read(locationControllerProvider.notifier).request();
+
+    expect(service.lastAllowCached, isTrue);
+  });
+
+  test('switching the phone location on makes the app read the position', () async {
+    final service = FakeLocationService(currentStatus: LocationStatus.serviceDisabled);
+    final container = makeContainer(service);
+
+    await container.read(locationControllerProvider.notifier).restore();
+    expect(container.read(locationControllerProvider), isA<LocationUnavailable>());
+
+    // The user turns GPS on in the phone's quick settings.
+    service.currentStatus = LocationStatus.granted;
+    service.emitServiceChange(true);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(container.read(locationControllerProvider), isA<LocationReady>());
+  });
+
+  test('switching the phone location off is noticed', () async {
+    final service = FakeLocationService();
+    final container = makeContainer(service);
+
+    await container.read(locationControllerProvider.notifier).request();
+    expect(container.read(locationControllerProvider), isA<LocationReady>());
+
+    service.emitServiceChange(false);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    final state = container.read(locationControllerProvider) as LocationUnavailable;
+    expect(state.reason, LocationStatus.serviceDisabled);
+  });
 }
