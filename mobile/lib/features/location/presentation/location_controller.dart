@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/location_service.dart';
@@ -36,18 +38,30 @@ class LocationFailed extends LocationState {
 }
 
 class LocationController extends Notifier<LocationState> {
+  StreamSubscription<bool>? _serviceWatcher;
+
   @override
-  LocationState build() => const LocationIdle();
+  LocationState build() {
+    ref.onDispose(() => _serviceWatcher?.cancel());
+
+    return const LocationIdle();
+  }
 
   /// Reads the position only if permission was already granted. Never prompts,
-  /// so it is safe to call when a screen opens.
+  /// so it is safe to call when a screen opens or the app comes back.
   Future<void> restore() async {
+    _watchService();
+
+    if (state is LocationLoading) return;
+
     try {
       final status = await ref.read(locationServiceProvider).status();
 
       if (status == LocationStatus.granted) {
         await _read();
-      } else if (status != LocationStatus.denied) {
+      } else if (status == LocationStatus.denied) {
+        state = const LocationIdle();
+      } else {
         state = LocationUnavailable(status);
       }
     } on Exception {
@@ -58,6 +72,7 @@ class LocationController extends Notifier<LocationState> {
 
   /// Asks for permission if needed, then reads the position.
   Future<void> request() async {
+    _watchService();
     state = const LocationLoading();
 
     try {
@@ -76,11 +91,31 @@ class LocationController extends Notifier<LocationState> {
   /// Reads a fresh position (permission must already be granted).
   Future<void> refresh() => _read();
 
+  /// Reacts when the user switches the phone's location on or off,
+  /// even while the app stays open.
+  void _watchService() {
+    if (_serviceWatcher != null) return;
+
+    _serviceWatcher = ref.read(locationServiceProvider).serviceEnabledChanges().listen(
+      (enabled) {
+        if (enabled) {
+          restore();
+        } else {
+          state = const LocationUnavailable(LocationStatus.serviceDisabled);
+        }
+      },
+      onError: (Object _) {},
+    );
+  }
+
   Future<void> _read() async {
     state = const LocationLoading();
 
     try {
-      state = LocationReady(await ref.read(locationServiceProvider).currentLocation());
+      // Browsing: a recent remembered position is fine if a fresh fix is slow.
+      state = LocationReady(
+        await ref.read(locationServiceProvider).currentLocation(allowCached: true),
+      );
     } on LocationException catch (e) {
       state = LocationFailed(e.message);
     }

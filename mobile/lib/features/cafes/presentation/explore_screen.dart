@@ -16,12 +16,12 @@ import '../../location/presentation/location_controller.dart';
 import '../data/cafe_models.dart';
 import '../data/cafe_repository.dart';
 import 'cafe_list_controller.dart';
+import 'cafe_map_view.dart';
 import 'explore_filters.dart';
 import 'filter_sheet.dart';
 import 'widgets/cafe_card.dart';
-import 'cafe_map_view.dart';
 
-/// The "Jelajah Bogor" screen: search, category chips, and the list of cafes.
+/// The "Jelajah Bogor" screen: search, category chips, and the list or map of cafes.
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
 
@@ -29,16 +29,17 @@ class ExploreScreen extends ConsumerStatefulWidget {
   ConsumerState<ExploreScreen> createState() => _ExploreScreenState();
 }
 
-class _ExploreScreenState extends ConsumerState<ExploreScreen> {
+class _ExploreScreenState extends ConsumerState<ExploreScreen> with WidgetsBindingObserver {
   final _scroll = ScrollController();
   final _search = TextEditingController();
   Timer? _debounce;
-  int _view = 0; // 0 = list, 1 = map (arrives in the next step)
+  int _view = 0; // 0 = list, 1 = map
   bool _promptDismissed = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _scroll.addListener(_onScroll);
 
     // Picks up the position if permission was granted earlier. Never prompts.
@@ -49,15 +50,30 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _debounce?.cancel();
     _scroll.dispose();
     _search.dispose();
     super.dispose();
   }
 
+  /// Coming back to the app (for example from the phone's settings) re-checks
+  /// the location, unless it is already known.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+
+    final location = ref.read(locationControllerProvider);
+
+    if (location is LocationReady || location is LocationLoading) return;
+
+    ref.read(locationControllerProvider.notifier).restore();
+  }
+
   void _onScroll() {
-    if (_view != 0) return;
-    if (_scroll.hasClients && _scroll.position.extentAfter < 300) {
+    if (_view != 0 || !_scroll.hasClients) return;
+
+    if (_scroll.position.extentAfter < 300) {
       ref.read(cafeListControllerProvider.notifier).loadMore();
     }
   }
@@ -70,6 +86,30 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     });
   }
 
+  /// What the location button does depends on why the location is not known.
+  void _onLocationButton(LocationState state) {
+    final controller = ref.read(locationControllerProvider.notifier);
+    final service = ref.read(locationServiceProvider);
+
+    switch (state) {
+      case LocationReady():
+        controller.refresh();
+      case LocationLoading():
+        break;
+      case LocationUnavailable(:final reason):
+        switch (reason) {
+          case LocationStatus.deniedForever:
+            service.openAppSettings();
+          case LocationStatus.serviceDisabled:
+            service.openLocationSettings();
+          case LocationStatus.denied || LocationStatus.granted:
+            controller.request();
+        }
+      case LocationIdle() || LocationFailed():
+        controller.request();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -79,6 +119,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final locationState = ref.watch(locationControllerProvider);
     final filterController = ref.read(exploreFiltersProvider.notifier);
     final total = list.value?.total;
+    final locationReady = locationState is LocationReady;
 
     return CustomScrollView(
       controller: _scroll,
@@ -134,7 +175,20 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                         onChanged: (index) => setState(() => _view = index),
                       ),
                     ),
-                    _FilterButton(onTap: () => showFilterSheet(context)),
+                    _RoundButton(
+                      key: const Key('location-button'),
+                      icon: locationReady ? Icons.my_location : Icons.location_off,
+                      color: locationReady ? AppColors.rust : AppColors.muted,
+                      label: locationReady ? AppStrings.myLocation : AppStrings.allowLocation,
+                      busy: locationState is LocationLoading,
+                      onTap: () => _onLocationButton(locationState),
+                    ),
+                    _RoundButton(
+                      key: const Key('open-filter'),
+                      icon: Icons.tune,
+                      label: AppStrings.filterTitle,
+                      onTap: () => showFilterSheet(context),
+                    ),
                   ],
                 ),
                 ?_locationPrompt(locationState),
@@ -265,10 +319,22 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   }
 }
 
-class _FilterButton extends StatelessWidget {
-  const _FilterButton({required this.onTap});
+/// A round button beside the view toggle (design: `.ib`).
+class _RoundButton extends StatelessWidget {
+  const _RoundButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.color = AppColors.ink,
+    this.busy = false,
+  });
 
+  final IconData icon;
+  final String label;
   final VoidCallback onTap;
+  final Color color;
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -276,13 +342,17 @@ class _FilterButton extends StatelessWidget {
       color: AppColors.card,
       shape: const CircleBorder(side: BorderSide(color: AppColors.line)),
       child: InkWell(
-        key: const Key('open-filter'),
         customBorder: const CircleBorder(),
         onTap: onTap,
-        child: const SizedBox(
+        child: SizedBox(
           width: 36,
           height: 36,
-          child: Icon(Icons.tune, size: 18, color: AppColors.ink, semanticLabel: AppStrings.filterTitle),
+          child: busy
+              ? const Padding(
+                  padding: EdgeInsets.all(9),
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Icon(icon, size: 18, color: color, semanticLabel: label),
         ),
       ),
     );

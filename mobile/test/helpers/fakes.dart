@@ -8,6 +8,7 @@ import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
 import 'package:titik_bogor/features/cafes/data/cafe_models.dart';
 import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
+import 'dart:async';
 
 const testUser = AppUser(
   id: 1,
@@ -143,6 +144,12 @@ class FakeLocationService implements LocationService {
   LocationException? failure;
   int requestCalls = 0;
   int readCalls = 0;
+  bool? lastAllowCached;
+
+  final _serviceChanges = StreamController<bool>.broadcast();
+
+  /// Simulates the user switching the phone's location on or off.
+  void emitServiceChange(bool enabled) => _serviceChanges.add(enabled);
 
   @override
   Future<LocationStatus> status() async => currentStatus;
@@ -154,11 +161,15 @@ class FakeLocationService implements LocationService {
   }
 
   @override
-  Future<UserLocation> currentLocation() async {
+  Future<UserLocation> currentLocation({bool allowCached = false}) async {
     readCalls++;
+    lastAllowCached = allowCached;
     if (failure != null) throw failure!;
     return bogorLocation;
   }
+
+  @override
+  Stream<bool> serviceEnabledChanges() => _serviceChanges.stream;
 
   @override
   Future<bool> openAppSettings() async => true;

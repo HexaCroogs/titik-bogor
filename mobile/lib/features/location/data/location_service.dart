@@ -37,8 +37,14 @@ abstract class LocationService {
   /// Shows the system permission prompt if it can still be shown.
   Future<LocationStatus> requestPermission();
 
-  /// One position reading. Throws [LocationException] if it takes too long or fails.
-  Future<UserLocation> currentLocation();
+  /// One position reading. Throws [LocationException] if it fails.
+  ///
+  /// With [allowCached], a recent position the phone already knows is accepted
+  /// when a fresh reading is slow. Use that for browsing, never for check-in.
+  Future<UserLocation> currentLocation({bool allowCached = false});
+
+  /// Emits true or false whenever the phone's location switch is turned on or off.
+  Stream<bool> serviceEnabledChanges();
 
   Future<bool> openAppSettings();
 
@@ -47,6 +53,9 @@ abstract class LocationService {
 
 class GeolocatorLocationService implements LocationService {
   const GeolocatorLocationService();
+
+  /// How old a remembered position may be to still be useful for browsing.
+  static const _maxCachedAge = Duration(minutes: 30);
 
   @override
   Future<LocationStatus> status() async {
@@ -73,25 +82,29 @@ class GeolocatorLocationService implements LocationService {
   }
 
   @override
-  Future<UserLocation> currentLocation() async {
+  Future<UserLocation> currentLocation({bool allowCached = false}) async {
     try {
       final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 15),
+          timeLimit: Duration(seconds: 10),
         ),
       );
 
-      return UserLocation(
-        latitude: position.latitude,
-        longitude: position.longitude,
-        accuracyMeters: position.accuracy,
-        capturedAt: position.timestamp,
-        isMocked: position.isMocked,
-      );
+      return _from(position);
     } on Exception catch (e) {
+      if (allowCached) {
+        final remembered = await _lastKnown();
+        if (remembered != null) return remembered;
+      }
+
       throw LocationException('Could not read the current location: $e');
     }
+  }
+
+  @override
+  Stream<bool> serviceEnabledChanges() {
+    return Geolocator.getServiceStatusStream().map((status) => status == ServiceStatus.enabled);
   }
 
   @override
@@ -99,6 +112,30 @@ class GeolocatorLocationService implements LocationService {
 
   @override
   Future<bool> openLocationSettings() => Geolocator.openLocationSettings();
+
+  Future<UserLocation?> _lastKnown() async {
+    try {
+      final position = await Geolocator.getLastKnownPosition();
+
+      if (position == null) return null;
+
+      final location = _from(position);
+
+      return DateTime.now().difference(location.capturedAt) <= _maxCachedAge ? location : null;
+    } on Exception {
+      return null;
+    }
+  }
+
+  UserLocation _from(Position position) {
+    return UserLocation(
+      latitude: position.latitude,
+      longitude: position.longitude,
+      accuracyMeters: position.accuracy,
+      capturedAt: position.timestamp,
+      isMocked: position.isMocked,
+    );
+  }
 
   LocationStatus _map(LocationPermission permission) {
     switch (permission) {
