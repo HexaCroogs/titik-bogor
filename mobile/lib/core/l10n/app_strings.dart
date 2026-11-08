@@ -64,6 +64,7 @@ abstract final class AppStrings {
   static const viewMap = 'Peta';
   static const mapSoon = 'Tampilan peta hadir di langkah berikutnya.';
   static const myLocation = 'Lokasiku';
+  static const showAllResults = 'Tampilkan semua hasil';
   static const emptyTitle = 'Tempat tidak ditemukan';
   static const emptyBody = 'Coba kata kunci lain atau perluas jarak pencarian.';
   static const loadError = 'Gagal memuat tempat.';
@@ -80,6 +81,7 @@ abstract final class AppStrings {
   static const call = 'Telepon';
   static const website = 'Situs web';
   static const cannotOpen = 'Tidak bisa membuka aplikasi untuk ini.';
+  static const openInGoogleMaps = 'Buka di Google Maps';
 
   // Location prompt
   static const locationPrompt =

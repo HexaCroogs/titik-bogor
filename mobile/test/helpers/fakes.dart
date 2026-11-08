@@ -205,6 +205,7 @@ class FakeCafeRepository extends Fake implements CafeRepository {
     this.pages = const [],
     this.failFirstList = false,
     this.markerList = const [],
+    this.markerBuilder,
     this.details = const {},
     this.detailError,
   });
@@ -213,6 +214,8 @@ class FakeCafeRepository extends Fake implements CafeRepository {
   final List<CafePage> pages;
   bool failFirstList;
   final List<CafeMarker> markerList;
+  /// Lets a test return different pins for different searches.
+  final List<CafeMarker> Function(String? query)? markerBuilder;
 
   /// Specific details by cafe id; other ids get a generic "Detail id".
   final Map<int, CafeDetail> details;
@@ -274,7 +277,7 @@ class FakeCafeRepository extends Fake implements CafeRepository {
       'maxDistanceM': maxDistanceM,
     });
 
-    return markerList;
+    return markerBuilder?.call(query) ?? markerList;
   }
 
   @override

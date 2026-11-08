@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/config/app_config.dart';
 import '../../../core/l10n/app_strings.dart';
@@ -28,6 +28,10 @@ class CafeMapView extends ConsumerStatefulWidget {
 class _CafeMapViewState extends ConsumerState<CafeMapView> {
   final _controller = MapController();
   int? _selectedId;
+  bool _mapReady = false;
+
+  /// Identifies the set of results the camera was last fitted to.
+  String? _fittedKey;
 
   @override
   void dispose() {
@@ -40,6 +44,37 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
       Uri.parse(AppConfig.tileAttributionUrl),
       mode: LaunchMode.externalApplication,
     );
+  }
+
+  /// Moves and zooms the camera so every pin is visible.
+  void _fitTo(List<CafeMarker> pins) {
+    if (!_mapReady || pins.isEmpty) return;
+
+    _controller.fitCamera(
+      CameraFit.bounds(
+        bounds: LatLngBounds.fromPoints([
+          for (final pin in pins) LatLng(pin.latitude, pin.longitude),
+        ]),
+        padding: const EdgeInsets.all(48),
+        // A single result should not zoom in absurdly far.
+        maxZoom: 16,
+      ),
+    );
+  }
+
+  /// Fits the camera once for each distinct set of results. Panning or zooming
+  /// by hand never changes the results, so it never triggers a refit.
+  void _fitIfChanged(AsyncValue<List<CafeMarker>> markers) {
+    final pins = markers.value;
+
+    if (!_mapReady || pins == null || markers.isLoading) return;
+
+    final key = pins.map((pin) => pin.id).join(',');
+
+    if (key == _fittedKey) return;
+
+    _fittedKey = key;
+    _fitTo(pins);
   }
 
   Marker _pin(CafeMarker pin) {
@@ -68,6 +103,11 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<AsyncValue<List<CafeMarker>>>(
+      cafeMarkersProvider,
+      (_, next) => _fitIfChanged(next),
+    );
+
     final markers = ref.watch(cafeMarkersProvider);
     final user = ref.watch(
       locationControllerProvider.select((s) => s is LocationReady ? s.location : null),
@@ -99,6 +139,10 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
                   initialZoom: 13,
                   minZoom: 9,
                   maxZoom: 18,
+                  onMapReady: () {
+                    _mapReady = true;
+                    _fitIfChanged(ref.read(cafeMarkersProvider));
+                  },
                   onTap: (_, _) => setState(() => _selectedId = null),
                 ),
                 children: [
@@ -143,30 +187,29 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
                 ),
               if (markers.hasValue && !markers.isLoading && pins.isEmpty)
                 const Center(child: _MapNote(message: AppStrings.emptyTitle)),
-              if (userPoint != null)
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Material(
-                    color: AppColors.card,
-                    shape: const CircleBorder(side: BorderSide(color: AppColors.line)),
-                    child: InkWell(
-                      key: const Key('recenter'),
-                      customBorder: const CircleBorder(),
-                      onTap: () => _controller.move(userPoint, 15),
-                      child: const SizedBox(
-                        width: 36,
-                        height: 36,
-                        child: Icon(
-                          Icons.my_location,
-                          size: 18,
-                          color: AppColors.ink,
-                          semanticLabel: AppStrings.myLocation,
-                        ),
+              Positioned(
+                top: 8,
+                right: 8,
+                child: Column(
+                  spacing: 8,
+                  children: [
+                    if (pins.isNotEmpty)
+                      _MapButton(
+                        key: const Key('fit-results'),
+                        icon: Icons.zoom_out_map,
+                        label: AppStrings.showAllResults,
+                        onTap: () => _fitTo(pins),
                       ),
-                    ),
-                  ),
+                    if (userPoint != null)
+                      _MapButton(
+                        key: const Key('recenter'),
+                        icon: Icons.my_location,
+                        label: AppStrings.myLocation,
+                        onTap: () => _controller.move(userPoint, 15),
+                      ),
+                  ],
                 ),
+              ),
             ],
           ),
         ),
@@ -200,6 +243,32 @@ class _SelectedCafe extends ConsumerWidget {
       ),
       error: (error, _) => const Card(
         child: Padding(padding: EdgeInsets.all(16), child: Text(AppStrings.loadError)),
+      ),
+    );
+  }
+}
+
+/// A round button floating on the map.
+class _MapButton extends StatelessWidget {
+  const _MapButton({super.key, required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.card,
+      shape: const CircleBorder(side: BorderSide(color: AppColors.line)),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 36,
+          height: 36,
+          child: Icon(icon, size: 18, color: AppColors.ink, semanticLabel: label),
+        ),
       ),
     );
   }

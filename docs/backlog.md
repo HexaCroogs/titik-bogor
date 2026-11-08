@@ -6,16 +6,15 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 
 | Item | Why | Planned |
 |---|---|---|
-| Map fits itself to search and filter results | Results far away are invisible until you zoom out by hand | Step 29 |
-| "Buka di Google Maps" button on the cafe detail | Live navigation in an app people already use. A plain link, no API key | Step 29 |
-| Route preview inside the app: route line, camera fits the route, distance and time, walking or driving | Wanted by the project owner; not in the brief | Step 30 |
-| Marker clustering (client-side, as in the brief) | A zoomed-out map has hundreds of overlapping pins | After Step 29 |
+| Route preview inside the app: route line from the user to the cafe, camera fits the route, distance and time, walking or driving. Calculated by our backend through OpenRouteService (free plan) | Wanted by the project owner; not in the brief | Step 30 |
+| Live route following: moving blue dot, the route shrinks as the user advances (trimmed on the phone, no server call), recalculated when the user leaves the route | Makes the route feel dynamic at no extra cost | Step 31 |
+| Marker clustering (client-side, as in the brief) | A zoomed-out map has hundreds of overlapping pins | After Step 31 |
 
 ## Decided: not now
 
 | Item | Why | When |
 |---|---|---|
-| Live turn-by-turn navigation inside the app | A large feature of its own (continuous GPS, rerouting, voice). Google Maps covers it | Maybe later |
+| Voice and step-by-step turn-by-turn navigation inside the app | A large feature of its own. "Buka di Google Maps" covers it | Maybe later |
 | Rating filter on the explore screen (FR-MAP-4) | Every rating is 0 until reviews exist, so it would hide everything | Milestone 6 |
 | Points box ("+10") on the cafe detail | The points value should come from the server | Milestone 4 |
 | Check-in button on the cafe detail | Check-in does not exist yet | Milestone 4 |
@@ -26,6 +25,7 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 ## Before release (Milestone 9)
 
 - Switch map tiles from OpenStreetMap's public servers to a tile provider with a key (`TILE_URL_TEMPLATE`), and add its credit (`TILE_ATTRIBUTION`).
+- Check the routing provider's free quota against real usage (OpenRouteService: about 2,000 directions requests a day, shared by all users). Switch provider or self-host if needed; the backend hides the provider from the app.
 - Review the public API documentation (`backend/public/docs`) before exposing it.
 - A page with credits (OpenStreetMap contributors, routing provider).
 - Check `android:allowBackup`, the INTERNET permission and other release settings.

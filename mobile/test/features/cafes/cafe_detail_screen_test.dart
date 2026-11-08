@@ -158,7 +158,8 @@ void main() {
     expect(find.text('${AppStrings.openingHours}: Setiap hari 08:00-22:00'), findsOneWidget);
   });
 
-  testWidgets('directions open a map app', (tester) async {
+  testWidgets('"Buka di Google Maps" opens Google Maps with the cafe as the destination',
+      (tester) async {
     final urls = UrlRecorder();
     final repo = FakeCafeRepository(
       pages: [onePage([makeCafe(1, name: 'Kopi Satu')])],
@@ -168,15 +169,18 @@ void main() {
     await pumpHome(tester, repo: repo, urls: urls);
     await openDetail(tester, 'Kopi Satu');
 
-    await tester.tap(find.byKey(const Key('directions')));
+    await tester.tap(find.byKey(const Key('google-maps')));
     await tester.pumpAndSettle();
 
-    expect(urls.opened.single.scheme, 'geo');
-    expect(urls.opened.single.toString(), contains('-6.5953,106.7948'));
+    final opened = urls.opened.single;
+    expect(opened.host, 'www.google.com');
+    expect(opened.path, '/maps/dir/');
+    expect(opened.queryParameters['api'], '1');
+    expect(opened.queryParameters['destination'], '-6.5953,106.7948');
   });
 
-  testWidgets('directions fall back to the website when no map app opens', (tester) async {
-    final urls = UrlRecorder()..accept = (uri) => uri.scheme != 'geo';
+  testWidgets('a message appears when Google Maps cannot be opened', (tester) async {
+    final urls = UrlRecorder()..accept = (_) => false;
     final repo = FakeCafeRepository(
       pages: [onePage([makeCafe(1, name: 'Kopi Satu')])],
       details: {1: detailFor(1)},
@@ -185,11 +189,10 @@ void main() {
     await pumpHome(tester, repo: repo, urls: urls);
     await openDetail(tester, 'Kopi Satu');
 
-    await tester.tap(find.byKey(const Key('directions')));
+    await tester.tap(find.byKey(const Key('google-maps')));
     await tester.pumpAndSettle();
 
-    expect(urls.opened.map((uri) => uri.scheme), ['geo', 'https']);
-    expect(urls.opened.last.host, 'www.openstreetmap.org');
+    expect(find.text(AppStrings.cannotOpen), findsOneWidget);
   });
 
   testWidgets('call and website buttons only appear when the cafe has them', (tester) async {
