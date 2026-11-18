@@ -14,6 +14,7 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../widgets/app_shell.dart';
 import 'app_transitions.dart';
 import 'splash_minimum.dart';
+import '../../features/directions/presentation/directions_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // GoRouter re-runs `redirect` whenever this notifier changes.
@@ -84,6 +85,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           CafeDetailScreen(id: int.tryParse(state.pathParameters['id'] ?? '')),
         ),
       ),
+
+      GoRoute(
+        path: '/cafes/:id/route',
+        pageBuilder: (context, state) => slidePage(
+          state,
+          DirectionsScreen(id: int.tryParse(state.pathParameters['id'] ?? '')),
+        ),
+      ),    
       // The main tabs, with the bottom navigation bar.
       StatefulShellRoute.indexedStack(
         pageBuilder: (context, state, navigationShell) =>

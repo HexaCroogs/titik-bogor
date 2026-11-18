@@ -6,7 +6,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 
 | Item | Why | Planned |
 |---|---|---|
-| Route preview inside the app: route line from the user to the cafe, camera fits the route, distance and time, walking or driving. Calculated by our backend through OpenRouteService (free plan) | Wanted by the project owner; not in the brief | Step 30 |
 | Live route following: moving blue dot, the route shrinks as the user advances (trimmed on the phone, no server call), recalculated when the user leaves the route | Makes the route feel dynamic at no extra cost | Step 31 |
 | Marker clustering (client-side, as in the brief) | A zoomed-out map has hundreds of overlapping pins | After Step 31 |
 

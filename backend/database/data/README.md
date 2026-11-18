@@ -2,9 +2,9 @@
 
 `cafes.csv` is the list of Bogor places loaded by `php artisan cafes:import`.
 
-The columns match an OpenStreetMap-style export. If the data came from
-OpenStreetMap, it is licensed under the ODbL and the app must credit
-"© OpenStreetMap contributors".
+The data comes from OpenStreetMap and is licensed under the
+[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
+The app must credit **"© OpenStreetMap contributors"**.
 
 | Column | Notes |
 |---|---|

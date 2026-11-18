@@ -52,3 +52,17 @@ String localizeOpeningHours(String hours) {
       .replaceAll(RegExp(r'\boff\b'), 'tutup')
       .replaceAll(RegExp(r'\bPH\b'), 'hari libur');
 }
+
+
+/// 604 seconds becomes "10 mnt", 4500 becomes "1 jam 15 mnt".
+String formatDuration(int seconds) {
+  final minutes = (seconds / 60).round();
+
+  if (minutes < 1) return '< 1 mnt';
+  if (minutes < 60) return '$minutes mnt';
+
+  final hours = minutes ~/ 60;
+  final rest = minutes % 60;
+
+  return rest == 0 ? '$hours jam' : '$hours jam $rest mnt';
+}

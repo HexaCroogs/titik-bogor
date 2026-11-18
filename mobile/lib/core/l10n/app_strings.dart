@@ -1,7 +1,7 @@
 /// Indonesian UI copy, following the design prototype.
 abstract final class AppStrings {
   static const appName = 'TitikBogor';
-  static const tagline = 'Mau ngopi? Langsung gas check-in aja!';
+  static const tagline = 'Mau ngopi? langsung gas check-in aja!';
 
   // Validation
   static const fieldRequired = 'Wajib diisi';
@@ -78,10 +78,22 @@ abstract final class AppStrings {
   static const reviewsTitle = 'Ulasan';
   static const reviewsPlaceholder = 'Ulasan akan muncul di sini.';
   static const directions = 'Petunjuk arah';
+  static const googleMaps = 'Google Maps';
+  static const openInGoogleMaps = 'Buka di Google Maps';
   static const call = 'Telepon';
   static const website = 'Situs web';
   static const cannotOpen = 'Tidak bisa membuka aplikasi untuk ini.';
-  static const openInGoogleMaps = 'Buka di Google Maps';
+
+  // Route
+  static const routeTitle = 'Rute';
+  static const modeWalking = 'Jalan kaki';
+  static const modeDriving = 'Berkendara';
+  static const routeNeedsLocation = 'Aktifkan lokasi untuk melihat rute dari posisimu.';
+  static const routeTooFar = 'Terlalu jauh untuk berjalan kaki. Coba rute berkendara.';
+  static const routeNotFound = 'Rute ke tempat ini tidak ditemukan.';
+  static const routeUnavailable =
+      'Layanan rute sedang tidak tersedia. Coba lagi nanti, atau buka di Google Maps.';
+  static const switchToDriving = 'Lihat rute berkendara';
 
   // Location prompt
   static const locationPrompt =

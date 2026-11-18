@@ -8,6 +8,9 @@ import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
 import 'package:titik_bogor/features/cafes/data/cafe_models.dart';
 import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:titik_bogor/features/directions/data/route_models.dart';
+import 'package:titik_bogor/features/directions/data/route_repository.dart';
 import 'dart:async';
 
 const testUser = AppUser(
@@ -328,5 +331,44 @@ class FakeCafeRepository extends Fake implements CafeRepository {
       address: 'Jl. Contoh',
       distanceM: latitude == null ? null : 75,
     );
+  }
+}
+
+RouteData sampleRoute(RouteMode mode) {
+  return RouteData(
+    mode: mode,
+    distanceM: 842,
+    durationS: mode == RouteMode.walking ? 604 : 180,
+    points: const [
+      LatLng(-6.5950, 106.7942),
+      LatLng(-6.5948, 106.7945),
+      LatLng(-6.5953, 106.7948),
+    ],
+    attribution: 'openrouteservice.org | \u00A9 OpenStreetMap contributors',
+  );
+}
+
+class FakeRouteRepository extends Fake implements RouteRepository {
+  FakeRouteRepository({this.errors = const {}});
+
+  /// An error to throw for a travel mode; other modes succeed.
+  final Map<RouteMode, ApiError> errors;
+
+  /// One entry per request, so tests can check what was asked.
+  final List<Map<String, Object?>> calls = [];
+
+  @override
+  Future<RouteData> route({
+    required int cafeId,
+    required double latitude,
+    required double longitude,
+    required RouteMode mode,
+  }) async {
+    calls.add({'cafeId': cafeId, 'mode': mode, 'latitude': latitude, 'longitude': longitude});
+
+    final error = errors[mode];
+    if (error != null) throw error;
+
+    return sampleRoute(mode);
   }
 }

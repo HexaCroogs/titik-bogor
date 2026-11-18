@@ -99,6 +99,9 @@
                                                                                 <li class="tocify-item level-2" data-unique="cafes-GETapi-v1-cafes-map">
                                 <a href="#cafes-GETapi-v1-cafes-map">Map markers</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="cafes-GETapi-v1-cafes--id--route">
+                                <a href="#cafes-GETapi-v1-cafes--id--route">Route to a cafe</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="cafes-GETapi-v1-cafes--id-">
                                 <a href="#cafes-GETapi-v1-cafes--id-">Cafe details</a>
                             </li>
@@ -142,7 +145,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 6, 2026</li>
+        <li>Last updated: November 10, 2026</li>
     </ul>
 </div>
 
@@ -941,7 +944,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"lat\": -90,
     \"lng\": -179,
     \"max_distance_m\": 17,
-    \"sort\": \"distance\",
+    \"sort\": \"rating\",
     \"per_page\": 1
 }"
 </code></pre></div>
@@ -979,7 +982,7 @@ let body = {
     "lat": -90,
     "lng": -179,
     "max_distance_m": 17,
-    "sort": "distance",
+    "sort": "rating",
     "per_page": 1
 };
 
@@ -1317,10 +1320,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="sort"                data-endpoint="GETapi-v1-cafes"
-               value="distance"
+               value="rating"
                data-component="body">
     <br>
-<p>Example: <code>distance</code></p>
+<p>Example: <code>rating</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>distance</code></li> <li><code>rating</code></li> <li><code>name</code></li></ul>
         </div>
@@ -1928,6 +1931,310 @@ You can check the Dev Tools console for debugging information.</code></pre>
                data-component="body">
     <br>
 <p>Must be at least 1. Must not be greater than 100000. Example: <code>8</code></p>
+        </div>
+        </form>
+
+                    <h2 id="cafes-GETapi-v1-cafes--id--route">Route to a cafe</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>The route from a point (usually the user's position) to an active cafe, calculated by OpenRouteService and cached briefly. <code>points</code> are <code>[latitude, longitude]</code> pairs, in order from start to finish; <code>bbox</code> is <code>[west, south, east, north]</code>. Walking is refused beyond 10 km (straight line).</p>
+
+<span id="example-requests-GETapi-v1-cafes--id--route">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/cafes/12/route?lat=-6.595&amp;lng=106.7942&amp;mode=walking" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"lat\": -89,
+    \"lng\": -179,
+    \"mode\": \"walking\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/cafes/12/route"
+);
+
+const params = {
+    "lat": "-6.595",
+    "lng": "106.7942",
+    "mode": "walking",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "lat": -89,
+    "lng": -179,
+    "mode": "walking"
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-cafes--id--route">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: {
+        &quot;mode&quot;: &quot;walking&quot;,
+        &quot;distance_m&quot;: 843,
+        &quot;duration_s&quot;: 604,
+        &quot;bbox&quot;: [
+            106.7942,
+            -6.5953,
+            106.7948,
+            -6.5948
+        ],
+        &quot;points&quot;: [
+            [
+                -6.595,
+                106.7942
+            ],
+            [
+                -6.5948,
+                106.7945
+            ],
+            [
+                -6.5953,
+                106.7948
+            ]
+        ],
+        &quot;attribution&quot;: &quot;openrouteservice.org | &copy; OpenStreetMap contributors&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;code&quot;: &quot;NOT_FOUND&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;This place is too far to walk. Try the driving route.&quot;,
+    &quot;code&quot;: &quot;ROUTE_TOO_FAR&quot;,
+    &quot;details&quot;: {
+        &quot;mode&quot;: &quot;walking&quot;,
+        &quot;distance_m&quot;: 25400,
+        &quot;max_m&quot;: 10000
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (503):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Routing is not available right now. Please try again later.&quot;,
+    &quot;code&quot;: &quot;ROUTING_UNAVAILABLE&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-cafes--id--route" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-cafes--id--route"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-cafes--id--route"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-cafes--id--route" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-cafes--id--route">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-cafes--id--route" data-method="GET"
+      data-path="api/v1/cafes/{id}/route"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-cafes--id--route', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-cafes--id--route"
+                    onclick="tryItOut('GETapi-v1-cafes--id--route');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-cafes--id--route"
+                    onclick="cancelTryOut('GETapi-v1-cafes--id--route');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-cafes--id--route"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/cafes/{id}/route</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-cafes--id--route"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="12"
+               data-component="url">
+    <br>
+<p>The cafe id. Example: <code>12</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>lat</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="lat"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="-6.595"
+               data-component="query">
+    <br>
+<p>Start latitude. Example: <code>-6.595</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>lng</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="lng"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="106.7942"
+               data-component="query">
+    <br>
+<p>Start longitude. Example: <code>106.7942</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>mode</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="mode"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="walking"
+               data-component="query">
+    <br>
+<p><code>walking</code> (default) or <code>driving</code>. Example: <code>walking</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>lat</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="lat"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="-89"
+               data-component="body">
+    <br>
+<p>Must be between -90 and 90. Example: <code>-89</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>lng</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="lng"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="-179"
+               data-component="body">
+    <br>
+<p>Must be between -180 and 180. Example: <code>-179</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>mode</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="mode"                data-endpoint="GETapi-v1-cafes--id--route"
+               value="walking"
+               data-component="body">
+    <br>
+<p>Example: <code>walking</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>walking</code></li> <li><code>driving</code></li></ul>
         </div>
         </form>
 
