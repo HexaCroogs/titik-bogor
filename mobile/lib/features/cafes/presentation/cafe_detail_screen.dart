@@ -15,6 +15,7 @@ import '../../../core/widgets/rise_in.dart';
 import '../data/cafe_models.dart';
 import 'cafe_map_providers.dart';
 import 'widgets/category_chip.dart';
+import '../../../core/utils/google_maps.dart';
 
 /// Everything about one cafe. [id] is null if the address was malformed.
 class CafeDetailScreen extends ConsumerWidget {
@@ -56,12 +57,8 @@ class _DetailBody extends ConsumerWidget {
 
   final CafeDetail cafe;
 
-    Future<void> _openGoogleMaps(BuildContext context, WidgetRef ref) async {
-    // Google Maps starts from the user's current position by itself.
-    final uri = Uri.https('www.google.com', '/maps/dir/', {
-      'api': '1',
-      'destination': '${cafe.latitude},${cafe.longitude}',
-    });
+  Future<void> _openGoogleMaps(BuildContext context, WidgetRef ref) async {
+    final uri = googleMapsDirections(latitude: cafe.latitude, longitude: cafe.longitude);
 
     if (!await ref.read(urlOpenerProvider)(uri) && context.mounted) {
       _showCannotOpen(context);
@@ -191,34 +188,41 @@ class _DetailBody extends ConsumerWidget {
             spacing: 8,
             children: [
               AppButton(
-                key: const Key('google-maps'),
-                label: AppStrings.openInGoogleMaps,
-                onPressed: () => _openGoogleMaps(context, ref),
+                key: const Key('directions'),
+                label: AppStrings.directions,
+                onPressed: () => context.push('/cafes/${cafe.id}/route'),
               ),
-              if (phone != null || website != null)
-                Row(
-                  spacing: 8,
-                  children: [
-                    if (phone != null)
-                      Expanded(
-                        child: AppButton(
-                          key: const Key('call'),
-                          label: AppStrings.call,
-                          ghost: true,
-                          onPressed: () => _open(context, ref, Uri(scheme: 'tel', path: phone)),
-                        ),
+              Row(
+                spacing: 8,
+                children: [
+                  Expanded(
+                    child: AppButton(
+                      key: const Key('google-maps'),
+                      label: AppStrings.googleMaps,
+                      ghost: true,
+                      onPressed: () => _openGoogleMaps(context, ref),
+                    ),
+                  ),
+                  if (phone != null)
+                    Expanded(
+                      child: AppButton(
+                        key: const Key('call'),
+                        label: AppStrings.call,
+                        ghost: true,
+                        onPressed: () => _open(context, ref, Uri(scheme: 'tel', path: phone)),
                       ),
-                    if (website != null)
-                      Expanded(
-                        child: AppButton(
-                          key: const Key('website'),
-                          label: AppStrings.website,
-                          ghost: true,
-                          onPressed: () => _open(context, ref, Uri.tryParse(website)),
-                        ),
+                    ),
+                  if (website != null)
+                    Expanded(
+                      child: AppButton(
+                        key: const Key('website'),
+                        label: AppStrings.website,
+                        ghost: true,
+                        onPressed: () => _open(context, ref, Uri.tryParse(website)),
                       ),
-                  ],
-                ),
+                    ),
+                ],
+              ),
             ],
           ),
         ),

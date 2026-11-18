@@ -106,6 +106,8 @@ Open `backend/public/docs/index.html` in a browser. The OpenAPI spec is `backend
 
 Map and cafe data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. The app shows this credit on the map. When the map tiles are switched to a provider before release (`TILE_URL_TEMPLATE` in `mobile/env`), add that provider's credit through `TILE_ATTRIBUTION`.
 
+Routes are calculated by [openrouteservice.org](https://openrouteservice.org) (the credit is shown on the route screen); set `ORS_API_KEY` in `backend/.env`. Without a key, the route screen says routing is unavailable and "Buka di Google Maps" still works.
+
 ## Running the tests
 
 Create the test database once (tests never touch your dev data):

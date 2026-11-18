@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CafeController;
+use App\Http\Controllers\Api\V1\CafeRouteController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\MeController;
@@ -35,6 +36,9 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/', [CafeController::class, 'index']);
         Route::get('/nearby', [CafeController::class, 'nearby']);
         Route::get('/map', [CafeController::class, 'map']);
+        Route::get('/{id}/route', CafeRouteController::class)
+            ->whereNumber('id')
+            ->middleware('throttle:routes');
         Route::get('/{id}', [CafeController::class, 'show'])->whereNumber('id');
     });
 });

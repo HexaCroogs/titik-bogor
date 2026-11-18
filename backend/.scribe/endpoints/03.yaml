@@ -245,7 +245,7 @@ endpoints:
         name: sort
         description: ''
         required: false
-        example: distance
+        example: rating
         type: string
         enumValues:
           - distance
@@ -272,7 +272,7 @@ endpoints:
       lat: -90
       lng: -179
       max_distance_m: 17
-      sort: distance
+      sort: rating
       per_page: 1
     fileParameters: []
     responses:
@@ -596,6 +596,151 @@ endpoints:
         custom: []
         status: 422
         content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"bbox":["The bbox must be west,south,east,north with west < east and south < north."]}}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/cafes/{id}/route'
+    metadata:
+      custom: []
+      groupName: Cafes
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Route to a cafe'
+      description: "The route from a point (usually the user's position) to an active cafe, calculated by OpenRouteService and cached briefly. `points` are `[latitude, longitude]` pairs, in order from start to finish; `bbox` is `[west, south, east, north]`. Walking is refused beyond 10 km (straight line)."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The cafe id.'
+        required: true
+        example: 12
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 12
+    queryParameters:
+      lat:
+        custom: []
+        name: lat
+        description: 'Start latitude.'
+        required: true
+        example: -6.595
+        type: number
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      lng:
+        custom: []
+        name: lng
+        description: 'Start longitude.'
+        required: true
+        example: 106.7942
+        type: number
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      mode:
+        custom: []
+        name: mode
+        description: '`walking` (default) or `driving`.'
+        required: false
+        example: walking
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      lat: -6.595
+      lng: 106.7942
+      mode: walking
+    bodyParameters:
+      lat:
+        custom: []
+        name: lat
+        description: 'Must be between -90 and 90.'
+        required: true
+        example: -89
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      lng:
+        custom: []
+        name: lng
+        description: 'Must be between -180 and 180.'
+        required: true
+        example: -179
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      mode:
+        custom: []
+        name: mode
+        description: ''
+        required: false
+        example: walking
+        type: string
+        enumValues:
+          - walking
+          - driving
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      lat: -89
+      lng: -179
+      mode: walking
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":{"mode":"walking","distance_m":843,"duration_s":604,"bbox":[106.7942,-6.5953,106.7948,-6.5948],"points":[[-6.595,106.7942],[-6.5948,106.7945],[-6.5953,106.7948]],"attribution":"openrouteservice.org | © OpenStreetMap contributors"}}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 404
+        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 422
+        content: '{"message":"This place is too far to walk. Try the driving route.","code":"ROUTE_TOO_FAR","details":{"mode":"walking","distance_m":25400,"max_m":10000}}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 503
+        content: '{"message":"Routing is not available right now. Please try again later.","code":"ROUTING_UNAVAILABLE"}'
         headers: []
         description: ''
     responseFields: []
