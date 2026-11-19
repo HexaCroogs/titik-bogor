@@ -6,7 +6,7 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 
 | Item | Why | Planned |
 |---|---|---|
-| Live route following: moving blue dot, the route shrinks as the user advances (trimmed on the phone, no server call), recalculated when the user leaves the route | Makes the route feel dynamic at no extra cost | Step 31 |
+| Makes the route feel dynamic at no extra cost | Step 31 |
 | Marker clustering (client-side, as in the brief) | A zoomed-out map has hundreds of overlapping pins | After Step 31 |
 
 ## Decided: not now
@@ -40,3 +40,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Give the 7 unnamed places a name in the admin panel, then make them visible.
 - The README setup uses port 8000; on Windows machines where ports 8000-8010 are reserved, use `php artisan serve --port=9000`.
 - Run `flutter analyze` and `flutter test` before every push: CI fails on any analyzer message, even informational ones.
+- Keep the screen awake while following a route (needs a wake-lock package); today the phone may dim during a long trip.
+- Follow-mode extras: rotate the map to the heading, and a "recenter" animation instead of a jump.
+- Diagnose and fix grey map tiles when zooming in (check OpenStreetMap's public server limits; switch `TILE_URL_TEMPLATE` to a keyed provider if needed).
