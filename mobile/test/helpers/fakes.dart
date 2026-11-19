@@ -150,9 +150,13 @@ class FakeLocationService implements LocationService {
   bool? lastAllowCached;
 
   final _serviceChanges = StreamController<bool>.broadcast();
+  final _positions = StreamController<UserLocation>.broadcast();
 
   /// Simulates the user switching the phone's location on or off.
   void emitServiceChange(bool enabled) => _serviceChanges.add(enabled);
+
+  /// Simulates a new position coming from the phone's GPS while following a route.
+  void emitPosition(UserLocation position) => _positions.add(position);
 
   @override
   Future<LocationStatus> status() async => currentStatus;
@@ -175,10 +179,23 @@ class FakeLocationService implements LocationService {
   Stream<bool> serviceEnabledChanges() => _serviceChanges.stream;
 
   @override
+  Stream<UserLocation> positionStream({int distanceFilterM = 5}) => _positions.stream;
+
+  @override
   Future<bool> openAppSettings() async => true;
 
   @override
   Future<bool> openLocationSettings() async => true;
+}
+
+/// A position fix at the given coordinates.
+UserLocation fixAt(double latitude, double longitude, {double accuracy = 5}) {
+  return UserLocation(
+    latitude: latitude,
+    longitude: longitude,
+    accuracyMeters: accuracy,
+    capturedAt: DateTime(2026, 11, 9, 10),
+  );
 }
 
 const defaultCategories = [

@@ -18,12 +18,14 @@ import '../../../core/widgets/app_header.dart';
 import '../../../core/widgets/app_segmented.dart';
 import '../../cafes/data/cafe_models.dart';
 import '../../cafes/presentation/cafe_map_providers.dart';
+import '../../location/data/location_service.dart';
 import '../../location/presentation/location_controller.dart';
 import '../data/route_models.dart';
 import 'directions_providers.dart';
+import 'navigation_controller.dart';
 
-/// The route from the user to a cafe, drawn on the map. [id] is null if the
-/// address was malformed.
+/// The route from the user to a cafe, drawn on the map, with live following.
+/// [id] is null if the address was malformed.
 class DirectionsScreen extends ConsumerStatefulWidget {
   const DirectionsScreen({super.key, required this.id});
 
@@ -37,6 +39,12 @@ class _DirectionsScreenState extends ConsumerState<DirectionsScreen> {
   final _controller = MapController();
   RouteMode _mode = RouteMode.walking;
   bool _mapReady = false;
+
+  /// Live mode: the dot moves and the route counts down.
+  bool _live = false;
+
+  /// In live mode, whether the camera follows the user. Dragging the map turns it off.
+  bool _following = true;
 
   @override
   void dispose() {
@@ -55,6 +63,30 @@ class _DirectionsScreenState extends ConsumerState<DirectionsScreen> {
         maxZoom: 17,
       ),
     );
+  }
+
+  void _startLive(CafeDetail cafe, RouteData route, UserLocation? position) {
+    ref.read(navigationControllerProvider.notifier).start(
+          route: route,
+          cafeId: cafe.id,
+          destination: LatLng(cafe.latitude, cafe.longitude),
+          position: position,
+        );
+
+    setState(() {
+      _live = true;
+      _following = true;
+    });
+
+    if (position != null && _mapReady) {
+      _controller.move(LatLng(position.latitude, position.longitude), 17);
+    }
+  }
+
+  void _stopLive(List<LatLng> overview) {
+    ref.read(navigationControllerProvider.notifier).stop();
+    setState(() => _live = false);
+    _fit(overview);
   }
 
   Future<void> _openGoogleMaps(CafeDetail cafe) async {
@@ -108,20 +140,28 @@ class _DirectionsScreenState extends ConsumerState<DirectionsScreen> {
 
   Widget _content(CafeDetail cafe) {
     final location = ref.watch(locationControllerProvider);
+    final live = ref.watch(navigationControllerProvider);
     final destination = LatLng(cafe.latitude, cafe.longitude);
-    final origin = location is LocationReady
-        ? LatLng(location.location.latitude, location.location.longitude)
-        : null;
+
+    // Where the route starts: the position when this screen opened.
+    final located = location is LocationReady ? location.location : null;
+    final routeOrigin = located == null ? null : LatLng(located.latitude, located.longitude);
+
+    // While live, the blue dot follows the position stream instead.
+    final livePosition = live.active ? live.position : null;
+    final dot = livePosition != null
+        ? LatLng(livePosition.latitude, livePosition.longitude)
+        : routeOrigin;
 
     AsyncValue<RouteData>? route;
     RouteKey? key;
 
-    if (origin != null) {
+    if (routeOrigin != null) {
       key = (
         cafeId: cafe.id,
         mode: _mode,
-        latitude: _round(origin.latitude),
-        longitude: _round(origin.longitude),
+        latitude: _round(routeOrigin.latitude),
+        longitude: _round(routeOrigin.longitude),
       );
       route = ref.watch(routeProvider(key));
 
@@ -129,82 +169,125 @@ class _DirectionsScreenState extends ConsumerState<DirectionsScreen> {
       // fit the camera to the start, the destination and the whole line.
       ref.listen<AsyncValue<RouteData>>(routeProvider(key), (_, next) {
         final data = next.value;
-        if (data != null) _fit([origin, destination, ...data.points]);
+        if (data != null && !_live) _fit([routeOrigin, destination, ...data.points]);
       });
     }
 
+    // In live mode the camera follows each new position.
+    ref.listen<NavigationState>(navigationControllerProvider, (_, next) {
+      final position = next.position;
+
+      if (_live && _following && _mapReady && position != null) {
+        _controller.move(
+          LatLng(position.latitude, position.longitude),
+          _controller.camera.zoom,
+        );
+      }
+    });
+
     final data = route?.value;
+    final drawn = live.active ? live.points : data?.points;
+    final overview = [?routeOrigin, destination, ...?data?.points];
 
     return Column(
       children: [
         Expanded(
-          child: FlutterMap(
-            mapController: _controller,
-            options: MapOptions(
-              initialCenter: destination,
-              initialZoom: 15,
-              minZoom: 9,
-              maxZoom: 18,
-              onMapReady: () {
-                _mapReady = true;
-                if (data != null && origin != null) {
-                  _fit([origin, destination, ...data.points]);
-                }
-              },
-            ),
+          child: Stack(
             children: [
-              TileLayer(
-                urlTemplate: AppConfig.tileUrlTemplate,
-                userAgentPackageName: AppConfig.applicationId,
-                tileProvider: ref.watch(tileProviderProvider),
-              ),
-              if (data != null)
-                PolylineLayer(
-                  polylines: [
-                    Polyline(
-                      points: data.points,
-                      strokeWidth: 5,
-                      color: AppColors.rust,
-                      borderStrokeWidth: 2,
-                      borderColor: Colors.white,
-                    ),
-                  ],
+              FlutterMap(
+                mapController: _controller,
+                options: MapOptions(
+                  initialCenter: destination,
+                  initialZoom: 15,
+                  minZoom: 9,
+                  maxZoom: 18,
+                  onMapReady: () {
+                    _mapReady = true;
+                    if (data != null && routeOrigin != null && !_live) _fit(overview);
+                  },
+                  onPositionChanged: (camera, hasGesture) {
+                    // The user took over the map: stop following until they ask again.
+                    if (hasGesture && _live && _following) {
+                      setState(() => _following = false);
+                    }
+                  },
                 ),
-              MarkerLayer(
-                markers: [
-                  Marker(
-                    point: destination,
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.topCenter,
-                    child: const Center(
-                      child: Text('\u{1F4CD}', style: TextStyle(fontSize: 32)),
-                    ),
+                children: [
+                  TileLayer(
+                    urlTemplate: AppConfig.tileUrlTemplate,
+                    userAgentPackageName: AppConfig.applicationId,
+                    tileProvider: ref.watch(tileProviderProvider),
                   ),
-                  if (origin != null)
-                    Marker(
-                      point: origin,
-                      width: 22,
-                      height: 22,
-                      child: const _UserDot(),
+                  if (drawn != null && drawn.length >= 2)
+                    PolylineLayer(
+                      polylines: [
+                        Polyline(
+                          points: drawn,
+                          strokeWidth: 5,
+                          color: AppColors.rust,
+                          borderStrokeWidth: 2,
+                          borderColor: Colors.white,
+                        ),
+                      ],
                     ),
+                  MarkerLayer(
+                    markers: [
+                      Marker(
+                        point: destination,
+                        width: 40,
+                        height: 40,
+                        alignment: Alignment.topCenter,
+                        child: const Center(
+                          child: Text('\u{1F4CD}', style: TextStyle(fontSize: 32)),
+                        ),
+                      ),
+                      if (dot != null)
+                        Marker(
+                          point: dot,
+                          width: 22,
+                          height: 22,
+                          child: const _UserDot(),
+                        ),
+                    ],
+                  ),
+                  SimpleAttributionWidget(
+                    source: Text(AppConfig.tileAttribution),
+                    onTap: _openCredit,
+                  ),
                 ],
               ),
-              SimpleAttributionWidget(
-                source: Text(AppConfig.tileAttribution),
-                onTap: _openCredit,
-              ),
+              if (_live && !_following && dot != null)
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: _MapButton(
+                    key: const Key('recenter'),
+                    icon: Icons.my_location,
+                    label: AppStrings.myLocation,
+                    onTap: () {
+                      setState(() => _following = true);
+                      _controller.move(
+                        dot,
+                        _controller.camera.zoom < 17 ? 17 : _controller.camera.zoom,
+                      );
+                    },
+                  ),
+                ),
             ],
           ),
         ),
         _Panel(
           cafe: cafe,
           mode: _mode,
-          hasLocation: origin != null,
+          hasLocation: routeOrigin != null,
           route: route,
+          live: live,
+          liveOn: _live,
           onModeChanged: (mode) => setState(() => _mode = mode),
           onAllowLocation: () => ref.read(locationControllerProvider.notifier).request(),
           onRetry: key == null ? null : () => ref.invalidate(routeProvider(key!)),
+          onStart: data == null ? null : () => _startLive(cafe, data, located),
+          onStop: () => _stopLive(overview),
           onGoogleMaps: () => _openGoogleMaps(cafe),
         ),
       ],
@@ -222,9 +305,13 @@ class _Panel extends StatelessWidget {
     required this.mode,
     required this.hasLocation,
     required this.route,
+    required this.live,
+    required this.liveOn,
     required this.onModeChanged,
     required this.onAllowLocation,
     required this.onRetry,
+    required this.onStart,
+    required this.onStop,
     required this.onGoogleMaps,
   });
 
@@ -232,14 +319,19 @@ class _Panel extends StatelessWidget {
   final RouteMode mode;
   final bool hasLocation;
   final AsyncValue<RouteData>? route;
+  final NavigationState live;
+  final bool liveOn;
   final ValueChanged<RouteMode> onModeChanged;
   final VoidCallback onAllowLocation;
   final VoidCallback? onRetry;
+  final VoidCallback? onStart;
+  final VoidCallback onStop;
   final VoidCallback onGoogleMaps;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final attribution = route?.value?.attribution;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -255,19 +347,45 @@ class _Panel extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 12,
             children: [
-              Text(cafe.name, style: textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
-              AppSegmented(
-                labels: const [AppStrings.modeWalking, AppStrings.modeDriving],
-                index: mode.index,
-                onChanged: (index) => onModeChanged(RouteMode.values[index]),
+              Text(
+                cafe.name,
+                style: textTheme.titleMedium,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              // The travel mode cannot change while following.
+              IgnorePointer(
+                ignoring: liveOn,
+                child: Opacity(
+                  opacity: liveOn ? 0.5 : 1,
+                  child: AppSegmented(
+                    labels: const [AppStrings.modeWalking, AppStrings.modeDriving],
+                    index: mode.index,
+                    onChanged: (index) => onModeChanged(RouteMode.values[index]),
+                  ),
+                ),
               ),
               _status(context),
+              if (liveOn)
+                AppButton(
+                  key: const Key('stop-live'),
+                  label: AppStrings.stopNavigation,
+                  onPressed: onStop,
+                )
+              else if (onStart != null)
+                AppButton(
+                  key: const Key('start-live'),
+                  label: AppStrings.start,
+                  onPressed: onStart,
+                ),
               AppButton(
                 key: const Key('google-maps'),
                 label: AppStrings.openInGoogleMaps,
                 ghost: true,
                 onPressed: onGoogleMaps,
               ),
+              if (attribution != null)
+                Text(attribution, textAlign: TextAlign.center, style: textTheme.bodySmall),
             ],
           ),
         ),
@@ -277,6 +395,8 @@ class _Panel extends StatelessWidget {
 
   Widget _status(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+
+    if (liveOn) return _liveStatus(context);
 
     if (!hasLocation) {
       return Column(
@@ -299,19 +419,45 @@ class _Panel extends StatelessWidget {
         child: Center(child: CircularProgressIndicator()),
       ),
       error: (error, _) => _failure(context, error),
-      data: (data) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 4,
+      data: (data) => Row(
         children: [
-          Row(
-            children: [
-              Expanded(child: _Stat(value: formatDuration(data.durationS), label: '')),
-              Expanded(child: _Stat(value: formatDistance(data.distanceM), label: '')),
-            ],
-          ),
-          Text(data.attribution, textAlign: TextAlign.center, style: textTheme.bodySmall),
+          Expanded(child: _Stat(value: formatDuration(data.durationS))),
+          Expanded(child: _Stat(value: formatDistance(data.distanceM))),
         ],
       ),
+    );
+  }
+
+  Widget _liveStatus(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    if (live.arrived) {
+      return Text(
+        AppStrings.arrived,
+        textAlign: TextAlign.center,
+        style: textTheme.titleMedium,
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 4,
+      children: [
+        Row(
+          children: [
+            Expanded(child: _Stat(value: formatDuration(live.remainingS))),
+            Expanded(child: _Stat(value: formatDistance(live.remainingM.round()))),
+          ],
+        ),
+        if (live.rerouting)
+          Text(AppStrings.rerouting, textAlign: TextAlign.center, style: textTheme.bodySmall)
+        else if (live.offRoute)
+          Text(
+            AppStrings.offRoute,
+            textAlign: TextAlign.center,
+            style: textTheme.bodySmall?.copyWith(color: AppColors.red),
+          ),
+      ],
     );
   }
 
@@ -348,26 +494,48 @@ class _Panel extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label});
+  const _Stat({required this.value});
 
   final String value;
-  final String label;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: const TextStyle(
-            fontFamily: 'Fraunces',
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            color: AppColors.ink,
-          ),
+    return Center(
+      child: Text(
+        value,
+        style: const TextStyle(
+          fontFamily: 'Fraunces',
+          fontSize: 24,
+          fontWeight: FontWeight.w600,
+          color: AppColors.ink,
         ),
-        if (label.isNotEmpty) Text(label, style: Theme.of(context).textTheme.bodySmall),
-      ],
+      ),
+    );
+  }
+}
+
+/// A round button floating on the map.
+class _MapButton extends StatelessWidget {
+  const _MapButton({super.key, required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.card,
+      shape: const CircleBorder(side: BorderSide(color: AppColors.line)),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 36,
+          height: 36,
+          child: Icon(icon, size: 18, color: AppColors.ink, semanticLabel: label),
+        ),
+      ),
     );
   }
 }
@@ -389,7 +557,11 @@ class _Message extends StatelessWidget {
           children: [
             Text(text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
             if (onRetry != null)
-              AppButton(key: const Key('route-screen-retry'), label: AppStrings.tryAgain, onPressed: onRetry),
+              AppButton(
+                key: const Key('route-screen-retry'),
+                label: AppStrings.tryAgain,
+                onPressed: onRetry,
+              ),
           ],
         ),
       ),

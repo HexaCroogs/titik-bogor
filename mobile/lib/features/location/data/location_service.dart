@@ -46,6 +46,10 @@ abstract class LocationService {
   /// Emits true or false whenever the phone's location switch is turned on or off.
   Stream<bool> serviceEnabledChanges();
 
+  /// Position updates while the app is open, one for every [distanceFilterM]
+  /// meters of movement.
+  Stream<UserLocation> positionStream({int distanceFilterM = 5});
+
   Future<bool> openAppSettings();
 
   Future<bool> openLocationSettings();
@@ -105,6 +109,16 @@ class GeolocatorLocationService implements LocationService {
   @override
   Stream<bool> serviceEnabledChanges() {
     return Geolocator.getServiceStatusStream().map((status) => status == ServiceStatus.enabled);
+  }
+
+  @override
+  Stream<UserLocation> positionStream({int distanceFilterM = 5}) {
+    return Geolocator.getPositionStream(
+      locationSettings: LocationSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: distanceFilterM,
+      ),
+    ).map(_from);
   }
 
   @override

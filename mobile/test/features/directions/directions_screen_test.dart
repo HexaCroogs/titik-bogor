@@ -17,6 +17,8 @@ import 'package:titik_bogor/features/directions/data/route_models.dart';
 import 'package:titik_bogor/features/directions/data/route_repository.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
+import 'package:titik_bogor/core/utils/format.dart';
+import 'package:titik_bogor/features/directions/domain/route_progress.dart';
 
 import '../../helpers/blank_tile_provider.dart';
 import '../../helpers/fakes.dart';
@@ -198,5 +200,98 @@ void main() {
     expect(find.text(AppStrings.routeNeedsLocation), findsNothing);
     expect(routes.calls.single['mode'], RouteMode.walking);
     expect(find.text('10 mnt'), findsOneWidget);
+  });
+
+  group('live following', () {
+    MapController mapOf(WidgetTester tester) {
+      return tester.widget<FlutterMap>(find.byType(FlutterMap)).mapController!;
+    }
+
+    testWidgets('Mulai follows the user: zoomed in, counting down', (tester) async {
+      final location = FakeLocationService();
+      await openRoute(tester, routes: FakeRouteRepository(), location: location);
+
+      await tester.tap(find.byKey(const Key('start-live')));
+      await tester.pumpAndSettle();
+
+      expect(mapOf(tester).camera.zoom, greaterThanOrEqualTo(17));
+      expect(find.byKey(const Key('stop-live')), findsOneWidget);
+      expect(find.byKey(const Key('start-live')), findsNothing);
+
+      final points = sampleRoute(RouteMode.walking).points;
+      expect(find.text(formatDistance(routeLength(points).round())), findsOneWidget);
+
+      // The user walks to the second point of the route.
+      location.emitPosition(fixAt(-6.5948, 106.7945));
+      await tester.pumpAndSettle();
+
+      expect(find.text(formatDistance(routeLength(points.sublist(1)).round())), findsOneWidget);
+    });
+
+    testWidgets('arriving shows the arrival message', (tester) async {
+      final location = FakeLocationService();
+      await openRoute(tester, routes: FakeRouteRepository(), location: location);
+
+      await tester.tap(find.byKey(const Key('start-live')));
+      await tester.pumpAndSettle();
+
+      // The cafe is the last point of the route.
+      location.emitPosition(fixAt(-6.5953, 106.7948));
+      await tester.pumpAndSettle();
+
+      expect(find.text(AppStrings.arrived), findsOneWidget);
+    });
+
+    testWidgets('Selesai returns to the overview of the whole route', (tester) async {
+      await openRoute(tester, routes: FakeRouteRepository(), location: FakeLocationService());
+
+      await tester.tap(find.byKey(const Key('start-live')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('stop-live')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('start-live')), findsOneWidget);
+      expect(find.byKey(const Key('stop-live')), findsNothing);
+      expect(find.text('10 mnt'), findsOneWidget);
+    });
+
+    testWidgets('the travel mode cannot be changed while following', (tester) async {
+      final routes = FakeRouteRepository();
+      await openRoute(tester, routes: routes, location: FakeLocationService());
+
+      await tester.tap(find.byKey(const Key('start-live')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('segment-1')), warnIfMissed: false);
+      await tester.pumpAndSettle();
+
+      expect(routes.calls.length, 1);
+    });
+
+    testWidgets('dragging the map stops following until the user asks again', (tester) async {
+      final location = FakeLocationService();
+      await openRoute(tester, routes: FakeRouteRepository(), location: location);
+
+      await tester.tap(find.byKey(const Key('start-live')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('recenter')), findsNothing);
+
+      await tester.drag(find.byType(FlutterMap), const Offset(120, 0));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('recenter')), findsOneWidget);
+
+      // New positions no longer move the camera.
+      final before = mapOf(tester).camera.center;
+      location.emitPosition(fixAt(-6.5948, 106.7945));
+      await tester.pumpAndSettle();
+      expect(mapOf(tester).camera.center.latitude, closeTo(before.latitude, 1e-9));
+      expect(mapOf(tester).camera.center.longitude, closeTo(before.longitude, 1e-9));
+
+      // The round button brings the camera back to the user.
+      await tester.tap(find.byKey(const Key('recenter')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('recenter')), findsNothing);
+      expect(mapOf(tester).camera.center.latitude, closeTo(-6.5948, 0.0005));
+    });
   });
 }

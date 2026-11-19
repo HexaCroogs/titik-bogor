@@ -94,6 +94,10 @@ abstract final class AppStrings {
   static const routeUnavailable =
       'Layanan rute sedang tidak tersedia. Coba lagi nanti, atau buka di Google Maps.';
   static const switchToDriving = 'Lihat rute berkendara';
+  static const stopNavigation = 'Selesai';
+  static const arrived = 'Kamu sudah sampai';
+  static const rerouting = 'Mencari rute baru\u2026';
+  static const offRoute = 'Kamu keluar dari rute';
 
   // Location prompt
   static const locationPrompt =

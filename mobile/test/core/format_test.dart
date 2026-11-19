@@ -60,4 +60,12 @@ void main() {
       'Setiap hari 08:00-22:00; hari libur tutup',
     );
   });
+
+  test('formatDuration shows minutes, then hours', () {
+    expect(formatDuration(20), '< 1 mnt');
+    expect(formatDuration(90), '2 mnt');
+    expect(formatDuration(604), '10 mnt');
+    expect(formatDuration(3600), '1 jam');
+    expect(formatDuration(4500), '1 jam 15 mnt');
+  });
 }
