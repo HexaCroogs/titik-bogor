@@ -43,3 +43,8 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Keep the screen awake while following a route (needs a wake-lock package); today the phone may dim during a long trip.
 - Follow-mode extras: rotate the map to the heading, and a "recenter" animation instead of a jump.
 - Diagnose and fix grey map tiles when zooming in (check OpenStreetMap's public server limits; switch `TILE_URL_TEMPLATE` to a keyed provider if needed).
+- Tune the check-in rules (100 m radius, 100 m accuracy cap) with real-device tests in Bogor; consider allowing `distance - accuracy <= radius` with a cap.
+- Decide how long exact check-in coordinates are kept (`check_ins.user_latitude` and `user_longitude`), for example null or round them after 90 days. The brief asks for minimal retention.
+- First-visit bonus or per-category points: open in the brief, not built.
+- Flag impossible travel (two check-ins too far apart in too little time) for admin review (post-MVP in the brief).
+- Nightly consistency check: `users.total_points` against the sum of `point_transactions`.

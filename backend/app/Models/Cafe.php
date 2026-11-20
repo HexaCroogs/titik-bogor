@@ -113,6 +113,18 @@ class Cafe extends Model
         );
     }
 
+    /**
+     * Adds a `within_radius` column (1 or 0): is the cafe within $meters of
+     * the point? Answered by PostGIS, using the spatial index.
+     */
+    public function scopeWithRadiusCheck(Builder $query, float $latitude, float $longitude, float $meters): void
+    {
+        $query->selectRaw(
+            'CASE WHEN ST_DWithin(cafes.location, '.self::POINT_SQL.', CAST(? AS double precision)) THEN 1 ELSE 0 END as within_radius',
+            [$longitude, $latitude, $meters],
+        );
+    }
+
     /** Case-insensitive "contains" search on name and address. */
     public function scopeSearch(Builder $query, string $term): void
     {

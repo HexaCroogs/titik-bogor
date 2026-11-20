@@ -14,6 +14,9 @@ tags:
     name: Cafes
     description: ''
   -
+    name: Check-ins
+    description: ''
+  -
     name: Health
     description: ''
   -
@@ -686,7 +689,7 @@ paths:
                 sort:
                   type: string
                   description: ''
-                  example: rating
+                  example: name
                   enum:
                     - distance
                     - rating
@@ -1041,6 +1044,170 @@ paths:
                   description: 'Must be at least 1. Must not be greater than 100000.'
                   example: 8
                   nullable: true
+  '/api/v1/cafes/{id}':
+    get:
+      summary: 'Cafe details'
+      operationId: cafeDetails
+      description: 'Everything about one active cafe. Send `lat` and `lng` to also get `distance_m`. Hidden, deleted and unknown cafes all answer `404`.'
+      parameters:
+        -
+          in: query
+          name: lat
+          description: 'Your latitude.'
+          example: -6.595
+          required: false
+          schema:
+            type: number
+            description: 'Your latitude.'
+            example: -6.595
+        -
+          in: query
+          name: lng
+          description: 'Your longitude.'
+          example: 106.7942
+          required: false
+          schema:
+            type: number
+            description: 'Your longitude.'
+            example: 106.7942
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 12
+                    name: 'Bean Spot'
+                    category:
+                      id: 1
+                      name: Kafe
+                      slug: kafe
+                    address: 'Jalan Raya Pajajaran, Kota Bogor'
+                    latitude: -6.5953
+                    longitude: 106.7948
+                    rating_avg: 0.0
+                    rating_count: 0
+                    distance_m: 75
+                    description: null
+                    phone: '+6281234567890'
+                    website: 'https://example.com'
+                    opening_hours: 'Mo-Su 08:00-22:00'
+                    check_in:
+                      radius_m: 100
+                      points: 10
+                      checked_in_today: false
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 12
+                      name:
+                        type: string
+                        example: 'Bean Spot'
+                      category:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          name:
+                            type: string
+                            example: Kafe
+                          slug:
+                            type: string
+                            example: kafe
+                      address:
+                        type: string
+                        example: 'Jalan Raya Pajajaran, Kota Bogor'
+                      latitude:
+                        type: number
+                        example: -6.5953
+                      longitude:
+                        type: number
+                        example: 106.7948
+                      rating_avg:
+                        type: number
+                        example: 0.0
+                      rating_count:
+                        type: integer
+                        example: 0
+                      distance_m:
+                        type: integer
+                        example: 75
+                      description:
+                        type: string
+                        example: null
+                        nullable: true
+                      phone:
+                        type: string
+                        example: '+6281234567890'
+                      website:
+                        type: string
+                        example: 'https://example.com'
+                      opening_hours:
+                        type: string
+                        example: 'Mo-Su 08:00-22:00'
+                      check_in:
+                        type: object
+                        properties:
+                          radius_m:
+                            type: integer
+                            example: 100
+                          points:
+                            type: integer
+                            example: 10
+                          checked_in_today:
+                            type: boolean
+                            example: false
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Resource not found.'
+                  code: NOT_FOUND
+                properties:
+                  message:
+                    type: string
+                    example: 'Resource not found.'
+                  code:
+                    type: string
+                    example: NOT_FOUND
+      tags:
+        - Cafes
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lat:
+                  type: number
+                  description: 'This field is required when <code>lng</code> is present. Must be between -90 and 90.'
+                  example: -89
+                  nullable: true
+                lng:
+                  type: number
+                  description: 'This field is required when <code>lat</code> is present. Must be between -180 and 180.'
+                  example: -179
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The cafe id.'
+        example: 12
+        required: true
+        schema:
+          type: integer
   '/api/v1/cafes/{id}/route':
     get:
       summary: 'Route to a cafe'
@@ -1245,32 +1412,32 @@ paths:
         required: true
         schema:
           type: integer
-  '/api/v1/cafes/{id}':
+  /api/v1/me/check-ins:
     get:
-      summary: 'Cafe details'
-      operationId: cafeDetails
-      description: 'Everything about one active cafe. Send `lat` and `lng` to also get `distance_m`. Hidden, deleted and unknown cafes all answer `404`.'
+      summary: 'My check-in history'
+      operationId: myCheckInHistory
+      description: "The signed-in user's own check-ins, newest first, paginated. Places an admin has since deleted still show their name."
       parameters:
         -
           in: query
-          name: lat
-          description: 'Your latitude.'
-          example: -6.595
+          name: per_page
+          description: 'Page size, 1 to 50 (default 20).'
+          example: 20
           required: false
           schema:
-            type: number
-            description: 'Your latitude.'
-            example: -6.595
+            type: integer
+            description: 'Page size, 1 to 50 (default 20).'
+            example: 20
         -
           in: query
-          name: lng
-          description: 'Your longitude.'
-          example: 106.7942
+          name: page
+          description: 'Page number.'
+          example: 1
           required: false
           schema:
-            type: number
-            description: 'Your longitude.'
-            example: 106.7942
+            type: integer
+            description: 'Page number.'
+            example: 1
       responses:
         200:
           description: ''
@@ -1280,75 +1447,202 @@ paths:
                 type: object
                 example:
                   data:
-                    id: 12
-                    name: 'Bean Spot'
-                    category:
-                      id: 1
-                      name: Kafe
-                      slug: kafe
-                    address: 'Jalan Raya Pajajaran, Kota Bogor'
-                    latitude: -6.5953
-                    longitude: 106.7948
-                    rating_avg: 0.0
-                    rating_count: 0
+                    -
+                      id: 5
+                      cafe:
+                        id: 12
+                        name: 'Bean Spot'
+                        category:
+                          id: 1
+                          name: Kafe
+                          slug: kafe
+                      checked_in_at: '2026-11-10T03:00:00+00:00'
+                      check_in_date: '2026-11-10'
+                      distance_m: 75
+                      points_awarded: 10
+                  links:
+                    first: 'http://localhost:8000/api/v1/me/check-ins?page=1'
+                    last: 'http://localhost:8000/api/v1/me/check-ins?page=1'
+                    prev: null
+                    next: null
+                  meta:
+                    current_page: 1
+                    last_page: 1
+                    per_page: 20
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 5
+                        cafe:
+                          id: 12
+                          name: 'Bean Spot'
+                          category:
+                            id: 1
+                            name: Kafe
+                            slug: kafe
+                        checked_in_at: '2026-11-10T03:00:00+00:00'
+                        check_in_date: '2026-11-10'
+                        distance_m: 75
+                        points_awarded: 10
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 5
+                        cafe:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 12
+                            name:
+                              type: string
+                              example: 'Bean Spot'
+                            category:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  example: 1
+                                name:
+                                  type: string
+                                  example: Kafe
+                                slug:
+                                  type: string
+                                  example: kafe
+                        checked_in_at:
+                          type: string
+                          example: '2026-11-10T03:00:00+00:00'
+                        check_in_date:
+                          type: string
+                          example: '2026-11-10'
+                        distance_m:
+                          type: integer
+                          example: 75
+                        points_awarded:
+                          type: integer
+                          example: 10
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://localhost:8000/api/v1/me/check-ins?page=1'
+                      last:
+                        type: string
+                        example: 'http://localhost:8000/api/v1/me/check-ins?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 1
+      tags:
+        - Check-ins
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                per_page:
+                  type: integer
+                  description: 'Must be between 1 and 50.'
+                  example: 2
+                  nullable: true
+  '/api/v1/cafes/{id}/check-ins':
+    post:
+      summary: 'Check in at a cafe'
+      operationId: checkInAtACafe
+      description: 'Records a visit and awards points when the user is within the radius (100 m by default) of the cafe. The distance is calculated by the server from the submitted position, never taken from the app. One check-in per cafe per day; the day is counted in Jakarta time. The cafe detail tells the app the radius and the points.'
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 5
+                    cafe:
+                      id: 12
+                      name: 'Bean Spot'
+                      category:
+                        id: 1
+                        name: Kafe
+                        slug: kafe
+                    checked_in_at: '2026-11-10T03:00:00+00:00'
+                    check_in_date: '2026-11-10'
                     distance_m: 75
-                    description: null
-                    phone: '+6281234567890'
-                    website: 'https://example.com'
-                    opening_hours: 'Mo-Su 08:00-22:00'
+                    points_awarded: 10
+                    total_points: 40
                 properties:
                   data:
                     type: object
                     properties:
                       id:
                         type: integer
-                        example: 12
-                      name:
-                        type: string
-                        example: 'Bean Spot'
-                      category:
+                        example: 5
+                      cafe:
                         type: object
                         properties:
                           id:
                             type: integer
-                            example: 1
+                            example: 12
                           name:
                             type: string
-                            example: Kafe
-                          slug:
-                            type: string
-                            example: kafe
-                      address:
+                            example: 'Bean Spot'
+                          category:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                                example: 1
+                              name:
+                                type: string
+                                example: Kafe
+                              slug:
+                                type: string
+                                example: kafe
+                      checked_in_at:
                         type: string
-                        example: 'Jalan Raya Pajajaran, Kota Bogor'
-                      latitude:
-                        type: number
-                        example: -6.5953
-                      longitude:
-                        type: number
-                        example: 106.7948
-                      rating_avg:
-                        type: number
-                        example: 0.0
-                      rating_count:
-                        type: integer
-                        example: 0
+                        example: '2026-11-10T03:00:00+00:00'
+                      check_in_date:
+                        type: string
+                        example: '2026-11-10'
                       distance_m:
                         type: integer
                         example: 75
-                      description:
-                        type: string
-                        example: null
-                        nullable: true
-                      phone:
-                        type: string
-                        example: '+6281234567890'
-                      website:
-                        type: string
-                        example: 'https://example.com'
-                      opening_hours:
-                        type: string
-                        example: 'Mo-Su 08:00-22:00'
+                      points_awarded:
+                        type: integer
+                        example: 10
+                      total_points:
+                        type: integer
+                        example: 40
         404:
           description: ''
           content:
@@ -1365,10 +1659,78 @@ paths:
                   code:
                     type: string
                     example: NOT_FOUND
+        409:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'You already checked in here today.'
+                  code: ALREADY_CHECKED_IN
+                  details:
+                    check_in_date: '2026-11-10'
+                properties:
+                  message:
+                    type: string
+                    example: 'You already checked in here today.'
+                  code:
+                    type: string
+                    example: ALREADY_CHECKED_IN
+                  details:
+                    type: object
+                    properties:
+                      check_in_date:
+                        type: string
+                        example: '2026-11-10'
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'You are too far from this place to check in.'
+                  code: CHECKIN_OUT_OF_RANGE
+                  details:
+                    distance_m: 312
+                    radius_m: 100
+                properties:
+                  message:
+                    type: string
+                    example: 'You are too far from this place to check in.'
+                  code:
+                    type: string
+                    example: CHECKIN_OUT_OF_RANGE
+                  details:
+                    type: object
+                    properties:
+                      distance_m:
+                        type: integer
+                        example: 312
+                      radius_m:
+                        type: integer
+                        example: 100
+        429:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                  code: TOO_MANY_REQUESTS
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
+                  code:
+                    type: string
+                    example: TOO_MANY_REQUESTS
       tags:
-        - Cafes
+        - Check-ins
       requestBody:
-        required: false
+        required: true
         content:
           application/json:
             schema:
@@ -1376,14 +1738,30 @@ paths:
               properties:
                 lat:
                   type: number
-                  description: 'This field is required when <code>lng</code> is present. Must be between -90 and 90.'
-                  example: -89
-                  nullable: true
+                  description: "The user's latitude."
+                  example: -6.595
                 lng:
                   type: number
-                  description: 'This field is required when <code>lat</code> is present. Must be between -180 and 180.'
-                  example: -179
+                  description: "The user's longitude."
+                  example: 106.7942
+                accuracy:
+                  type: number
+                  description: 'The GPS accuracy radius in meters, as reported by the phone. Readings worse than 100 m are refused.'
+                  example: 12.0
                   nullable: true
+                captured_at:
+                  type: string
+                  description: 'When the phone took the reading (ISO 8601). Readings more than 2 minutes old are refused.'
+                  example: '2026-11-10T03:00:00Z'
+                is_mock:
+                  type: boolean
+                  description: 'Whether Android flagged the location as mocked. Recorded for review; advisory only.'
+                  example: false
+                  nullable: true
+              required:
+                - lat
+                - lng
+                - captured_at
     parameters:
       -
         in: path

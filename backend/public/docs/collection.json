@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "4131f7ac-58c7-4db9-adcb-5b6497cde024",
+        "_postman_id": "dd2907f9-7390-416c-8a5a-7ab7f907315c",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -272,7 +272,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"rating\",\"per_page\":1}"
+                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"name\",\"per_page\":1}"
                         },
                         "description": "Active cafes only, paginated. Search, filters and sorting can be combined. When `lat` and `lng` are sent, every cafe includes `distance_m` (meters, calculated by PostGIS)."
                     },
@@ -430,6 +430,68 @@
                     ]
                 },
                 {
+                    "name": "Cafe details",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/cafes\/:id",
+                            "query": [
+                                {
+                                    "key": "lat",
+                                    "value": "-6.595",
+                                    "description": "Your latitude.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "106.7942",
+                                    "description": "Your longitude.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/:id?lat=-6.595&lng=106.7942",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 12,
+                                    "description": "The cafe id."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"lat\":-89,\"lng\":-179}"
+                        },
+                        "description": "Everything about one active cafe. Send `lat` and `lng` to also get `distance_m`. Hidden, deleted and unknown cafes all answer `404`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"},\"address\":\"Jalan Raya Pajajaran, Kota Bogor\",\"latitude\":-6.5953,\"longitude\":106.7948,\"rating_avg\":0.0,\"rating_count\":0,\"distance_m\":75,\"description\":null,\"phone\":\"+6281234567890\",\"website\":\"https:\/\/example.com\",\"opening_hours\":\"Mo-Su 08:00-22:00\",\"check_in\":{\"radius_m\":100,\"points\":10,\"checked_in_today\":false}}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
                     "name": "Route to a cafe",
                     "request": {
                         "url": {
@@ -508,36 +570,34 @@
                             "name": ""
                         }
                     ]
-                },
+                }
+            ]
+        },
+        {
+            "name": "Check-ins",
+            "description": "",
+            "item": [
                 {
-                    "name": "Cafe details",
+                    "name": "My check-in history",
                     "request": {
                         "url": {
                             "host": "{{baseUrl}}",
-                            "path": "api\/v1\/cafes\/:id",
+                            "path": "api\/v1\/me\/check-ins",
                             "query": [
                                 {
-                                    "key": "lat",
-                                    "value": "-6.595",
-                                    "description": "Your latitude.",
+                                    "key": "per_page",
+                                    "value": "20",
+                                    "description": "Page size, 1 to 50 (default 20).",
                                     "disabled": false
                                 },
                                 {
-                                    "key": "lng",
-                                    "value": "106.7942",
-                                    "description": "Your longitude.",
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Page number.",
                                     "disabled": false
                                 }
                             ],
-                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/:id?lat=-6.595&lng=106.7942",
-                            "variable": [
-                                {
-                                    "id": "id",
-                                    "key": "id",
-                                    "value": 12,
-                                    "description": "The cafe id."
-                                }
-                            ]
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/check-ins?per_page=20&page=1"
                         },
                         "method": "GET",
                         "header": [
@@ -552,21 +612,82 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"lat\":-89,\"lng\":-179}"
+                            "raw": "{\"per_page\":2}"
                         },
-                        "description": "Everything about one active cafe. Send `lat` and `lng` to also get `distance_m`. Hidden, deleted and unknown cafes all answer `404`."
+                        "description": "The signed-in user's own check-ins, newest first, paginated. Places an admin has since deleted still show their name."
                     },
                     "response": [
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"},\"address\":\"Jalan Raya Pajajaran, Kota Bogor\",\"latitude\":-6.5953,\"longitude\":106.7948,\"rating_avg\":0.0,\"rating_count\":0,\"distance_m\":75,\"description\":null,\"phone\":\"+6281234567890\",\"website\":\"https:\/\/example.com\",\"opening_hours\":\"Mo-Su 08:00-22:00\"}}",
+                            "body": "{\"data\":[{\"id\":5,\"cafe\":{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"}},\"checked_in_at\":\"2026-11-10T03:00:00+00:00\",\"check_in_date\":\"2026-11-10\",\"distance_m\":75,\"points_awarded\":10}],\"links\":{\"first\":\"http:\/\/localhost:8000\/api\/v1\/me\/check-ins?page=1\",\"last\":\"http:\/\/localhost:8000\/api\/v1\/me\/check-ins?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":1}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Check in at a cafe",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/cafes\/:id\/check-ins",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/:id\/check-ins",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 12,
+                                    "description": "The cafe id."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"lat\":-6.595,\"lng\":106.7942,\"accuracy\":12,\"captured_at\":\"2026-11-10T03:00:00Z\",\"is_mock\":false}"
+                        },
+                        "description": "Records a visit and awards points when the user is within the radius (100 m by default) of the cafe. The distance is calculated by the server from the submitted position, never taken from the app. One check-in per cafe per day; the day is counted in Jakarta time. The cafe detail tells the app the radius and the points."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\":{\"id\":5,\"cafe\":{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"}},\"checked_in_at\":\"2026-11-10T03:00:00+00:00\",\"check_in_date\":\"2026-11-10\",\"distance_m\":75,\"points_awarded\":10,\"total_points\":40}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 404,
                             "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 409,
+                            "body": "{\"message\":\"You already checked in here today.\",\"code\":\"ALREADY_CHECKED_IN\",\"details\":{\"check_in_date\":\"2026-11-10\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"You are too far from this place to check in.\",\"code\":\"CHECKIN_OUT_OF_RANGE\",\"details\":{\"distance_m\":312,\"radius_m\":100}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 429,
+                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
                             "name": ""
                         }
                     ]
