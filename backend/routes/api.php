@@ -4,7 +4,9 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CafeController;
 use App\Http\Controllers\Api\V1\CafeRouteController;
 use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\CheckInController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\MeCheckInController;
 use App\Http\Controllers\Api\V1\MeController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +30,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
         // Strict limit: this endpoint checks the current password.
         Route::put('/password', [MeController::class, 'updatePassword'])->middleware('throttle:auth');
+
+        Route::get('/check-ins', [MeCheckInController::class, 'index']);
     });
 
     Route::get('/categories', [CategoryController::class, 'index']);
@@ -36,9 +40,12 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/', [CafeController::class, 'index']);
         Route::get('/nearby', [CafeController::class, 'nearby']);
         Route::get('/map', [CafeController::class, 'map']);
+        Route::get('/{id}', [CafeController::class, 'show'])->whereNumber('id');
         Route::get('/{id}/route', CafeRouteController::class)
             ->whereNumber('id')
             ->middleware('throttle:routes');
-        Route::get('/{id}', [CafeController::class, 'show'])->whereNumber('id');
+        Route::post('/{id}/check-ins', [CheckInController::class, 'store'])
+            ->whereNumber('id')
+            ->middleware('throttle:checkins');
     });
 });

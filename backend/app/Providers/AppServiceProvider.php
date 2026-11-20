@@ -32,5 +32,9 @@ class AppServiceProvider extends ServiceProvider
         // Route calculation uses a shared outside quota: 20 requests/minute per user.
         RateLimiter::for('routes', fn (Request $request) => Limit::perMinute(20)
             ->by($request->user('sanctum')?->id ?: $request->ip()));
+
+        // Check-in attempts: 10 per minute per user.
+        RateLimiter::for('checkins', fn (Request $request) => Limit::perMinute(10)
+            ->by($request->user('sanctum')?->id ?: $request->ip()));
     }
 }
