@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/format.dart';
@@ -13,6 +12,7 @@ import '../../../core/widgets/count_up.dart';
 import '../../../core/widgets/rise_in.dart';
 import '../../auth/data/app_user.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../checkins/presentation/check_in_history.dart';
 import 'change_password_form.dart';
 import 'delete_account_sheet.dart';
 import 'edit_profile_form.dart';
@@ -25,6 +25,7 @@ class ProfileScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  /// 0 = history (as in the design), 1 = edit profile, 2 = security.
   int _tab = 0;
 
   Future<void> _deleteAccount() async {
@@ -85,7 +86,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 key: const ValueKey('rise-tabs'),
                 index: 2,
                 child: AppSegmented(
-                  labels: const [AppStrings.tabEdit, AppStrings.tabSecurity],
+                  labels: const [AppStrings.tabHistory, AppStrings.tabEdit, AppStrings.tabSecurity],
                   index: _tab,
                   onChanged: (index) => setState(() => _tab = index),
                 ),
@@ -94,7 +95,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 duration: const Duration(milliseconds: 250),
                 child: KeyedSubtree(
                   key: ValueKey(_tab),
-                  child: _tab == 0 ? _editTab() : _securityTab(),
+                  child: switch (_tab) {
+                    0 => const CheckInHistoryList(),
+                    1 => _editTab(),
+                    _ => _securityTab(),
+                  },
                 ),
               ),
             ],

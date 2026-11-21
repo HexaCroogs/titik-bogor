@@ -7,10 +7,11 @@ class ApiError implements Exception {
     required this.code,
     this.statusCode,
     this.fieldErrors = const {},
+    this.details = const {},
   });
 
   /// Builds an [ApiError] from a failed Dio request, following the
-  /// `{ message, code, errors? }` envelope our API uses.
+  /// `{ message, code, errors?, details? }` envelope our API uses.
   factory ApiError.fromDio(DioException e) {
     final response = e.response;
     final data = response?.data;
@@ -27,11 +28,14 @@ class ApiError implements Exception {
         });
       }
 
+      final rawDetails = data['details'];
+
       return ApiError(
         message: (data['message'] as String?) ?? 'Request failed.',
         code: data['code'] as String,
         statusCode: response.statusCode,
         fieldErrors: fields,
+        details: rawDetails is Map<String, dynamic> ? rawDetails : const {},
       );
     }
 
@@ -53,6 +57,9 @@ class ApiError implements Exception {
   final String code;
   final int? statusCode;
   final Map<String, List<String>> fieldErrors;
+
+  /// Extra facts the API attaches to some errors, e.g. `distance_m` and `radius_m`.
+  final Map<String, dynamic> details;
 
   /// The token is missing, invalid, expired or revoked.
   bool get isUnauthenticated => code == 'UNAUTHENTICATED';

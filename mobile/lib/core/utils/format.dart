@@ -66,3 +66,20 @@ String formatDuration(int seconds) {
 
   return rest == 0 ? '$hours jam' : '$hours jam $rest mnt';
 }
+
+/// "2026-11-10" becomes "Hari ini", "Kemarin" or "29 Okt" (with the year when
+/// it is not this year). Days are counted in Jakarta time, like the server does.
+String formatCheckInDay(String isoDate, {DateTime? now}) {
+  final jakarta = (now ?? DateTime.now()).toUtc().add(const Duration(hours: 7));
+  final today = DateTime(jakarta.year, jakarta.month, jakarta.day);
+  final parsed = DateTime.parse(isoDate);
+  final day = DateTime(parsed.year, parsed.month, parsed.day);
+  final daysAgo = today.difference(day).inDays;
+
+  if (daysAgo == 0) return 'Hari ini';
+  if (daysAgo == 1) return 'Kemarin';
+
+  final year = day.year == today.year ? '' : ' ${day.year}';
+
+  return '${day.day} ${_months[day.month - 1]}$year';
+}

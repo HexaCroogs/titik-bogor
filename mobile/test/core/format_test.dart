@@ -68,4 +68,22 @@ void main() {
     expect(formatDuration(3600), '1 jam');
     expect(formatDuration(4500), '1 jam 15 mnt');
   });
+
+  test('formatCheckInDay says today, yesterday, or the date', () {
+    // 10 November 2026, 10:00 in Jakarta (03:00 UTC).
+    final now = DateTime.utc(2026, 11, 10, 3);
+
+    expect(formatCheckInDay('2026-11-10', now: now), 'Hari ini');
+    expect(formatCheckInDay('2026-11-09', now: now), 'Kemarin');
+    expect(formatCheckInDay('2026-10-29', now: now), '29 Okt');
+    expect(formatCheckInDay('2025-12-31', now: now), '31 Des 2025');
+  });
+
+  test('formatCheckInDay counts days in Jakarta time, not UTC', () {
+    // 00:30 in Jakarta on the 11th is still the 10th in UTC.
+    final now = DateTime.utc(2026, 11, 10, 17, 30);
+
+    expect(formatCheckInDay('2026-11-11', now: now), 'Hari ini');
+    expect(formatCheckInDay('2026-11-10', now: now), 'Kemarin');
+  });
 }

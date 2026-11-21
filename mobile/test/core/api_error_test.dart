@@ -69,4 +69,21 @@ void main() {
     expect(error.code, 'UNKNOWN');
     expect(error.statusCode, 502);
   });
+
+  test('keeps the details the API attaches to an error', () {
+    final error = ApiError.fromDio(
+      dioError(
+        status: 422,
+        data: {
+          'message': 'You are too far from this place to check in.',
+          'code': 'CHECKIN_OUT_OF_RANGE',
+          'details': {'distance_m': 312, 'radius_m': 100},
+        },
+      ),
+    );
+
+    expect(error.code, 'CHECKIN_OUT_OF_RANGE');
+    expect(error.details['distance_m'], 312);
+    expect(error.details['radius_m'], 100);
+  });
 }

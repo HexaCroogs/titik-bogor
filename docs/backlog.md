@@ -15,8 +15,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 |---|---|---|
 | Voice and step-by-step turn-by-turn navigation inside the app | A large feature of its own. "Buka di Google Maps" covers it | Maybe later |
 | Rating filter on the explore screen (FR-MAP-4) | Every rating is 0 until reviews exist, so it would hide everything | Milestone 6 |
-| Points box ("+10") on the cafe detail | The points value should come from the server | Milestone 4 |
-| Check-in button on the cafe detail | Check-in does not exist yet | Milestone 4 |
 | Reviews list and "Tulis ulasan" on the cafe detail | Reviews do not exist yet | Milestone 6 |
 | Peringkat and Badge tabs in the bottom bar | Leaderboard and badges do not exist yet | Milestone 5 |
 | Device push tokens, notifications | Needs Firebase | Milestone 7 |
@@ -48,3 +46,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - First-visit bonus or per-category points: open in the brief, not built.
 - Flag impossible travel (two check-ins too far apart in too little time) for admin review (post-MVP in the brief).
 - Nightly consistency check: `users.total_points` against the sum of `point_transactions`.
+- Success screen extras from the design: "Badge baru" card and "Peringkat kamu" card, and the "Lihat badge" button (arrive with Milestone 5).
+- Check-in history: infinite scroll instead of the "Muat lebih banyak" button.
+- Real-device tuning of the check-in rules (radius, accuracy cap, timeout of the GPS reading) in Bogor.

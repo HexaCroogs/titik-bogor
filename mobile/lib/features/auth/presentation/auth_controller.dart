@@ -67,6 +67,12 @@ class AuthController extends AsyncNotifier<AppUser?> {
     await ref.read(tokenStorageProvider).clear();
     state = const AsyncData(null);
   }
+
+  /// Reloads the signed-in user from the server, for example after earning points.
+  Future<void> refreshUser() async {
+    final user = await ref.read(authRepositoryProvider).fetchMe(handleExpiryLocally: true);
+    state = AsyncData(user);
+  }
 }
 
 final authControllerProvider = AsyncNotifierProvider<AuthController, AppUser?>(
