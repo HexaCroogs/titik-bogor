@@ -7,15 +7,21 @@ import 'package:titik_bogor/core/network/api_error.dart';
 import 'package:titik_bogor/core/router/splash_minimum.dart';
 import 'package:titik_bogor/core/storage/token_storage.dart';
 import 'package:titik_bogor/features/auth/data/auth_repository.dart';
+import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
+import 'package:titik_bogor/features/checkins/data/check_in_models.dart';
+import 'package:titik_bogor/features/checkins/data/check_in_repository.dart';
+import 'package:titik_bogor/features/location/data/location_service.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 import 'package:titik_bogor/features/profile/data/profile_repository.dart';
-import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
-import 'package:titik_bogor/features/location/data/location_service.dart';
 
 import '../../helpers/fakes.dart';
 
-/// Starts the app signed in and opens the profile screen.
-Future<void> openProfile(WidgetTester tester, {FakeProfileRepository? profile}) async {
+/// Starts the app signed in and opens the profile tab (which shows the history first).
+Future<void> openProfile(
+  WidgetTester tester, {
+  FakeProfileRepository? profile,
+  FakeCheckInRepository? checkIns,
+}) async {
   // A tall surface so every part of the profile screen is visible.
   tester.view.physicalSize = const Size(800, 2400);
   tester.view.devicePixelRatio = 1.0;
@@ -28,6 +34,7 @@ Future<void> openProfile(WidgetTester tester, {FakeProfileRepository? profile}) 
         tokenStorageProvider.overrideWithValue(InMemoryTokenStorage('stored-token')),
         authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
         profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
+        checkInRepositoryProvider.overrideWithValue(checkIns ?? FakeCheckInRepository()),
         onboardingStorageProvider.overrideWithValue(InMemoryOnboardingStorage(seen: true)),
         splashMinimumProvider.overrideWith((ref) async {}),
         cafeRepositoryProvider.overrideWithValue(FakeCafeRepository()),
@@ -44,10 +51,14 @@ Future<void> openProfile(WidgetTester tester, {FakeProfileRepository? profile}) 
   await tester.pumpAndSettle();
 }
 
-Future<void> openSecurityTab(WidgetTester tester) async {
-  await tester.tap(find.byKey(const Key('segment-1')));
+Future<void> openTab(WidgetTester tester, int index) async {
+  await tester.tap(find.byKey(Key('segment-$index')));
   await tester.pumpAndSettle();
 }
+
+Future<void> openEditTab(WidgetTester tester) => openTab(tester, 1);
+
+Future<void> openSecurityTab(WidgetTester tester) => openTab(tester, 2);
 
 const _invalid = 'The given data was invalid.';
 
@@ -60,23 +71,86 @@ void main() {
     expect(find.descendant(of: header, matching: find.text('@test_user')), findsOneWidget);
     expect(find.text(AppStrings.statPoints), findsOneWidget);
     expect(find.text(AppStrings.statCheckins), findsOneWidget);
+    expect(find.text(AppStrings.tabHistory), findsOneWidget);
     expect(find.text(AppStrings.tabEdit), findsOneWidget);
     expect(find.text(AppStrings.tabSecurity), findsOneWidget);
   });
 
-  testWidgets('switching tabs swaps the forms', (tester) async {
+  testWidgets('the history tab comes first and lists the check-ins', (tester) async {
+    final checkIns = FakeCheckInRepository(
+      historyPages: [
+        CheckInPage(
+          items: [
+            makeEntry(2, name: 'Bean Spot', date: isoDay()),
+            makeEntry(1, name: 'Kopi Satu', date: isoDay(daysAgo: 1)),
+          ],
+          currentPage: 1,
+          lastPage: 1,
+          total: 2,
+        ),
+      ],
+    );
+
+    await openProfile(tester, checkIns: checkIns);
+
+    expect(find.text('Bean Spot'), findsOneWidget);
+    expect(find.text('Kopi Satu'), findsOneWidget);
+    expect(find.text('Hari ini'), findsOneWidget);
+    expect(find.text('Kemarin'), findsOneWidget);
+    expect(find.text('+10'), findsNWidgets(2));
+    expect(find.byKey(const Key('profile-name')), findsNothing);
+  });
+
+  testWidgets('an empty history explains how to earn points', (tester) async {
     await openProfile(tester);
+
+    expect(find.text(AppStrings.historyEmpty), findsOneWidget);
+  });
+
+  testWidgets('more history can be loaded', (tester) async {
+    final checkIns = FakeCheckInRepository(
+      historyPages: [
+        CheckInPage(
+          items: [makeEntry(2, name: 'Bean Spot', date: isoDay())],
+          currentPage: 1,
+          lastPage: 2,
+          total: 2,
+        ),
+        CheckInPage(
+          items: [makeEntry(1, name: 'Kopi Satu', date: isoDay(daysAgo: 3))],
+          currentPage: 2,
+          lastPage: 2,
+          total: 2,
+        ),
+      ],
+    );
+
+    await openProfile(tester, checkIns: checkIns);
+    expect(find.text('Kopi Satu'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('history-more')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Bean Spot'), findsOneWidget);
+    expect(find.text('Kopi Satu'), findsOneWidget);
+    expect(find.byKey(const Key('history-more')), findsNothing);
+  });
+
+  testWidgets('switching tabs swaps the content', (tester) async {
+    await openProfile(tester);
+
+    await openEditTab(tester);
     expect(find.byKey(const Key('profile-name')), findsOneWidget);
     expect(find.byKey(const Key('current-password')), findsNothing);
 
     await openSecurityTab(tester);
-
     expect(find.byKey(const Key('current-password')), findsOneWidget);
     expect(find.byKey(const Key('profile-name')), findsNothing);
   });
 
   testWidgets('saving the profile updates the displayed name', (tester) async {
     await openProfile(tester);
+    await openEditTab(tester);
 
     await tester.enterText(find.byKey(const Key('profile-name')), 'New Name');
     await tester.tap(find.byKey(const Key('profile-save')));
@@ -106,6 +180,7 @@ void main() {
         ),
       ),
     );
+    await openEditTab(tester);
 
     await tester.tap(find.byKey(const Key('profile-save')));
     await tester.pumpAndSettle();
@@ -209,6 +284,7 @@ void main() {
 
   testWidgets('logging out from the profile returns to login', (tester) async {
     await openProfile(tester);
+    await openEditTab(tester);
 
     await tester.tap(find.byKey(const Key('profile-logout')));
     await tester.pumpAndSettle();

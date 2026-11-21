@@ -57,6 +57,27 @@ class Cafe {
   bool get hasRatings => ratingCount > 0;
 }
 
+/// The check-in rules for one cafe, as the server states them.
+class CheckInRules {
+  const CheckInRules({
+    required this.radiusM,
+    required this.points,
+    required this.checkedInToday,
+  });
+
+  factory CheckInRules.fromJson(Map<String, dynamic> json) {
+    return CheckInRules(
+      radiusM: json['radius_m'] as int,
+      points: json['points'] as int,
+      checkedInToday: json['checked_in_today'] as bool,
+    );
+  }
+
+  final int radiusM;
+  final int points;
+  final bool checkedInToday;
+}
+
 /// Everything about one cafe.
 class CafeDetail extends Cafe {
   const CafeDetail({
@@ -73,10 +94,12 @@ class CafeDetail extends Cafe {
     this.phone,
     this.website,
     this.openingHours,
+    this.checkIn,
   });
 
   factory CafeDetail.fromJson(Map<String, dynamic> json) {
     final base = Cafe.fromJson(json);
+    final rules = json['check_in'];
 
     return CafeDetail(
       id: base.id,
@@ -92,6 +115,7 @@ class CafeDetail extends Cafe {
       phone: json['phone'] as String?,
       website: json['website'] as String?,
       openingHours: json['opening_hours'] as String?,
+      checkIn: rules is Map<String, dynamic> ? CheckInRules.fromJson(rules) : null,
     );
   }
 
@@ -101,6 +125,9 @@ class CafeDetail extends Cafe {
 
   /// As stored, in OpenStreetMap syntax, e.g. "Mo-Su 08:00-22:00".
   final String? openingHours;
+
+  /// The check-in radius, points and whether the user already checked in today.
+  final CheckInRules? checkIn;
 }
 
 /// The smallest record a map pin needs.

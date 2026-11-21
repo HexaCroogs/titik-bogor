@@ -1,7 +1,7 @@
 /// Indonesian UI copy, following the design prototype.
 abstract final class AppStrings {
   static const appName = 'TitikBogor';
-  static const tagline = 'Mau ngopi? langsung gas check-in aja!';
+  static const tagline = 'Mau ngopi? Langsung gas check-in aja!';
 
   // Validation
   static const fieldRequired = 'Wajib diisi';
@@ -84,6 +84,51 @@ abstract final class AppStrings {
   static const website = 'Situs web';
   static const cannotOpen = 'Tidak bisa membuka aplikasi untuk ini.';
 
+  // Check-in on the detail screen
+  static const checkInHere = 'Check in di sini';
+  static const checkedInToday = 'Sudah check-in hari ini';
+  static const checkInPointsLabel = 'poin check-in';
+  static String checkInPoints(int points) => '+$points';
+  static String checkInHint(String distance, int radius) =>
+      'Kamu $distance dari sini. Check-in hanya bisa dalam radius $radius m.';
+
+  // Check-in flow
+  static const verifying = 'Memverifikasi';
+  static const verifyingTitle = 'Memverifikasi lokasi\u2026';
+  static const verifyingBody = 'Jangan tutup aplikasi sebentar.';
+  static const checkInSuccessLabel = 'Check-in berhasil';
+  static String checkInSuccessTitle(int points) => '+$points poin';
+  static String checkInSuccessBody(String cafe, int total) =>
+      'Kamu check-in di $cafe. Total poinmu sekarang $total.';
+  static const checkInFailedLabel = 'Check-in gagal';
+  static const tooFarTitle = 'Kamu terlalu jauh';
+  static String tooFarBody(String cafe, String distance, int radius) =>
+      'Kamu $distance dari $cafe. Check-in hanya bisa dalam radius $radius m.';
+  static const tooFarBodyUnknown = 'Check-in hanya bisa dilakukan di dekat tempat ini.';
+  static const alreadyTitle = 'Sudah check-in hari ini';
+  static String alreadyBody(String cafe) => 'Kamu bisa check-in lagi di $cafe besok.';
+  static const staleTitle = 'Lokasimu sudah kedaluwarsa';
+  static const staleBody = 'Pembacaan lokasi terlalu lama. Coba lagi.';
+  static const weakGpsTitle = 'Sinyal GPS lemah';
+  static const weakGpsBody = 'Pindah ke area terbuka, lalu coba lagi.';
+  static const mockTitle = 'Lokasi palsu terdeteksi';
+  static const mockBody = 'Matikan lokasi palsu untuk check-in.';
+  static const noLocationTitle = 'Lokasimu tidak ditemukan';
+  static const noPermissionBody = 'Izinkan akses lokasi untuk check-in.';
+  static const blockedBody = 'Aktifkan izin lokasi untuk aplikasi ini lewat pengaturan.';
+  static const locationOffBody = 'Nyalakan lokasi di ponselmu untuk check-in.';
+  static const timeoutBody = 'Lokasi belum ketemu. Coba lagi di tempat yang lebih terbuka.';
+  static const notFoundTitle = 'Tempat tidak tersedia';
+  static const notFoundBody = 'Tempat ini sudah tidak tersedia untuk check-in.';
+  static const rateLimitTitle = 'Terlalu banyak percobaan';
+  static const rateLimitBody = 'Tunggu sebentar, lalu coba lagi.';
+  static const offlineTitle = 'Tidak bisa terhubung';
+  static const offlineBody = 'Periksa koneksi internetmu, lalu coba lagi.';
+  static const checkInErrorTitle = 'Terjadi kesalahan';
+  static const checkInErrorBody = 'Check-in belum berhasil. Coba lagi.';
+  static const backToPlace = 'Kembali';
+  static const findOtherPlace = 'Cari tempat lain';
+
   // Route
   static const routeTitle = 'Rute';
   static const modeWalking = 'Jalan kaki';
@@ -125,8 +170,12 @@ abstract final class AppStrings {
   static const joined = 'Bergabung';
   static const statPoints = 'Total poin';
   static const statCheckins = 'Check-in';
+  static const tabHistory = 'Histori';
   static const tabEdit = 'Edit profil';
   static const tabSecurity = 'Keamanan';
+  static const historyEmpty =
+      'Belum ada check-in. Kunjungi sebuah tempat dan check-in untuk mendapat poin.';
+  static const loadMore = 'Muat lebih banyak';
   static const save = 'Simpan perubahan';
   static const logout = 'Keluar';
   static const profileSaved = 'Profil disimpan';

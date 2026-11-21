@@ -11,6 +11,7 @@ import 'package:titik_bogor/core/router/splash_minimum.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
+import 'package:titik_bogor/features/checkins/data/check_in_repository.dart';
 
 Future<void> pumpApp(
   WidgetTester tester, {
@@ -34,6 +35,7 @@ Future<void> pumpApp(
         locationServiceProvider.overrideWithValue(
           FakeLocationService(currentStatus: LocationStatus.denied),
         ),
+        checkInRepositoryProvider.overrideWithValue(FakeCheckInRepository()),
       ],
       child: const TitikBogorApp(),
     ),
@@ -140,6 +142,8 @@ void main() {
     expect(find.text(AppStrings.exploreTitle), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('go-profile')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('segment-1')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('profile-logout')));
     await tester.pumpAndSettle();

@@ -7,6 +7,7 @@ import '../../../core/network/api_error.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/cafe_style.dart';
 import '../../../core/utils/format.dart';
+import '../../../core/utils/google_maps.dart';
 import '../../../core/utils/url_opener.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_header.dart';
@@ -15,7 +16,6 @@ import '../../../core/widgets/rise_in.dart';
 import '../data/cafe_models.dart';
 import 'cafe_map_providers.dart';
 import 'widgets/category_chip.dart';
-import '../../../core/utils/google_maps.dart';
 
 /// Everything about one cafe. [id] is null if the address was malformed.
 class CafeDetailScreen extends ConsumerWidget {
@@ -84,10 +84,16 @@ class _DetailBody extends ConsumerWidget {
     final phone = cafe.phone;
     final website = cafe.website;
     final distance = cafe.distanceM;
+    final rules = cafe.checkIn;
 
     final rating = cafe.hasRatings
         ? cafe.ratingAvg.toStringAsFixed(1).replaceAll('.', ',')
         : '\u2013';
+
+    // A heads-up when the user is known to be too far away to check in.
+    final tooFarHint = rules != null && !rules.checkedInToday && distance != null && distance > rules.radiusM
+        ? AppStrings.checkInHint(formatDistance(distance), rules.radiusM)
+        : null;
 
     return Column(
       children: [
@@ -158,6 +164,14 @@ class _DetailBody extends ConsumerWidget {
                               label: AppStrings.fromYou,
                             ),
                           ),
+                          if (rules != null)
+                            Expanded(
+                              child: _Stat(
+                                key: const Key('points-stat'),
+                                value: AppStrings.checkInPoints(rules.points),
+                                label: AppStrings.checkInPointsLabel,
+                              ),
+                            ),
                         ],
                       ),
                     ),
@@ -187,14 +201,32 @@ class _DetailBody extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              AppButton(
-                key: const Key('directions'),
-                label: AppStrings.directions,
-                onPressed: () => context.push('/cafes/${cafe.id}/route'),
-              ),
+              if (tooFarHint != null)
+                Text(
+                  tooFarHint,
+                  key: const Key('too-far-hint'),
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodySmall,
+                ),
+              if (rules != null)
+                AppButton(
+                  key: const Key('check-in'),
+                  label: rules.checkedInToday ? AppStrings.checkedInToday : AppStrings.checkInHere,
+                  onPressed: rules.checkedInToday
+                      ? null
+                      : () => context.push('/cafes/${cafe.id}/check-in'),
+                ),
               Row(
                 spacing: 8,
                 children: [
+                  Expanded(
+                    child: AppButton(
+                      key: const Key('directions'),
+                      label: AppStrings.directions,
+                      ghost: true,
+                      onPressed: () => context.push('/cafes/${cafe.id}/route'),
+                    ),
+                  ),
                   Expanded(
                     child: AppButton(
                       key: const Key('google-maps'),
@@ -203,26 +235,32 @@ class _DetailBody extends ConsumerWidget {
                       onPressed: () => _openGoogleMaps(context, ref),
                     ),
                   ),
-                  if (phone != null)
-                    Expanded(
-                      child: AppButton(
-                        key: const Key('call'),
-                        label: AppStrings.call,
-                        ghost: true,
-                        onPressed: () => _open(context, ref, Uri(scheme: 'tel', path: phone)),
-                      ),
-                    ),
-                  if (website != null)
-                    Expanded(
-                      child: AppButton(
-                        key: const Key('website'),
-                        label: AppStrings.website,
-                        ghost: true,
-                        onPressed: () => _open(context, ref, Uri.tryParse(website)),
-                      ),
-                    ),
                 ],
               ),
+              if (phone != null || website != null)
+                Row(
+                  spacing: 8,
+                  children: [
+                    if (phone != null)
+                      Expanded(
+                        child: AppButton(
+                          key: const Key('call'),
+                          label: AppStrings.call,
+                          ghost: true,
+                          onPressed: () => _open(context, ref, Uri(scheme: 'tel', path: phone)),
+                        ),
+                      ),
+                    if (website != null)
+                      Expanded(
+                        child: AppButton(
+                          key: const Key('website'),
+                          label: AppStrings.website,
+                          ghost: true,
+                          onPressed: () => _open(context, ref, Uri.tryParse(website)),
+                        ),
+                      ),
+                  ],
+                ),
             ],
           ),
         ),
@@ -232,7 +270,7 @@ class _DetailBody extends ConsumerWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label});
+  const _Stat({super.key, required this.value, required this.label});
 
   final String value;
   final String label;

@@ -11,6 +11,8 @@ import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:titik_bogor/features/directions/data/route_models.dart';
 import 'package:titik_bogor/features/directions/data/route_repository.dart';
+import 'package:titik_bogor/features/checkins/data/check_in_models.dart';
+import 'package:titik_bogor/features/checkins/data/check_in_repository.dart';
 import 'dart:async';
 
 const testUser = AppUser(
@@ -49,9 +51,12 @@ class FakeAuthRepository extends Fake implements AuthRepository {
   final ApiError? meError;
   final ApiError? loginError;
   final ApiError? registerError;
+  /// How many times the user was loaded from the server.
+  int meCalls = 0;
 
   @override
   Future<AppUser> fetchMe({bool handleExpiryLocally = false}) async {
+    meCalls++;
     if (meError != null) throw meError!;
     return testUser;
   }
@@ -255,6 +260,7 @@ class FakeCafeRepository extends Fake implements CafeRepository {
   /// One entry per call, so tests can check what was asked.
   final List<Map<String, Object?>> listCalls = [];
   final List<Map<String, Object?>> markerCalls = [];
+  final List<int> detailCalls = [];
 
   @override
   Future<List<CafeCategory>> categories() async => defaultCategories;
@@ -313,6 +319,8 @@ class FakeCafeRepository extends Fake implements CafeRepository {
 
   @override
   Future<CafeDetail> detail(int id, {double? latitude, double? longitude}) async {
+    detailCalls.add(id);
+
     if (detailError != null) throw detailError!;
 
     final specific = details[id];
@@ -329,11 +337,12 @@ class FakeCafeRepository extends Fake implements CafeRepository {
               longitude: specific.longitude,
               ratingAvg: specific.ratingAvg,
               ratingCount: specific.ratingCount,
-              distanceM: 75,
+              distanceM: specific.distanceM ?? 75,
               description: specific.description,
               phone: specific.phone,
               website: specific.website,
               openingHours: specific.openingHours,
+              checkIn: specific.checkIn,
             );
     }
 
@@ -387,5 +396,73 @@ class FakeRouteRepository extends Fake implements RouteRepository {
     if (error != null) throw error;
 
     return sampleRoute(mode);
+  }
+}
+
+CheckInResult sampleCheckInResult({int cafeId = 1, String cafeName = 'Kopi Detail', int total = 10}) {
+  return CheckInResult(
+    id: 1,
+    cafeId: cafeId,
+    cafeName: cafeName,
+    distanceM: 40,
+    pointsAwarded: 10,
+    totalPoints: total,
+  );
+}
+
+CheckInEntry makeEntry(int id, {String name = 'Kopi Satu', required String date, int points = 10}) {
+  return CheckInEntry(
+    id: id,
+    cafeId: id,
+    cafeName: name,
+    checkInDate: date,
+    pointsAwarded: points,
+  );
+}
+
+/// Today's date in Jakarta, written like the API writes it (e.g. 2026-11-10).
+String isoDay({int daysAgo = 0}) {
+  final jakarta = DateTime.now().toUtc().add(const Duration(hours: 7)).subtract(Duration(days: daysAgo));
+  final month = jakarta.month.toString().padLeft(2, '0');
+  final day = jakarta.day.toString().padLeft(2, '0');
+
+  return '${jakarta.year}-$month-$day';
+}
+
+class FakeCheckInRepository extends Fake implements CheckInRepository {
+  FakeCheckInRepository({List<Object>? outcomes, this.historyPages = const []})
+      : outcomes = outcomes ?? [sampleCheckInResult()];
+
+  /// What each call to [checkIn] does, in order: a [CheckInResult] or an [ApiError].
+  /// The last one repeats.
+  final List<Object> outcomes;
+  final List<CheckInPage> historyPages;
+
+  final List<int> cafeIds = [];
+  final List<UserLocation> locations = [];
+  int historyCalls = 0;
+
+  @override
+  Future<CheckInResult> checkIn(int cafeId, UserLocation location) async {
+    cafeIds.add(cafeId);
+    locations.add(location);
+
+    final index = cafeIds.length - 1 < outcomes.length ? cafeIds.length - 1 : outcomes.length - 1;
+    final outcome = outcomes[index];
+
+    if (outcome is ApiError) throw outcome;
+
+    return outcome as CheckInResult;
+  }
+
+  @override
+  Future<CheckInPage> history({int page = 1, int perPage = 20}) async {
+    historyCalls++;
+
+    if (historyPages.isEmpty) {
+      return const CheckInPage(items: [], currentPage: 1, lastPage: 1, total: 0);
+    }
+
+    return historyPages[page - 1];
   }
 }
