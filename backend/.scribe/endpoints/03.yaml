@@ -90,7 +90,7 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: 'Check in at a cafe'
-      description: 'Records a visit and awards points when the user is within the radius (100 m by default) of the cafe. The distance is calculated by the server from the submitted position, never taken from the app. One check-in per cafe per day; the day is counted in Jakarta time. The cafe detail tells the app the radius and the points.'
+      description: "Records a visit and awards points when the user is within the radius (100 m by default) of the cafe. The distance is calculated by the server from the submitted position, never taken from the app. One check-in per cafe per day; the day is counted in Jakarta time. The cafe detail tells the app the radius and the points. The answer also says how the user's leaderboard rank changed (`rank.before` is null if they were not ranked yet) and lists any badges this check-in unlocked."
       authenticated: true
       deprecated: false
     headers:
@@ -180,7 +180,7 @@ endpoints:
       -
         custom: []
         status: 201
-        content: '{"data":{"id":5,"cafe":{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"}},"checked_in_at":"2026-11-10T03:00:00+00:00","check_in_date":"2026-11-10","distance_m":75,"points_awarded":10,"total_points":40}}'
+        content: '{"data":{"id":5,"cafe":{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"}},"checked_in_at":"2026-11-10T03:00:00+00:00","check_in_date":"2026-11-10","distance_m":75,"points_awarded":10,"total_points":40,"rank":{"before":9,"after":7},"new_badges":[{"id":2,"code":"coffee_lover","name":"Penikmat Kopi","description":"5 check-in","icon":"🔥"}]}}'
         headers: []
         description: ''
       -

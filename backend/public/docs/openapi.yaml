@@ -11,6 +11,9 @@ tags:
     name: Authentication
     description: ''
   -
+    name: Badges
+    description: ''
+  -
     name: Cafes
     description: ''
   -
@@ -18,6 +21,9 @@ tags:
     description: ''
   -
     name: Health
+    description: ''
+  -
+    name: Leaderboard
     description: ''
   -
     name: Profile
@@ -337,6 +343,134 @@ paths:
                     example: UNAUTHENTICATED
       tags:
         - Authentication
+  /api/v1/badges:
+    get:
+      summary: 'My badges'
+      operationId: myBadges
+      description: 'Every active badge with the signed-in user''s status: whether it is earned (and when), and the progress towards it. `progress` is null for badges without a counter, like "Top 10".'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 1
+                      code: first_checkin
+                      name: 'Check-in Pertama'
+                      description: '1 check-in'
+                      icon: ☕
+                      earned: true
+                      earned_at: '2026-11-10T03:00:00+00:00'
+                      progress:
+                        current: 1
+                        target: 1
+                    -
+                      id: 2
+                      code: coffee_lover
+                      name: 'Penikmat Kopi'
+                      description: '5 check-in'
+                      icon: 🔥
+                      earned: false
+                      earned_at: null
+                      progress:
+                        current: 3
+                        target: 5
+                    -
+                      id: 6
+                      code: top_10
+                      name: 'Top 10'
+                      description: 'Masuk 10 besar'
+                      icon: 👑
+                      earned: false
+                      earned_at: null
+                      progress: null
+                  meta:
+                    earned: 1
+                    total: 3
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        code: first_checkin
+                        name: 'Check-in Pertama'
+                        description: '1 check-in'
+                        icon: ☕
+                        earned: true
+                        earned_at: '2026-11-10T03:00:00+00:00'
+                        progress:
+                          current: 1
+                          target: 1
+                      -
+                        id: 2
+                        code: coffee_lover
+                        name: 'Penikmat Kopi'
+                        description: '5 check-in'
+                        icon: 🔥
+                        earned: false
+                        earned_at: null
+                        progress:
+                          current: 3
+                          target: 5
+                      -
+                        id: 6
+                        code: top_10
+                        name: 'Top 10'
+                        description: 'Masuk 10 besar'
+                        icon: 👑
+                        earned: false
+                        earned_at: null
+                        progress: null
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        code:
+                          type: string
+                          example: first_checkin
+                        name:
+                          type: string
+                          example: 'Check-in Pertama'
+                        description:
+                          type: string
+                          example: '1 check-in'
+                        icon:
+                          type: string
+                          example: ☕
+                        earned:
+                          type: boolean
+                          example: true
+                        earned_at:
+                          type: string
+                          example: '2026-11-10T03:00:00+00:00'
+                        progress:
+                          type: object
+                          properties:
+                            current:
+                              type: integer
+                              example: 1
+                            target:
+                              type: integer
+                              example: 1
+                  meta:
+                    type: object
+                    properties:
+                      earned:
+                        type: integer
+                        example: 1
+                      total:
+                        type: integer
+                        example: 3
+      tags:
+        - Badges
   /api/v1/categories:
     get:
       summary: 'List categories'
@@ -689,7 +823,7 @@ paths:
                 sort:
                   type: string
                   description: ''
-                  example: name
+                  example: distance
                   enum:
                     - distance
                     - rating
@@ -1395,7 +1529,7 @@ paths:
                 mode:
                   type: string
                   description: ''
-                  example: walking
+                  example: driving
                   enum:
                     - walking
                     - driving
@@ -1576,7 +1710,7 @@ paths:
     post:
       summary: 'Check in at a cafe'
       operationId: checkInAtACafe
-      description: 'Records a visit and awards points when the user is within the radius (100 m by default) of the cafe. The distance is calculated by the server from the submitted position, never taken from the app. One check-in per cafe per day; the day is counted in Jakarta time. The cafe detail tells the app the radius and the points.'
+      description: "Records a visit and awards points when the user is within the radius (100 m by default) of the cafe. The distance is calculated by the server from the submitted position, never taken from the app. One check-in per cafe per day; the day is counted in Jakarta time. The cafe detail tells the app the radius and the points. The answer also says how the user's leaderboard rank changed (`rank.before` is null if they were not ranked yet) and lists any badges this check-in unlocked."
       parameters: []
       responses:
         201:
@@ -1600,6 +1734,16 @@ paths:
                     distance_m: 75
                     points_awarded: 10
                     total_points: 40
+                    rank:
+                      before: 9
+                      after: 7
+                    new_badges:
+                      -
+                        id: 2
+                        code: coffee_lover
+                        name: 'Penikmat Kopi'
+                        description: '5 check-in'
+                        icon: 🔥
                 properties:
                   data:
                     type: object
@@ -1643,6 +1787,42 @@ paths:
                       total_points:
                         type: integer
                         example: 40
+                      rank:
+                        type: object
+                        properties:
+                          before:
+                            type: integer
+                            example: 9
+                          after:
+                            type: integer
+                            example: 7
+                      new_badges:
+                        type: array
+                        example:
+                          -
+                            id: 2
+                            code: coffee_lover
+                            name: 'Penikmat Kopi'
+                            description: '5 check-in'
+                            icon: 🔥
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 2
+                            code:
+                              type: string
+                              example: coffee_lover
+                            name:
+                              type: string
+                              example: 'Penikmat Kopi'
+                            description:
+                              type: string
+                              example: '5 check-in'
+                            icon:
+                              type: string
+                              example: 🔥
         404:
           description: ''
           content:
@@ -1797,6 +1977,95 @@ paths:
       tags:
         - Health
       security: []
+  /api/v1/leaderboard:
+    get:
+      summary: Leaderboard
+      operationId: leaderboard
+      description: "The top players of all time, best first (50 by default), shown by username only. `meta.me` is the signed-in user's own position even when they are outside the top list, and is null if they are not ranked (no points yet, or an admin). Ties go to whoever reached the score first, then to whoever has more check-ins."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      rank: 1
+                      user:
+                        id: 3
+                        username: fauzan_ngopi
+                      total_points: 120
+                      total_checkins: 12
+                      is_me: false
+                  meta:
+                    me:
+                      rank: 57
+                      total_points: 20
+                      total_checkins: 2
+                    total: 240
+                    size: 50
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        rank: 1
+                        user:
+                          id: 3
+                          username: fauzan_ngopi
+                        total_points: 120
+                        total_checkins: 12
+                        is_me: false
+                    items:
+                      type: object
+                      properties:
+                        rank:
+                          type: integer
+                          example: 1
+                        user:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 3
+                            username:
+                              type: string
+                              example: fauzan_ngopi
+                        total_points:
+                          type: integer
+                          example: 120
+                        total_checkins:
+                          type: integer
+                          example: 12
+                        is_me:
+                          type: boolean
+                          example: false
+                  meta:
+                    type: object
+                    properties:
+                      me:
+                        type: object
+                        properties:
+                          rank:
+                            type: integer
+                            example: 57
+                          total_points:
+                            type: integer
+                            example: 20
+                          total_checkins:
+                            type: integer
+                            example: 2
+                      total:
+                        type: integer
+                        example: 240
+                      size:
+                        type: integer
+                        example: 50
+      tags:
+        - Leaderboard
   /api/v1/me:
     get:
       summary: 'Get my profile'

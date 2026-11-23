@@ -49,3 +49,9 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Success screen extras from the design: "Badge baru" card and "Peringkat kamu" card, and the "Lihat badge" button (arrive with Milestone 5).
 - Check-in history: infinite scroll instead of the "Muat lebih banyak" button.
 - Real-device tuning of the check-in rules (radius, accuracy cap, timeout of the GPS reading) in Bogor.
+- Monthly leaderboard ("Bulan ini") from the design: not in the brief, so only the all-time board exists.
+- Admin screens (Filament) to edit badges (names, thresholds, switching on and off).
+- Tell users about new badges and rank changes with notifications (Milestone 7).
+- Switch on the "Pengulas" (reviewer) badge when reviews exist (Milestone 6).
+- Nightly check that `users.total_points` equals the sum of the points ledger.
+- Leaderboard decision to revisit: users who never reached 1 point and admins are hidden.
