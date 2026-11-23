@@ -82,6 +82,16 @@
                             </li>
                                                                         </ul>
                             </ul>
+                    <ul id="tocify-header-badges" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="badges">
+                    <a href="#badges">Badges</a>
+                </li>
+                                    <ul id="tocify-subheader-badges" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="badges-GETapi-v1-badges">
+                                <a href="#badges-GETapi-v1-badges">My badges</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
                     <ul id="tocify-header-cafes" class="tocify-header">
                 <li class="tocify-item level-1" data-unique="cafes">
                     <a href="#cafes">Cafes</a>
@@ -130,6 +140,16 @@
                             </li>
                                                                         </ul>
                             </ul>
+                    <ul id="tocify-header-leaderboard" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="leaderboard">
+                    <a href="#leaderboard">Leaderboard</a>
+                </li>
+                                    <ul id="tocify-subheader-leaderboard" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="leaderboard-GETapi-v1-leaderboard">
+                                <a href="#leaderboard-GETapi-v1-leaderboard">Leaderboard</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
                     <ul id="tocify-header-profile" class="tocify-header">
                 <li class="tocify-item level-1" data-unique="profile">
                     <a href="#profile">Profile</a>
@@ -158,7 +178,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 20, 2026</li>
+        <li>Last updated: November 23, 2026</li>
     </ul>
 </div>
 
@@ -772,6 +792,186 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
+                <h1 id="badges">Badges</h1>
+
+    
+
+                                <h2 id="badges-GETapi-v1-badges">My badges</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Every active badge with the signed-in user's status: whether it is earned (and when), and the progress towards it. <code>progress</code> is null for badges without a counter, like "Top 10".</p>
+
+<span id="example-requests-GETapi-v1-badges">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/badges" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/badges"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-badges">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;code&quot;: &quot;first_checkin&quot;,
+            &quot;name&quot;: &quot;Check-in Pertama&quot;,
+            &quot;description&quot;: &quot;1 check-in&quot;,
+            &quot;icon&quot;: &quot;☕&quot;,
+            &quot;earned&quot;: true,
+            &quot;earned_at&quot;: &quot;2026-11-10T03:00:00+00:00&quot;,
+            &quot;progress&quot;: {
+                &quot;current&quot;: 1,
+                &quot;target&quot;: 1
+            }
+        },
+        {
+            &quot;id&quot;: 2,
+            &quot;code&quot;: &quot;coffee_lover&quot;,
+            &quot;name&quot;: &quot;Penikmat Kopi&quot;,
+            &quot;description&quot;: &quot;5 check-in&quot;,
+            &quot;icon&quot;: &quot;🔥&quot;,
+            &quot;earned&quot;: false,
+            &quot;earned_at&quot;: null,
+            &quot;progress&quot;: {
+                &quot;current&quot;: 3,
+                &quot;target&quot;: 5
+            }
+        },
+        {
+            &quot;id&quot;: 6,
+            &quot;code&quot;: &quot;top_10&quot;,
+            &quot;name&quot;: &quot;Top 10&quot;,
+            &quot;description&quot;: &quot;Masuk 10 besar&quot;,
+            &quot;icon&quot;: &quot;👑&quot;,
+            &quot;earned&quot;: false,
+            &quot;earned_at&quot;: null,
+            &quot;progress&quot;: null
+        }
+    ],
+    &quot;meta&quot;: {
+        &quot;earned&quot;: 1,
+        &quot;total&quot;: 3
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-badges" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-badges"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-badges"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-badges" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-badges">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-badges" data-method="GET"
+      data-path="api/v1/badges"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-badges', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-badges"
+                    onclick="tryItOut('GETapi-v1-badges');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-badges"
+                    onclick="cancelTryOut('GETapi-v1-badges');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-badges"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/badges</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-badges"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-badges"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-badges"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
                 <h1 id="cafes">Cafes</h1>
 
     
@@ -957,7 +1157,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"lat\": -90,
     \"lng\": -179,
     \"max_distance_m\": 17,
-    \"sort\": \"name\",
+    \"sort\": \"distance\",
     \"per_page\": 1
 }"
 </code></pre></div>
@@ -995,7 +1195,7 @@ let body = {
     "lat": -90,
     "lng": -179,
     "max_distance_m": 17,
-    "sort": "name",
+    "sort": "distance",
     "per_page": 1
 };
 
@@ -1333,10 +1533,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="sort"                data-endpoint="GETapi-v1-cafes"
-               value="name"
+               value="distance"
                data-component="body">
     <br>
-<p>Example: <code>name</code></p>
+<p>Example: <code>distance</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>distance</code></li> <li><code>rating</code></li> <li><code>name</code></li></ul>
         </div>
@@ -2216,7 +2416,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"lat\": -89,
     \"lng\": -179,
-    \"mode\": \"walking\"
+    \"mode\": \"driving\"
 }"
 </code></pre></div>
 
@@ -2243,7 +2443,7 @@ const headers = {
 let body = {
     "lat": -89,
     "lng": -179,
-    "mode": "walking"
+    "mode": "driving"
 };
 
 fetch(url, {
@@ -2490,10 +2690,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="mode"                data-endpoint="GETapi-v1-cafes--id--route"
-               value="walking"
+               value="driving"
                data-component="body">
     <br>
-<p>Example: <code>walking</code></p>
+<p>Example: <code>driving</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>walking</code></li> <li><code>driving</code></li></ul>
         </div>
@@ -2726,7 +2926,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>Records a visit and awards points when the user is within the radius (100 m by default) of the cafe. The distance is calculated by the server from the submitted position, never taken from the app. One check-in per cafe per day; the day is counted in Jakarta time. The cafe detail tells the app the radius and the points.</p>
+<p>Records a visit and awards points when the user is within the radius (100 m by default) of the cafe. The distance is calculated by the server from the submitted position, never taken from the app. One check-in per cafe per day; the day is counted in Jakarta time. The cafe detail tells the app the radius and the points. The answer also says how the user's leaderboard rank changed (<code>rank.before</code> is null if they were not ranked yet) and lists any badges this check-in unlocked.</p>
 
 <span id="example-requests-POSTapi-v1-cafes--id--check-ins">
 <blockquote>Example request:</blockquote>
@@ -2797,7 +2997,20 @@ fetch(url, {
         &quot;check_in_date&quot;: &quot;2026-11-10&quot;,
         &quot;distance_m&quot;: 75,
         &quot;points_awarded&quot;: 10,
-        &quot;total_points&quot;: 40
+        &quot;total_points&quot;: 40,
+        &quot;rank&quot;: {
+            &quot;before&quot;: 9,
+            &quot;after&quot;: 7
+        },
+        &quot;new_badges&quot;: [
+            {
+                &quot;id&quot;: 2,
+                &quot;code&quot;: &quot;coffee_lover&quot;,
+                &quot;name&quot;: &quot;Penikmat Kopi&quot;,
+                &quot;description&quot;: &quot;5 check-in&quot;,
+                &quot;icon&quot;: &quot;🔥&quot;
+            }
+        ]
     }
 }</code>
  </pre>
@@ -3137,6 +3350,165 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="Accept"                data-endpoint="GETapi-v1-health"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                <h1 id="leaderboard">Leaderboard</h1>
+
+    
+
+                                <h2 id="leaderboard-GETapi-v1-leaderboard">Leaderboard</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>The top players of all time, best first (50 by default), shown by username only. <code>meta.me</code> is the signed-in user's own position even when they are outside the top list, and is null if they are not ranked (no points yet, or an admin). Ties go to whoever reached the score first, then to whoever has more check-ins.</p>
+
+<span id="example-requests-GETapi-v1-leaderboard">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost:8000/api/v1/leaderboard" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/leaderboard"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-leaderboard">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
+            &quot;rank&quot;: 1,
+            &quot;user&quot;: {
+                &quot;id&quot;: 3,
+                &quot;username&quot;: &quot;fauzan_ngopi&quot;
+            },
+            &quot;total_points&quot;: 120,
+            &quot;total_checkins&quot;: 12,
+            &quot;is_me&quot;: false
+        }
+    ],
+    &quot;meta&quot;: {
+        &quot;me&quot;: {
+            &quot;rank&quot;: 57,
+            &quot;total_points&quot;: 20,
+            &quot;total_checkins&quot;: 2
+        },
+        &quot;total&quot;: 240,
+        &quot;size&quot;: 50
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-leaderboard" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-leaderboard"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-leaderboard"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-leaderboard" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-leaderboard">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-leaderboard" data-method="GET"
+      data-path="api/v1/leaderboard"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-leaderboard', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-leaderboard"
+                    onclick="tryItOut('GETapi-v1-leaderboard');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-leaderboard"
+                    onclick="cancelTryOut('GETapi-v1-leaderboard');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-leaderboard"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/leaderboard</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-leaderboard"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-leaderboard"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-leaderboard"
                value="application/json"
                data-component="header">
     <br>

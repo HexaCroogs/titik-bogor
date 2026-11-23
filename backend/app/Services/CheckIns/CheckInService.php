@@ -8,6 +8,8 @@ use App\Models\Cafe;
 use App\Models\CheckIn;
 use App\Models\PointTransaction;
 use App\Models\User;
+use App\Services\Badges\BadgeService;
+use App\Services\Leaderboard\LeaderboardService;
 use App\Support\CheckInDate;
 use Carbon\CarbonInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -15,8 +17,16 @@ use Illuminate\Support\Facades\DB;
 
 class CheckInService
 {
+    public function __construct(
+        private readonly LeaderboardService $leaderboard,
+        private readonly BadgeService $badges,
+    ) {
+        //
+    }
+
     /**
-     * Records a check-in if every rule passes, and awards the points.
+     * Records a check-in if every rule passes, awards the points and any badges
+     * they unlock, and reports how the user's rank changed.
      *
      * Nothing the phone says about distance is trusted: the distance and the
      * radius test are calculated by PostGIS from the submitted position.
@@ -29,7 +39,7 @@ class CheckInService
         ?float $accuracy,
         CarbonInterface $capturedAt,
         bool $isMock,
-    ): CheckIn {
+    ): CheckInOutcome {
         $radius = (int) config('checkin.radius_m');
         $points = (int) config('checkin.points');
         $now = now();
@@ -98,6 +108,9 @@ class CheckInService
             );
         }
 
+        // Where the user stands on the leaderboard before the points are added.
+        $rankBefore = $this->leaderboard->rankOf($user);
+
         // 5. Save the check-in, the points entry and the user's totals together.
         try {
             $checkIn = DB::transaction(function () use ($user, $cafe, $latitude, $longitude, $accuracy, $isMock, $points, $now, $date) {
@@ -124,8 +137,8 @@ class CheckInService
                 ]);
 
                 // Atomic updates: two check-ins at the same moment cannot lose points.
-                $account = $user->newQuery()->whereKey($user->getKey());
-                $account->increment('total_points', $points, ['points_reached_at' => $now]);
+                $user->newQuery()->whereKey($user->getKey())
+                    ->increment('total_points', $points, ['points_reached_at' => $now]);
                 $user->newQuery()->whereKey($user->getKey())->increment('total_checkins');
 
                 return $checkIn;
@@ -137,9 +150,14 @@ class CheckInService
 
         $user->refresh();
 
+        // The board changed: forget the remembered one, then see where we landed.
+        $this->leaderboard->forget();
+        $rankAfter = $this->leaderboard->rankOf($user);
+        $newBadges = $this->badges->evaluate($user);
+
         CheckInCompleted::dispatch($checkIn);
 
-        return $checkIn;
+        return new CheckInOutcome($checkIn, $rankBefore, $rankAfter, $newBadges);
     }
 
     private function alreadyCheckedIn(string $date): ApiException

@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\BadgeController;
 use App\Http\Controllers\Api\V1\CafeController;
 use App\Http\Controllers\Api\V1\CafeRouteController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CheckInController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\LeaderboardController;
 use App\Http\Controllers\Api\V1\MeCheckInController;
 use App\Http\Controllers\Api\V1\MeController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +37,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     });
 
     Route::get('/categories', [CategoryController::class, 'index']);
+    Route::get('/leaderboard', [LeaderboardController::class, 'index']);
+    Route::get('/badges', [BadgeController::class, 'index']);
 
     Route::prefix('cafes')->group(function () {
         Route::get('/', [CafeController::class, 'index']);

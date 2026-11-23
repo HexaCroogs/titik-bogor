@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\User;
+use App\Services\Leaderboard\LeaderboardService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,6 +27,9 @@ class MeResource extends JsonResource
             'role' => $this->role->value,
             'total_points' => $this->total_points,
             'total_checkins' => $this->total_checkins,
+            // Null until the user has points (and always null for admins).
+            'rank' => app(LeaderboardService::class)->rankOf($this->resource),
+            'badges_count' => $this->userBadges()->count(),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }
