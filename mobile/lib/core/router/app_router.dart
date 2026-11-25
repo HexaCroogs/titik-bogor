@@ -7,6 +7,10 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/cafes/presentation/cafe_detail_screen.dart';
+import '../../features/checkins/presentation/check_in_screen.dart';
+import '../../features/directions/presentation/directions_screen.dart';
+import '../../features/gamification/presentation/badges_screen.dart';
+import '../../features/gamification/presentation/leaderboard_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/onboarding_controller.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -14,8 +18,6 @@ import '../../features/profile/presentation/profile_screen.dart';
 import '../widgets/app_shell.dart';
 import 'app_transitions.dart';
 import 'splash_minimum.dart';
-import '../../features/directions/presentation/directions_screen.dart';
-import '../../features/checkins/presentation/check_in_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // GoRouter re-runs `redirect` whenever this notifier changes.
@@ -86,7 +88,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           CafeDetailScreen(id: int.tryParse(state.pathParameters['id'] ?? '')),
         ),
       ),
-
       GoRoute(
         path: '/cafes/:id/route',
         pageBuilder: (context, state) => slidePage(
@@ -94,7 +95,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           DirectionsScreen(id: int.tryParse(state.pathParameters['id'] ?? '')),
         ),
       ),
-
       GoRoute(
         path: '/cafes/:id/check-in',
         pageBuilder: (context, state) => slidePage(
@@ -102,7 +102,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           CheckInScreen(id: int.tryParse(state.pathParameters['id'] ?? '')),
         ),
       ),
-          
       // The main tabs, with the bottom navigation bar.
       StatefulShellRoute.indexedStack(
         pageBuilder: (context, state, navigationShell) =>
@@ -113,6 +112,24 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/',
                 pageBuilder: (context, state) => const NoTransitionPage<void>(child: HomeScreen()),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/leaderboard',
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage<void>(child: LeaderboardScreen()),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/badges',
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage<void>(child: BadgesScreen()),
               ),
             ],
           ),

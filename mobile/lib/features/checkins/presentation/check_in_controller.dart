@@ -7,6 +7,7 @@ import '../../location/data/location_service.dart';
 import '../data/check_in_models.dart';
 import '../data/check_in_repository.dart';
 import 'check_in_history.dart';
+import '../../gamification/data/gamification_repository.dart';
 
 /// Why a check-in did not count.
 enum CheckInProblem {
@@ -122,6 +123,8 @@ class CheckInController extends Notifier<CheckInState> {
       // The cafe's "checked in today", the history and the user's totals changed.
       ref.invalidate(cafeDetailProvider(cafeId));
       ref.invalidate(checkInHistoryProvider);
+      ref.invalidate(leaderboardProvider);
+      ref.invalidate(badgesProvider);
 
       try {
         await ref.read(authControllerProvider.notifier).refreshUser();

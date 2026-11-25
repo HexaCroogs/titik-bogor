@@ -12,6 +12,8 @@ import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
 import 'package:titik_bogor/features/checkins/data/check_in_repository.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
+import 'package:titik_bogor/features/gamification/data/gamification_models.dart';
+import 'package:titik_bogor/features/gamification/data/gamification_repository.dart';
 
 import '../../helpers/fakes.dart';
 
@@ -73,6 +75,7 @@ Future<Fakes> openDetail(
         cafeRepositoryProvider.overrideWithValue(fakes.cafes),
         checkInRepositoryProvider.overrideWithValue(fakes.checkIns),
         locationServiceProvider.overrideWithValue(fakes.location),
+        gamificationRepositoryProvider.overrideWithValue(FakeGamificationRepository()),
       ],
       child: const TitikBogorApp(),
     ),
@@ -282,5 +285,66 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(AppStrings.exploreTitle), findsOneWidget);
+  });
+
+  group('rewards on the success screen', () {
+    const badge = BadgeSummary(
+      id: 2,
+      code: 'coffee_lover',
+      name: 'Penikmat Kopi',
+      description: '5 check-in',
+      icon: '\u{1F525}',
+    );
+
+    testWidgets('a new badge and the rank change are shown', (tester) async {
+      await openDetail(
+        tester,
+        outcomes: [sampleCheckInResult(rankBefore: 42, rankAfter: 39, newBadges: [badge])],
+      );
+
+      await tapCheckIn(tester);
+
+      expect(find.byKey(const Key('new-badge-coffee_lover')), findsOneWidget);
+      expect(find.text(AppStrings.newBadge('Penikmat Kopi')), findsOneWidget);
+      expect(find.text('5 check-in'), findsOneWidget);
+      expect(find.byKey(const Key('rank-card')), findsOneWidget);
+      expect(find.text(AppStrings.yourRank), findsOneWidget);
+      expect(find.text('#42 \u2192 #39'), findsOneWidget);
+    });
+
+    testWidgets('the first time on the board shows just the new rank', (tester) async {
+      await openDetail(tester, outcomes: [sampleCheckInResult(rankBefore: null, rankAfter: 1)]);
+
+      await tapCheckIn(tester);
+
+      expect(find.text('#1'), findsOneWidget);
+      expect(find.byKey(const Key('new-badge-coffee_lover')), findsNothing);
+    });
+
+    testWidgets('an unchanged rank is shown once', (tester) async {
+      await openDetail(tester, outcomes: [sampleCheckInResult(rankBefore: 3, rankAfter: 3)]);
+
+      await tapCheckIn(tester);
+
+      expect(find.text('#3'), findsOneWidget);
+    });
+
+    testWidgets('without a rank there is no rank card', (tester) async {
+      await openDetail(tester, outcomes: [sampleCheckInResult()]);
+
+      await tapCheckIn(tester);
+
+      expect(find.byKey(const Key('rank-card')), findsNothing);
+    });
+
+    testWidgets('"Lihat badge" opens the badge tab', (tester) async {
+      await openDetail(tester, outcomes: [sampleCheckInResult(newBadges: [badge])]);
+
+      await tapCheckIn(tester);
+      await tester.tap(find.byKey(const Key('check-in-badges')));
+      await tester.pumpAndSettle();
+
+      expect(find.text(AppStrings.badgesTitle), findsOneWidget);
+    });
   });
 }
