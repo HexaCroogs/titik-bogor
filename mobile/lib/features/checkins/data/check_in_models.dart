@@ -1,3 +1,5 @@
+import '../../gamification/data/gamification_models.dart';
+
 /// The outcome of a successful check-in.
 class CheckInResult {
   const CheckInResult({
@@ -7,10 +9,14 @@ class CheckInResult {
     required this.distanceM,
     required this.pointsAwarded,
     required this.totalPoints,
+    this.rankBefore,
+    this.rankAfter,
+    this.newBadges = const [],
   });
 
   factory CheckInResult.fromJson(Map<String, dynamic> json) {
     final cafe = json['cafe'] as Map<String, dynamic>;
+    final rank = json['rank'];
 
     return CheckInResult(
       id: json['id'] as int,
@@ -19,6 +25,12 @@ class CheckInResult {
       distanceM: json['distance_m'] as int,
       pointsAwarded: json['points_awarded'] as int,
       totalPoints: json['total_points'] as int,
+      rankBefore: rank is Map<String, dynamic> ? rank['before'] as int? : null,
+      rankAfter: rank is Map<String, dynamic> ? rank['after'] as int? : null,
+      newBadges: [
+        for (final badge in (json['new_badges'] as List<dynamic>? ?? const []))
+          BadgeSummary.fromJson(badge as Map<String, dynamic>),
+      ],
     );
   }
 
@@ -30,6 +42,13 @@ class CheckInResult {
 
   /// The user's points after this check-in.
   final int totalPoints;
+
+  /// Leaderboard position before and after (null before the first points).
+  final int? rankBefore;
+  final int? rankAfter;
+
+  /// Badges this check-in unlocked.
+  final List<BadgeSummary> newBadges;
 }
 
 /// One line of the user's check-in history.

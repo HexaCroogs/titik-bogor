@@ -83,3 +83,10 @@ String formatCheckInDay(String isoDate, {DateTime? now}) {
 
   return '${day.day} ${_months[day.month - 1]}$year';
 }
+
+/// A moment as "10 Nov 2026", in Jakarta time.
+String formatDate(DateTime moment) {
+  final jakarta = moment.toUtc().add(const Duration(hours: 7));
+
+  return '${jakarta.day} ${_months[jakarta.month - 1]} ${jakarta.year}';
+}

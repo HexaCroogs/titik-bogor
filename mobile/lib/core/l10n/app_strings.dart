@@ -54,6 +54,8 @@ abstract final class AppStrings {
 
   // Navigation
   static const navExplore = 'Jelajah';
+  static const navLeaderboard = 'Peringkat';
+  static const navBadges = 'Badge';
 
   // Explore
   static const exploreTitle = 'Jelajah Bogor';
@@ -69,6 +71,28 @@ abstract final class AppStrings {
   static const emptyBody = 'Coba kata kunci lain atau perluas jarak pencarian.';
   static const loadError = 'Gagal memuat tempat.';
   static const noReviews = 'Belum ada ulasan';
+
+  // Leaderboard
+  static const leaderboardEyebrow = 'Gamifikasi';
+  static const leaderboardTitle = 'Leaderboard';
+  static const leaderboardSubtitle = 'Pengunjung paling rajin ngopi di Bogor.';
+  static const leaderboardEmpty = 'Belum ada yang masuk peringkat. Jadilah yang pertama check-in!';
+  static const yourPosition = 'Posisi kamu';
+  static String ranksToTop(int count, int size) => '$count peringkat lagi ke Top $size';
+  static String inTop(int size) => 'Kamu masuk Top $size!';
+  static const notRankedYet = 'Belum masuk peringkat. Check-in untuk mendapat poin pertamamu.';
+  static const leaderboardLoadError = 'Gagal memuat peringkat.';
+
+  // Badges
+  static const badgesEyebrow = 'Koleksi badge';
+  static const badgesTitle = 'Pencapaianmu';
+  static String badgesCollected(int earned, int total) => '$earned/$total badge terkumpul';
+  static const badgesLoadError = 'Gagal memuat badge.';
+  static const earnedChip = 'Diperoleh';
+  static const lockedChip = 'Belum diperoleh';
+  static String earnedOn(String date) => 'Diperoleh pada $date';
+  static String badgeProgress(int current, int target) => '$current / $target';
+  static const close = 'Tutup';
 
   // Cafe detail
   static const detailTitle = 'Detail tempat';
@@ -100,6 +124,9 @@ abstract final class AppStrings {
   static String checkInSuccessTitle(int points) => '+$points poin';
   static String checkInSuccessBody(String cafe, int total) =>
       'Kamu check-in di $cafe. Total poinmu sekarang $total.';
+  static String newBadge(String name) => 'Badge baru: $name';
+  static const yourRank = 'Peringkat kamu';
+  static const seeBadges = 'Lihat badge';
   static const checkInFailedLabel = 'Check-in gagal';
   static const tooFarTitle = 'Kamu terlalu jauh';
   static String tooFarBody(String cafe, String distance, int radius) =>
@@ -169,7 +196,9 @@ abstract final class AppStrings {
   static const profileTitle = 'Profil';
   static const joined = 'Bergabung';
   static const statPoints = 'Total poin';
+  static const statRank = 'Peringkat';
   static const statCheckins = 'Check-in';
+  static const statBadges = 'Badge';
   static const tabHistory = 'Histori';
   static const tabEdit = 'Edit profil';
   static const tabSecurity = 'Keamanan';

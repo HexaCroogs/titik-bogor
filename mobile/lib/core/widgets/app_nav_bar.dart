@@ -12,6 +12,8 @@ class AppNavBar extends StatelessWidget {
 
   static const _items = [
     ('\u{1F5FA}\u{FE0F}', AppStrings.navExplore),
+    ('\u{1F3C6}', AppStrings.navLeaderboard),
+    ('\u{1F396}\u{FE0F}', AppStrings.navBadges),
     ('\u{1F464}', AppStrings.profileTitle),
   ];
 

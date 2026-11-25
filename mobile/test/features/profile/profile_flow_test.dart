@@ -13,6 +13,7 @@ import 'package:titik_bogor/features/checkins/data/check_in_repository.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
 import 'package:titik_bogor/features/profile/data/profile_repository.dart';
+import 'package:titik_bogor/features/auth/data/app_user.dart';
 
 import '../../helpers/fakes.dart';
 
@@ -21,6 +22,7 @@ Future<void> openProfile(
   WidgetTester tester, {
   FakeProfileRepository? profile,
   FakeCheckInRepository? checkIns,
+  AppUser user = testUser,
 }) async {
   // A tall surface so every part of the profile screen is visible.
   tester.view.physicalSize = const Size(800, 2400);
@@ -32,7 +34,7 @@ Future<void> openProfile(
       retry: (retryCount, error) => null,
       overrides: [
         tokenStorageProvider.overrideWithValue(InMemoryTokenStorage('stored-token')),
-        authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        authRepositoryProvider.overrideWithValue(FakeAuthRepository(user: user)),
         profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
         checkInRepositoryProvider.overrideWithValue(checkIns ?? FakeCheckInRepository()),
         onboardingStorageProvider.overrideWithValue(InMemoryOnboardingStorage(seen: true)),
@@ -62,6 +64,19 @@ Future<void> openSecurityTab(WidgetTester tester) => openTab(tester, 2);
 
 const _invalid = 'The given data was invalid.';
 
+/// A user who is ranked and has earned some badges.
+const rankedUser = AppUser(
+  id: 1,
+  name: 'Test User',
+  username: 'test_user',
+  email: 'test@example.com',
+  role: 'user',
+  totalPoints: 120,
+  totalCheckins: 12,
+  rank: 42,
+  badgesCount: 3,
+);
+
 void main() {
   testWidgets('shows the profile card, stats and tabs', (tester) async {
     await openProfile(tester);
@@ -74,6 +89,47 @@ void main() {
     expect(find.text(AppStrings.tabHistory), findsOneWidget);
     expect(find.text(AppStrings.tabEdit), findsOneWidget);
     expect(find.text(AppStrings.tabSecurity), findsOneWidget);
+  });
+
+  testWidgets('shows the rank and the number of badges', (tester) async {
+    await openProfile(tester, user: rankedUser);
+
+    // The bottom navigation also says "Peringkat" and "Badge", so look inside the cards.
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stat-rank')),
+        matching: find.text(AppStrings.statRank),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stat-badges')),
+        matching: find.text(AppStrings.statBadges),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: find.byKey(const Key('stat-rank')), matching: find.text('#42')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: find.byKey(const Key('stat-badges')), matching: find.text('3')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('shows a dash for the rank until the user is ranked', (tester) async {
+    await openProfile(tester);
+
+    expect(
+      find.descendant(of: find.byKey(const Key('stat-rank')), matching: find.text('\u2013')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: find.byKey(const Key('stat-badges')), matching: find.text('0')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the history tab comes first and lists the check-ins', (tester) async {

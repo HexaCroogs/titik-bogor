@@ -9,6 +9,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/pop_circle.dart';
 import '../../cafes/presentation/cafe_map_providers.dart';
+import '../../gamification/data/gamification_models.dart';
 import '../../location/data/location_service.dart';
 import 'check_in_controller.dart';
 
@@ -68,7 +69,24 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
                       title: AppStrings.checkInSuccessTitle(result.pointsAwarded),
                       body: AppStrings.checkInSuccessBody(result.cafeName, result.totalPoints),
                       confetti: true,
-                      actions: [_backButton()],
+                      extras: [
+                        for (final badge in result.newBadges) _NewBadgeCard(badge: badge),
+                        if (result.rankAfter != null)
+                          _RankCard(before: result.rankBefore, after: result.rankAfter!),
+                      ],
+                      actions: [
+                        AppButton(
+                          key: const Key('check-in-badges'),
+                          label: AppStrings.seeBadges,
+                          onPressed: () => context.go('/badges'),
+                        ),
+                        AppButton(
+                          key: const Key('check-in-back'),
+                          label: AppStrings.backToPlace,
+                          ghost: true,
+                          onPressed: _back,
+                        ),
+                      ],
                     ),
                   CheckInFailed(:final failure) => _failure(failure, cafeName),
                 },
@@ -238,6 +256,7 @@ class _Result extends StatelessWidget {
     required this.actions,
     this.label,
     this.confetti = false,
+    this.extras = const [],
   });
 
   final _Look look;
@@ -246,6 +265,9 @@ class _Result extends StatelessWidget {
   final String body;
   final List<Widget> actions;
   final bool confetti;
+
+  /// Cards under the explanation (new badges, rank change).
+  final List<Widget> extras;
 
   @override
   Widget build(BuildContext context) {
@@ -262,43 +284,60 @@ class _Result extends StatelessWidget {
         Column(
           children: [
             Expanded(
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 20,
-                    children: [
-                      PopCircle(
-                        tint: tint,
-                        child: Text(
-                          glyph,
-                          style: TextStyle(
-                            fontSize: 44,
-                            fontWeight: FontWeight.w700,
-                            color: accent,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: 20,
+                            children: [
+                              Center(
+                                child: PopCircle(
+                                  tint: tint,
+                                  child: Text(
+                                    glyph,
+                                    style: TextStyle(
+                                      fontSize: 44,
+                                      fontWeight: FontWeight.w700,
+                                      color: accent,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Column(
+                                spacing: 8,
+                                children: [
+                                  if (label != null)
+                                    Text(
+                                      label!.toUpperCase(),
+                                      style: textTheme.labelSmall?.copyWith(color: accent),
+                                    ),
+                                  Text(
+                                    title,
+                                    textAlign: TextAlign.center,
+                                    style: textTheme.headlineSmall,
+                                  ),
+                                  Text(
+                                    body,
+                                    textAlign: TextAlign.center,
+                                    style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
+                                  ),
+                                ],
+                              ),
+                              if (extras.isNotEmpty) Column(spacing: 10, children: extras),
+                            ],
                           ),
                         ),
                       ),
-                      Column(
-                        spacing: 8,
-                        children: [
-                          if (label != null)
-                            Text(
-                              label!.toUpperCase(),
-                              style: textTheme.labelSmall?.copyWith(color: accent),
-                            ),
-                          Text(title, textAlign: TextAlign.center, style: textTheme.headlineSmall),
-                          Text(
-                            body,
-                            textAlign: TextAlign.center,
-                            style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+                    ),
+                  );
+                },
               ),
             ),
             Padding(
@@ -309,6 +348,80 @@ class _Result extends StatelessWidget {
         ),
         if (confetti) const Positioned.fill(child: ConfettiBurst(key: Key('confetti'))),
       ],
+    );
+  }
+}
+
+/// "Badge baru: Penikmat Kopi" (design: the card under the success message).
+class _NewBadgeCard extends StatelessWidget {
+  const _NewBadgeCard({required this.badge});
+
+  final BadgeSummary badge;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Card(
+      key: Key('new-badge-${badge.code}'),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          spacing: 12,
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(color: Color(0x33D89A3F), shape: BoxShape.circle),
+              child: Text(badge.icon, style: const TextStyle(fontSize: 22)),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppStrings.newBadge(badge.name),
+                    style: textTheme.labelLarge?.copyWith(color: AppColors.ink),
+                  ),
+                  Text(badge.description, style: textTheme.bodySmall),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Peringkat kamu  #42 → #39".
+class _RankCard extends StatelessWidget {
+  const _RankCard({required this.before, required this.after});
+
+  final int? before;
+  final int after;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final moved = before != null && before != after;
+
+    return Card(
+      key: const Key('rank-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(AppStrings.yourRank, style: textTheme.bodySmall),
+            Text(
+              moved ? '#$before \u2192 #$after' : '#$after',
+              style: textTheme.labelLarge?.copyWith(color: AppColors.ink),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

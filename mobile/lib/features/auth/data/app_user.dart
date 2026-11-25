@@ -10,6 +10,8 @@ class AppUser {
     required this.role,
     required this.totalPoints,
     required this.totalCheckins,
+    this.rank,
+    this.badgesCount = 0,
     this.createdAt,
   });
 
@@ -22,6 +24,8 @@ class AppUser {
       role: json['role'] as String,
       totalPoints: json['total_points'] as int,
       totalCheckins: json['total_checkins'] as int,
+      rank: json['rank'] as int?,
+      badgesCount: (json['badges_count'] as int?) ?? 0,
       createdAt: DateTime.tryParse((json['created_at'] as String?) ?? '')?.toLocal(),
     );
   }
@@ -33,6 +37,10 @@ class AppUser {
   final String role;
   final int totalPoints;
   final int totalCheckins;
+
+  /// Position on the leaderboard (1 is the best), or null if not ranked yet.
+  final int? rank;
+  final int badgesCount;
   final DateTime? createdAt;
 
   bool get isAdmin => role == 'admin';

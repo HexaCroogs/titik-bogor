@@ -247,7 +247,7 @@ void main() {
     await pumpHome(tester, repo: FakeCafeRepository());
     expect(find.text(AppStrings.exploreTitle), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('nav-1')));
+    await tester.tap(find.byKey(const Key('nav-3')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('profile-header')), findsOneWidget);

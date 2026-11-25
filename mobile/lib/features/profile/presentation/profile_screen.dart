@@ -62,22 +62,50 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               RiseIn(
                 key: const ValueKey('rise-stats'),
                 index: 1,
-                child: Row(
+                child: Column(
                   spacing: 12,
                   children: [
-                    Expanded(
-                      child: _StatCard(
-                        emoji: '\u{1F3C6}',
-                        value: user.totalPoints,
-                        label: AppStrings.statPoints,
-                      ),
+                    Row(
+                      spacing: 12,
+                      children: [
+                        Expanded(
+                          child: _StatCard(
+                            key: const Key('stat-points'),
+                            emoji: '\u{1F3C6}',
+                            value: user.totalPoints,
+                            label: AppStrings.statPoints,
+                          ),
+                        ),
+                        Expanded(
+                          child: _StatCard(
+                            key: const Key('stat-rank'),
+                            emoji: '\u{1F4C8}',
+                            text: user.rank == null ? '\u2013' : '#${user.rank}',
+                            label: AppStrings.statRank,
+                          ),
+                        ),
+                      ],
                     ),
-                    Expanded(
-                      child: _StatCard(
-                        emoji: '\u{2615}',
-                        value: user.totalCheckins,
-                        label: AppStrings.statCheckins,
-                      ),
+                    Row(
+                      spacing: 12,
+                      children: [
+                        Expanded(
+                          child: _StatCard(
+                            key: const Key('stat-checkins'),
+                            emoji: '\u{2615}',
+                            value: user.totalCheckins,
+                            label: AppStrings.statCheckins,
+                          ),
+                        ),
+                        Expanded(
+                          child: _StatCard(
+                            key: const Key('stat-badges'),
+                            emoji: '\u{1F396}\u{FE0F}',
+                            value: user.badgesCount,
+                            label: AppStrings.statBadges,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -192,15 +220,26 @@ class _ProfileCard extends StatelessWidget {
 }
 
 class _StatCard extends StatelessWidget {
-  const _StatCard({required this.emoji, required this.value, required this.label});
+  const _StatCard({super.key, required this.emoji, required this.label, this.value, this.text})
+      : assert(value != null || text != null, 'Give a number or a text');
 
   final String emoji;
-  final int value;
   final String label;
+
+  /// A number that counts up from 0.
+  final int? value;
+
+  /// Or a fixed text, such as "#42".
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    const style = TextStyle(
+      fontFamily: 'Fraunces',
+      fontSize: 24,
+      fontWeight: FontWeight.w600,
+      color: AppColors.ink,
+    );
 
     return Card(
       child: Padding(
@@ -210,16 +249,8 @@ class _StatCard extends StatelessWidget {
           spacing: 6,
           children: [
             Text(emoji, style: const TextStyle(fontSize: 20)),
-            CountUp(
-              value: value,
-              style: const TextStyle(
-                fontFamily: 'Fraunces',
-                fontSize: 24,
-                fontWeight: FontWeight.w600,
-                color: AppColors.ink,
-              ),
-            ),
-            Text(label, style: textTheme.bodySmall),
+            if (value != null) CountUp(value: value!, style: style) else Text(text!, style: style),
+            Text(label, style: Theme.of(context).textTheme.bodySmall),
           ],
         ),
       ),

@@ -14,6 +14,8 @@ import 'package:titik_bogor/features/directions/data/route_repository.dart';
 import 'package:titik_bogor/features/checkins/data/check_in_models.dart';
 import 'package:titik_bogor/features/checkins/data/check_in_repository.dart';
 import 'dart:async';
+import 'package:titik_bogor/features/gamification/data/gamification_models.dart';
+import 'package:titik_bogor/features/gamification/data/gamification_repository.dart';
 
 const testUser = AppUser(
   id: 1,
@@ -46,11 +48,15 @@ class InMemoryTokenStorage implements TokenStorage {
 }
 
 class FakeAuthRepository extends Fake implements AuthRepository {
-  FakeAuthRepository({this.meError, this.loginError, this.registerError});
+  FakeAuthRepository({this.meError, this.loginError, this.registerError, this.user = testUser});
 
   final ApiError? meError;
   final ApiError? loginError;
   final ApiError? registerError;
+
+  /// The user every successful call returns.
+  final AppUser user;
+
   /// How many times the user was loaded from the server.
   int meCalls = 0;
 
@@ -58,13 +64,13 @@ class FakeAuthRepository extends Fake implements AuthRepository {
   Future<AppUser> fetchMe({bool handleExpiryLocally = false}) async {
     meCalls++;
     if (meError != null) throw meError!;
-    return testUser;
+    return user;
   }
 
   @override
   Future<AppUser> login({required String email, required String password}) async {
     if (loginError != null) throw loginError!;
-    return testUser;
+    return user;
   }
 
   @override
@@ -75,7 +81,7 @@ class FakeAuthRepository extends Fake implements AuthRepository {
     required String password,
   }) async {
     if (registerError != null) throw registerError!;
-    return testUser;
+    return user;
   }
 
   @override
@@ -399,7 +405,14 @@ class FakeRouteRepository extends Fake implements RouteRepository {
   }
 }
 
-CheckInResult sampleCheckInResult({int cafeId = 1, String cafeName = 'Kopi Detail', int total = 10}) {
+CheckInResult sampleCheckInResult({
+  int cafeId = 1,
+  String cafeName = 'Kopi Detail',
+  int total = 10,
+  int? rankBefore,
+  int? rankAfter,
+  List<BadgeSummary> newBadges = const [],
+}) {
   return CheckInResult(
     id: 1,
     cafeId: cafeId,
@@ -407,6 +420,9 @@ CheckInResult sampleCheckInResult({int cafeId = 1, String cafeName = 'Kopi Detai
     distanceM: 40,
     pointsAwarded: 10,
     totalPoints: total,
+    rankBefore: rankBefore,
+    rankAfter: rankAfter,
+    newBadges: newBadges,
   );
 }
 
@@ -464,5 +480,68 @@ class FakeCheckInRepository extends Fake implements CheckInRepository {
     }
 
     return historyPages[page - 1];
+  }
+}
+
+LeaderboardEntry rankEntry(int rank, String username, int points, {bool isMe = false}) {
+  return LeaderboardEntry(
+    rank: rank,
+    userId: 100 + rank,
+    username: username,
+    totalPoints: points,
+    totalCheckins: points ~/ 10,
+    isMe: isMe,
+  );
+}
+
+BadgeInfo badgeInfo(
+  String code, {
+  String? name,
+  bool earned = false,
+  int? current,
+  int target = 5,
+  DateTime? earnedAt,
+}) {
+  return BadgeInfo(
+    id: code.length,
+    code: code,
+    name: name ?? code,
+    description: 'Deskripsi $code',
+    icon: '\u2615',
+    earned: earned,
+    earnedAt: earnedAt,
+    progress: current == null ? null : BadgeProgress(current: current, target: target),
+  );
+}
+
+class FakeGamificationRepository extends Fake implements GamificationRepository {
+  FakeGamificationRepository({
+    this.board = const Leaderboard(entries: [], me: null, total: 0, size: 50),
+    this.collection = const BadgeCollection(badges: [], earned: 0, total: 0),
+    this.failFirstBoard = false,
+  });
+
+  Leaderboard board;
+  BadgeCollection collection;
+  bool failFirstBoard;
+  int leaderboardCalls = 0;
+  int badgeCalls = 0;
+
+  @override
+  Future<Leaderboard> leaderboard() async {
+    leaderboardCalls++;
+
+    if (failFirstBoard) {
+      failFirstBoard = false;
+      throw const ApiError(message: 'Server error.', code: 'SERVER_ERROR', statusCode: 500);
+    }
+
+    return board;
+  }
+
+  @override
+  Future<BadgeCollection> badges() async {
+    badgeCalls++;
+    return collection;
   }
 }
