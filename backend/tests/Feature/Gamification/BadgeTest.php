@@ -57,16 +57,23 @@ class BadgeTest extends TestCase
         $this->assertCount(4, Badge::where('code', 'like', 'category_master_%')->get());
     }
 
-    public function test_the_reviewer_badge_starts_switched_off_and_the_seeder_never_switches_it_back(): void
+    public function test_pengulas_starts_switched_on_and_the_thin_categories_start_switched_off(): void
     {
-        $this->assertFalse(Badge::where('code', 'reviewer')->firstOrFail()->is_active);
+        $this->assertTrue(Badge::where('code', 'reviewer')->firstOrFail()->is_active);
+        $this->assertTrue(Badge::where('code', 'category_master_kafe')->firstOrFail()->is_active);
+        $this->assertTrue(Badge::where('code', 'category_master_warkop')->firstOrFail()->is_active);
+        $this->assertFalse(Badge::where('code', 'category_master_warmindo')->firstOrFail()->is_active);
+        $this->assertFalse(Badge::where('code', 'category_master_lainnya')->firstOrFail()->is_active);
+    }
 
+    public function test_the_seeder_never_switches_an_existing_badge_on_or_off(): void
+    {
         Badge::where('code', 'first_checkin')->update(['is_active' => false]);
-        Badge::where('code', 'reviewer')->update(['is_active' => true]);
+        Badge::where('code', 'category_master_warmindo')->update(['is_active' => true]);
         $this->seed(BadgeSeeder::class);
 
         $this->assertFalse(Badge::where('code', 'first_checkin')->firstOrFail()->is_active);
-        $this->assertTrue(Badge::where('code', 'reviewer')->firstOrFail()->is_active);
+        $this->assertTrue(Badge::where('code', 'category_master_warmindo')->firstOrFail()->is_active);
     }
 
     public function test_seeding_twice_does_not_duplicate_badges(): void
@@ -216,8 +223,13 @@ class BadgeTest extends TestCase
         $this->assertSame(['current' => 3, 'target' => 10], $badges['loyal_regular']['progress']);
         $this->assertNull($badges['top_10']['progress']);
 
-        $response->assertJsonPath('meta.earned', 1)->assertJsonPath('meta.total', 10);
-        $this->assertArrayNotHasKey('reviewer', $badges->all());
+        // Pengulas counts reviews, and nobody has written one yet.
+        $this->assertSame(['current' => 0, 'target' => 3], $badges['reviewer']['progress']);
+
+        // Nine badges are switched on: the warmindo and lainnya masters are off.
+        $response->assertJsonPath('meta.earned', 1)->assertJsonPath('meta.total', 9);
+        $this->assertArrayNotHasKey('category_master_warmindo', $badges->all());
+        $this->assertArrayNotHasKey('category_master_lainnya', $badges->all());
     }
 
     public function test_progress_never_goes_past_the_target(): void

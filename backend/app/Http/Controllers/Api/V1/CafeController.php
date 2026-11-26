@@ -181,7 +181,7 @@ class CafeController extends Controller
      * @queryParam lat number Your latitude. Example: -6.595
      * @queryParam lng number Your longitude. Example: 106.7942
      *
-     * @response 200 {"data":{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"},"address":"Jalan Raya Pajajaran, Kota Bogor","latitude":-6.5953,"longitude":106.7948,"rating_avg":0.0,"rating_count":0,"distance_m":75,"description":null,"phone":"+6281234567890","website":"https://example.com","opening_hours":"Mo-Su 08:00-22:00","check_in":{"radius_m":100,"points":10,"checked_in_today":false}}}
+     * @response 200 {"data":{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"},"address":"Jalan Raya Pajajaran, Kota Bogor","latitude":-6.5953,"longitude":106.7948,"rating_avg":0.0,"rating_count":0,"distance_m":75,"description":null,"phone":"+6281234567890","website":"https://example.com","opening_hours":"Mo-Su 08:00-22:00","check_in":{"radius_m":100,"points":10,"checked_in_today":false},"review":{"can_review":true,"my_review":null}}}
      * @response 404 {"message":"Resource not found.","code":"NOT_FOUND"}
      */
     public function show(LocationRequest $request, int $id): CafeDetailResource

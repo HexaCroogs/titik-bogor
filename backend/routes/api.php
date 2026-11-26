@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\LeaderboardController;
 use App\Http\Controllers\Api\V1\MeCheckInController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 // Public health check. Must never expose sensitive data.
@@ -51,5 +52,17 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::post('/{id}/check-ins', [CheckInController::class, 'store'])
             ->whereNumber('id')
             ->middleware('throttle:checkins');
+        Route::get('/{id}/reviews', [ReviewController::class, 'index'])->whereNumber('id');
+        // Writing, editing and deleting reviews share one limit per user (see config/reviews.php).
+        Route::post('/{id}/reviews', [ReviewController::class, 'store'])
+            ->whereNumber('id')
+            ->middleware('throttle:'.config('reviews.writes_per_minute').',1');
     });
+
+    Route::put('/reviews/{id}', [ReviewController::class, 'update'])
+        ->whereNumber('id')
+        ->middleware('throttle:'.config('reviews.writes_per_minute').',1');
+    Route::delete('/reviews/{id}', [ReviewController::class, 'destroy'])
+        ->whereNumber('id')
+        ->middleware('throttle:'.config('reviews.writes_per_minute').',1');
 });

@@ -28,6 +28,9 @@ tags:
   -
     name: Profile
     description: ''
+  -
+    name: Reviews
+    description: ''
 components:
   securitySchemes:
     default:
@@ -823,7 +826,7 @@ paths:
                 sort:
                   type: string
                   description: ''
-                  example: distance
+                  example: rating
                   enum:
                     - distance
                     - rating
@@ -1233,6 +1236,9 @@ paths:
                       radius_m: 100
                       points: 10
                       checked_in_today: false
+                    review:
+                      can_review: true
+                      my_review: null
                 properties:
                   data:
                     type: object
@@ -1298,6 +1304,16 @@ paths:
                           checked_in_today:
                             type: boolean
                             example: false
+                      review:
+                        type: object
+                        properties:
+                          can_review:
+                            type: boolean
+                            example: true
+                          my_review:
+                            type: string
+                            example: null
+                            nullable: true
         404:
           description: ''
           content:
@@ -1529,7 +1545,7 @@ paths:
                 mode:
                   type: string
                   description: ''
-                  example: driving
+                  example: walking
                   enum:
                     - walking
                     - driving
@@ -2249,7 +2265,7 @@ paths:
     delete:
       summary: 'Delete my account'
       operationId: deleteMyAccount
-      description: 'Permanently deletes the account and all of its tokens. Returns `204 No Content`.'
+      description: 'Permanently deletes the account, all of its tokens and its reviews (the rating of each reviewed place is recalculated). Returns `204 No Content`.'
       parameters: []
       responses:
         422:
@@ -2366,3 +2382,638 @@ paths:
               required:
                 - current_password
                 - password
+  '/api/v1/cafes/{id}/reviews':
+    get:
+      summary: "List a cafe's reviews"
+      operationId: listACafesReviews
+      description: "Newest first, 20 per page by default. Hidden and deleted reviews are left out. Only the username of the author is shown. `is_mine` marks the signed-in user's own review. Unknown and switched-off cafes answer `404`."
+      parameters:
+        -
+          in: query
+          name: page
+          description: 'The page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'The page number.'
+            example: 1
+        -
+          in: query
+          name: per_page
+          description: 'How many reviews per page, from 1 to 50.'
+          example: 20
+          required: false
+          schema:
+            type: integer
+            description: 'How many reviews per page, from 1 to 50.'
+            example: 20
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 7
+                      cafe_id: 12
+                      rating: 5
+                      comment: 'Enak dan nyaman untuk kerja'
+                      user:
+                        username: fauzan_ngopi
+                      is_mine: false
+                      created_at: '2026-11-10T03:00:00+00:00'
+                      updated_at: '2026-11-10T03:00:00+00:00'
+                  links:
+                    first: '...'
+                    last: '...'
+                    prev: null
+                    next: null
+                  meta:
+                    current_page: 1
+                    last_page: 1
+                    per_page: 20
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 7
+                        cafe_id: 12
+                        rating: 5
+                        comment: 'Enak dan nyaman untuk kerja'
+                        user:
+                          username: fauzan_ngopi
+                        is_mine: false
+                        created_at: '2026-11-10T03:00:00+00:00'
+                        updated_at: '2026-11-10T03:00:00+00:00'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 7
+                        cafe_id:
+                          type: integer
+                          example: 12
+                        rating:
+                          type: integer
+                          example: 5
+                        comment:
+                          type: string
+                          example: 'Enak dan nyaman untuk kerja'
+                        user:
+                          type: object
+                          properties:
+                            username:
+                              type: string
+                              example: fauzan_ngopi
+                        is_mine:
+                          type: boolean
+                          example: false
+                        created_at:
+                          type: string
+                          example: '2026-11-10T03:00:00+00:00'
+                        updated_at:
+                          type: string
+                          example: '2026-11-10T03:00:00+00:00'
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: '...'
+                      last:
+                        type: string
+                        example: '...'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 1
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Resource not found.'
+                  code: NOT_FOUND
+                properties:
+                  message:
+                    type: string
+                    example: 'Resource not found.'
+                  code:
+                    type: string
+                    example: NOT_FOUND
+      tags:
+        - Reviews
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                  description: 'Must be at least 1.'
+                  example: 16
+                  nullable: true
+                per_page:
+                  type: integer
+                  description: 'Must be between 1 and 50.'
+                  example: 2
+                  nullable: true
+    post:
+      summary: 'Write a review'
+      operationId: writeAReview
+      description: "Only people who have checked in at the cafe can review it, and only once: to change a review, edit it. The rating is a whole number from 1 to 5. The text is optional, up to 500 characters. The answer holds the cafe's new rating, so the app can update itself, and lists any badges this review unlocked."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 7
+                    cafe_id: 12
+                    rating: 5
+                    comment: 'Enak dan nyaman untuk kerja'
+                    user:
+                      username: fauzan_ngopi
+                    is_mine: true
+                    created_at: '2026-11-10T03:00:00+00:00'
+                    updated_at: '2026-11-10T03:00:00+00:00'
+                    cafe:
+                      id: 12
+                      rating_avg: 4.5
+                      rating_count: 2
+                    new_badges:
+                      -
+                        id: 11
+                        code: reviewer
+                        name: Pengulas
+                        description: '3 ulasan'
+                        icon: pen
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 7
+                      cafe_id:
+                        type: integer
+                        example: 12
+                      rating:
+                        type: integer
+                        example: 5
+                      comment:
+                        type: string
+                        example: 'Enak dan nyaman untuk kerja'
+                      user:
+                        type: object
+                        properties:
+                          username:
+                            type: string
+                            example: fauzan_ngopi
+                      is_mine:
+                        type: boolean
+                        example: true
+                      created_at:
+                        type: string
+                        example: '2026-11-10T03:00:00+00:00'
+                      updated_at:
+                        type: string
+                        example: '2026-11-10T03:00:00+00:00'
+                      cafe:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 12
+                          rating_avg:
+                            type: number
+                            example: 4.5
+                          rating_count:
+                            type: integer
+                            example: 2
+                      new_badges:
+                        type: array
+                        example:
+                          -
+                            id: 11
+                            code: reviewer
+                            name: Pengulas
+                            description: '3 ulasan'
+                            icon: pen
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 11
+                            code:
+                              type: string
+                              example: reviewer
+                            name:
+                              type: string
+                              example: Pengulas
+                            description:
+                              type: string
+                              example: '3 ulasan'
+                            icon:
+                              type: string
+                              example: pen
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Check in at this place before you review it.'
+                  code: REVIEW_REQUIRES_CHECK_IN
+                properties:
+                  message:
+                    type: string
+                    example: 'Check in at this place before you review it.'
+                  code:
+                    type: string
+                    example: REVIEW_REQUIRES_CHECK_IN
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Resource not found.'
+                  code: NOT_FOUND
+                properties:
+                  message:
+                    type: string
+                    example: 'Resource not found.'
+                  code:
+                    type: string
+                    example: NOT_FOUND
+        409:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'You already reviewed this place. Edit your review instead.'
+                  code: REVIEW_ALREADY_EXISTS
+                  details:
+                    review_id: 7
+                properties:
+                  message:
+                    type: string
+                    example: 'You already reviewed this place. Edit your review instead.'
+                  code:
+                    type: string
+                    example: REVIEW_ALREADY_EXISTS
+                  details:
+                    type: object
+                    properties:
+                      review_id:
+                        type: integer
+                        example: 7
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The given data was invalid.'
+                  code: VALIDATION_FAILED
+                  errors:
+                    rating:
+                      - 'The rating field must be between 1 and 5.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The given data was invalid.'
+                  code:
+                    type: string
+                    example: VALIDATION_FAILED
+                  errors:
+                    type: object
+                    properties:
+                      rating:
+                        type: array
+                        example:
+                          - 'The rating field must be between 1 and 5.'
+                        items:
+                          type: string
+        429:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                  code: TOO_MANY_REQUESTS
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
+                  code:
+                    type: string
+                    example: TOO_MANY_REQUESTS
+      tags:
+        - Reviews
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rating:
+                  type: integer
+                  description: 'From 1 to 5.'
+                  example: 5
+                comment:
+                  type: string
+                  description: 'Up to 500 characters. Optional.'
+                  example: 'Enak dan nyaman untuk kerja'
+                  nullable: true
+              required:
+                - rating
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The cafe id.'
+        example: 12
+        required: true
+        schema:
+          type: integer
+  '/api/v1/reviews/{id}':
+    put:
+      summary: 'Edit my review'
+      operationId: editMyReview
+      description: "Replaces the rating and the text of the signed-in user's own review. Someone else's review answers `403`."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 7
+                    cafe_id: 12
+                    rating: 4
+                    comment: 'Masih enak, tapi agak ramai'
+                    user:
+                      username: fauzan_ngopi
+                    is_mine: true
+                    created_at: '2026-11-10T03:00:00+00:00'
+                    updated_at: '2026-11-12T08:30:00+00:00'
+                    cafe:
+                      id: 12
+                      rating_avg: 4
+                      rating_count: 2
+                    new_badges: []
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 7
+                      cafe_id:
+                        type: integer
+                        example: 12
+                      rating:
+                        type: integer
+                        example: 4
+                      comment:
+                        type: string
+                        example: 'Masih enak, tapi agak ramai'
+                      user:
+                        type: object
+                        properties:
+                          username:
+                            type: string
+                            example: fauzan_ngopi
+                      is_mine:
+                        type: boolean
+                        example: true
+                      created_at:
+                        type: string
+                        example: '2026-11-10T03:00:00+00:00'
+                      updated_at:
+                        type: string
+                        example: '2026-11-12T08:30:00+00:00'
+                      cafe:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 12
+                          rating_avg:
+                            type: integer
+                            example: 4
+                          rating_count:
+                            type: integer
+                            example: 2
+                      new_badges:
+                        type: array
+                        example: []
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'This action is unauthorized.'
+                  code: FORBIDDEN
+                properties:
+                  message:
+                    type: string
+                    example: 'This action is unauthorized.'
+                  code:
+                    type: string
+                    example: FORBIDDEN
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Resource not found.'
+                  code: NOT_FOUND
+                properties:
+                  message:
+                    type: string
+                    example: 'Resource not found.'
+                  code:
+                    type: string
+                    example: NOT_FOUND
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The given data was invalid.'
+                  code: VALIDATION_FAILED
+                  errors:
+                    rating:
+                      - 'The rating field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The given data was invalid.'
+                  code:
+                    type: string
+                    example: VALIDATION_FAILED
+                  errors:
+                    type: object
+                    properties:
+                      rating:
+                        type: array
+                        example:
+                          - 'The rating field is required.'
+                        items:
+                          type: string
+        429:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                  code: TOO_MANY_REQUESTS
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
+                  code:
+                    type: string
+                    example: TOO_MANY_REQUESTS
+      tags:
+        - Reviews
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rating:
+                  type: integer
+                  description: 'From 1 to 5.'
+                  example: 4
+                comment:
+                  type: string
+                  description: 'Up to 500 characters. Leave it out or send null to remove the text.'
+                  example: 'Masih enak, tapi agak ramai'
+                  nullable: true
+              required:
+                - rating
+    delete:
+      summary: 'Delete a review'
+      operationId: deleteAReview
+      description: "The author can delete their own review, and an admin can delete any. The cafe's rating is recalculated. After deleting, the author can write a new review. Returns `204 No Content`."
+      parameters: []
+      responses:
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'This action is unauthorized.'
+                  code: FORBIDDEN
+                properties:
+                  message:
+                    type: string
+                    example: 'This action is unauthorized.'
+                  code:
+                    type: string
+                    example: FORBIDDEN
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Resource not found.'
+                  code: NOT_FOUND
+                properties:
+                  message:
+                    type: string
+                    example: 'Resource not found.'
+                  code:
+                    type: string
+                    example: NOT_FOUND
+        429:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                  code: TOO_MANY_REQUESTS
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
+                  code:
+                    type: string
+                    example: TOO_MANY_REQUESTS
+      tags:
+        - Reviews
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The review id.'
+        example: 7
+        required: true
+        schema:
+          type: integer

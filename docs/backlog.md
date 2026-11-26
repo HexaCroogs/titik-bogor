@@ -16,7 +16,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 | Voice and step-by-step turn-by-turn navigation inside the app | A large feature of its own. "Buka di Google Maps" covers it | Maybe later |
 | Rating filter on the explore screen (FR-MAP-4) | Every rating is 0 until reviews exist, so it would hide everything | Milestone 6 |
 | Reviews list and "Tulis ulasan" on the cafe detail | Reviews do not exist yet | Milestone 6 |
-| Peringkat and Badge tabs in the bottom bar | Leaderboard and badges do not exist yet | Milestone 5 |
 | Device push tokens, notifications | Needs Firebase | Milestone 7 |
 
 ## Before release (Milestone 9)
@@ -52,6 +51,10 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Monthly leaderboard ("Bulan ini") from the design: not in the brief, so only the all-time board exists.
 - Admin screens (Filament) to edit badges (names, thresholds, switching on and off).
 - Tell users about new badges and rank changes with notifications (Milestone 7).
-- Switch on the "Pengulas" (reviewer) badge when reviews exist (Milestone 6).
 - Nightly check that `users.total_points` equals the sum of the points ledger.
 - Leaderboard decision to revisit: users who never reached 1 point and admins are hidden.
+- Reviews: decide whether a review should earn points (the brief leaves it open). Today a review earns none.
+- Rating sort: weight the average by the number of reviews (a Bayesian average) once there are enough reviews, so one 5-star review does not beat 40 reviews averaging 4.8.
+- Badges "Raja Warmindo" and "Pemburu Jajanan" are switched off (the dataset has one warmindo, and "lainnya" is a catch-all). Switch them on again (set `is_active` on the badge) when there are enough places.
+- Hidden reviews: the author still sees a hidden review as their own. Tell them when it was hidden, together with the admin moderation in Milestone 8.
+- Review writes use `throttle:10,1` (set in `config/reviews.php`). Move it to a named limiter next to the other limiters.
