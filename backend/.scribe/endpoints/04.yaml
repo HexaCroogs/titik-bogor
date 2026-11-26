@@ -245,7 +245,7 @@ endpoints:
         name: sort
         description: ''
         required: false
-        example: distance
+        example: rating
         type: string
         enumValues:
           - distance
@@ -272,7 +272,7 @@ endpoints:
       lat: -90
       lng: -179
       max_distance_m: 17
-      sort: distance
+      sort: rating
       per_page: 1
     fileParameters: []
     responses:
@@ -696,7 +696,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"},"address":"Jalan Raya Pajajaran, Kota Bogor","latitude":-6.5953,"longitude":106.7948,"rating_avg":0.0,"rating_count":0,"distance_m":75,"description":null,"phone":"+6281234567890","website":"https://example.com","opening_hours":"Mo-Su 08:00-22:00","check_in":{"radius_m":100,"points":10,"checked_in_today":false}}}'
+        content: '{"data":{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"},"address":"Jalan Raya Pajajaran, Kota Bogor","latitude":-6.5953,"longitude":106.7948,"rating_avg":0.0,"rating_count":0,"distance_m":75,"description":null,"phone":"+6281234567890","website":"https://example.com","opening_hours":"Mo-Su 08:00-22:00","check_in":{"radius_m":100,"points":10,"checked_in_today":false},"review":{"can_review":true,"my_review":null}}}'
         headers: []
         description: ''
       -
@@ -812,7 +812,7 @@ endpoints:
         name: mode
         description: ''
         required: false
-        example: driving
+        example: walking
         type: string
         enumValues:
           - walking
@@ -823,7 +823,7 @@ endpoints:
     cleanBodyParameters:
       lat: -89
       lng: -179
-      mode: driving
+      mode: walking
     fileParameters: []
     responses:
       -

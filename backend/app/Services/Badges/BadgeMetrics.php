@@ -18,6 +18,8 @@ final class BadgeMetrics
 
     private ?int $nightCheckins = null;
 
+    private ?int $reviews = null;
+
     /** @var array<int, int> */
     private array $categoryCheckins = [];
 
@@ -42,8 +44,7 @@ final class BadgeMetrics
                 ? 0
                 : $this->categoryCheckins($badge->category_id),
             BadgeCriteria::NightCheckins => $this->nightCheckins(),
-            // Reviews arrive in Milestone 6.
-            BadgeCriteria::Reviews => 0,
+            BadgeCriteria::Reviews => $this->reviews(),
             BadgeCriteria::LeaderboardRank => null,
         };
     }
@@ -93,6 +94,16 @@ final class BadgeMetrics
                 $query->whereRaw('EXTRACT(HOUR FROM checked_in_at AT TIME ZONE CAST(? AS text)) >= ?', [$timezone, $from])
                     ->orWhereRaw('EXTRACT(HOUR FROM checked_in_at AT TIME ZONE CAST(? AS text)) < ?', [$timezone, $until]);
             })
+            ->count();
+    }
+
+    private function reviews(): int
+    {
+        // Hidden reviews do not count, and neither do deleted ones.
+        return $this->reviews ??= DB::table('reviews')
+            ->where('user_id', $this->user->id)
+            ->where('is_hidden', false)
+            ->whereNull('deleted_at')
             ->count();
     }
 

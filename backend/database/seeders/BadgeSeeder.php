@@ -11,8 +11,10 @@ class BadgeSeeder extends Seeder
 {
     /**
      * The badges from the design, one "master" per category, and the reviewer
-     * badge (switched off until reviews exist). Safe to run repeatedly: it
-     * updates the definitions but never switches an existing badge on or off.
+     * badge. The warmindo and lainnya masters start switched off, because the
+     * dataset has a single warmindo and "lainnya" is a catch-all. Safe to run
+     * repeatedly: it updates the definitions but never switches an existing
+     * badge on or off.
      */
     public function run(): void
     {
@@ -28,11 +30,12 @@ class BadgeSeeder extends Seeder
 
             ['code' => 'category_master_kafe', 'name' => 'Pecinta Kafe', 'description' => '5 check-in di kafe', 'icon' => "\u{1F370}", 'criteria_type' => BadgeCriteria::CategoryCheckins, 'criteria_value' => 5, 'category_id' => $categories['kafe'] ?? null],
             ['code' => 'category_master_warkop', 'name' => 'Jagoan Warkop', 'description' => '5 check-in di warkop', 'icon' => "\u{1F375}", 'criteria_type' => BadgeCriteria::CategoryCheckins, 'criteria_value' => 5, 'category_id' => $categories['warkop'] ?? null],
-            ['code' => 'category_master_warmindo', 'name' => 'Raja Warmindo', 'description' => '5 check-in di warmindo', 'icon' => "\u{1F35C}", 'criteria_type' => BadgeCriteria::CategoryCheckins, 'criteria_value' => 5, 'category_id' => $categories['warmindo'] ?? null],
-            ['code' => 'category_master_lainnya', 'name' => 'Pemburu Jajanan', 'description' => '5 check-in di tempat lainnya', 'icon' => "\u{1F9CB}", 'criteria_type' => BadgeCriteria::CategoryCheckins, 'criteria_value' => 5, 'category_id' => $categories['lainnya'] ?? null],
 
-            // Switched off until reviews exist (Milestone 6).
-            ['code' => 'reviewer', 'name' => 'Pengulas', 'description' => '3 ulasan', 'icon' => "\u{270D}\u{FE0F}", 'criteria_type' => BadgeCriteria::Reviews, 'criteria_value' => 3, 'starts_inactive' => true],
+            // Switched off until there are enough places in these categories.
+            ['code' => 'category_master_warmindo', 'name' => 'Raja Warmindo', 'description' => '5 check-in di warmindo', 'icon' => "\u{1F35C}", 'criteria_type' => BadgeCriteria::CategoryCheckins, 'criteria_value' => 5, 'category_id' => $categories['warmindo'] ?? null, 'starts_inactive' => true],
+            ['code' => 'category_master_lainnya', 'name' => 'Pemburu Jajanan', 'description' => '5 check-in di tempat lainnya', 'icon' => "\u{1F9CB}", 'criteria_type' => BadgeCriteria::CategoryCheckins, 'criteria_value' => 5, 'category_id' => $categories['lainnya'] ?? null, 'starts_inactive' => true],
+
+            ['code' => 'reviewer', 'name' => 'Pengulas', 'description' => '3 ulasan', 'icon' => "\u{270D}\u{FE0F}", 'criteria_type' => BadgeCriteria::Reviews, 'criteria_value' => 3],
         ];
 
         foreach ($definitions as $index => $definition) {

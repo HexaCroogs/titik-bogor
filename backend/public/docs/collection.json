@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "ffcfd71e-920f-4acd-961f-663e7481db59",
+        "_postman_id": "51b43147-0cb2-414b-9154-64324d949b12",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -310,7 +310,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"distance\",\"per_page\":1}"
+                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"rating\",\"per_page\":1}"
                         },
                         "description": "Active cafes only, paginated. Search, filters and sorting can be combined. When `lat` and `lng` are sent, every cafe includes `distance_m` (meters, calculated by PostGIS)."
                     },
@@ -518,7 +518,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"},\"address\":\"Jalan Raya Pajajaran, Kota Bogor\",\"latitude\":-6.5953,\"longitude\":106.7948,\"rating_avg\":0.0,\"rating_count\":0,\"distance_m\":75,\"description\":null,\"phone\":\"+6281234567890\",\"website\":\"https:\/\/example.com\",\"opening_hours\":\"Mo-Su 08:00-22:00\",\"check_in\":{\"radius_m\":100,\"points\":10,\"checked_in_today\":false}}}",
+                            "body": "{\"data\":{\"id\":12,\"name\":\"Bean Spot\",\"category\":{\"id\":1,\"name\":\"Kafe\",\"slug\":\"kafe\"},\"address\":\"Jalan Raya Pajajaran, Kota Bogor\",\"latitude\":-6.5953,\"longitude\":106.7948,\"rating_avg\":0.0,\"rating_count\":0,\"distance_m\":75,\"description\":null,\"phone\":\"+6281234567890\",\"website\":\"https:\/\/example.com\",\"opening_hours\":\"Mo-Su 08:00-22:00\",\"check_in\":{\"radius_m\":100,\"points\":10,\"checked_in_today\":false},\"review\":{\"can_review\":true,\"my_review\":null}}}",
                             "name": ""
                         },
                         {
@@ -578,7 +578,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"driving\"}"
+                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"walking\"}"
                         },
                         "description": "The route from a point (usually the user's position) to an active cafe, calculated by OpenRouteService and cached briefly. `points` are `[latitude, longitude]` pairs, in order from start to finish; `bbox` is `[west, south, east, north]`. Walking is refused beyond 10 km (straight line)."
                     },
@@ -924,7 +924,7 @@
                             "mode": "raw",
                             "raw": "{\"password\":\"secret-pass-123\"}"
                         },
-                        "description": "Permanently deletes the account and all of its tokens. Returns `204 No Content`."
+                        "description": "Permanently deletes the account, all of its tokens and its reviews (the rating of each reviewed place is recalculated). Returns `204 No Content`."
                     },
                     "response": [
                         {
@@ -966,6 +966,266 @@
                             "header": [],
                             "code": 422,
                             "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"current_password\":[\"The password is incorrect.\"]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 429,
+                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Reviews",
+            "description": "",
+            "item": [
+                {
+                    "name": "List a cafe's reviews",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/cafes\/:id\/reviews",
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "The page number.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "20",
+                                    "description": "How many reviews per page, from 1 to 50.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/:id\/reviews?page=1&per_page=20",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 12,
+                                    "description": "The cafe id."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"page\":16,\"per_page\":2}"
+                        },
+                        "description": "Newest first, 20 per page by default. Hidden and deleted reviews are left out. Only the username of the author is shown. `is_mine` marks the signed-in user's own review. Unknown and switched-off cafes answer `404`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":7,\"cafe_id\":12,\"rating\":5,\"comment\":\"Enak dan nyaman untuk kerja\",\"user\":{\"username\":\"fauzan_ngopi\"},\"is_mine\":false,\"created_at\":\"2026-11-10T03:00:00+00:00\",\"updated_at\":\"2026-11-10T03:00:00+00:00\"}],\"links\":{\"first\":\"...\",\"last\":\"...\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":1}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Write a review",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/cafes\/:id\/reviews",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/:id\/reviews",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 12,
+                                    "description": "The cafe id."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"rating\":5,\"comment\":\"Enak dan nyaman untuk kerja\"}"
+                        },
+                        "description": "Only people who have checked in at the cafe can review it, and only once: to change a review, edit it. The rating is a whole number from 1 to 5. The text is optional, up to 500 characters. The answer holds the cafe's new rating, so the app can update itself, and lists any badges this review unlocked."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\":{\"id\":7,\"cafe_id\":12,\"rating\":5,\"comment\":\"Enak dan nyaman untuk kerja\",\"user\":{\"username\":\"fauzan_ngopi\"},\"is_mine\":true,\"created_at\":\"2026-11-10T03:00:00+00:00\",\"updated_at\":\"2026-11-10T03:00:00+00:00\",\"cafe\":{\"id\":12,\"rating_avg\":4.5,\"rating_count\":2},\"new_badges\":[{\"id\":11,\"code\":\"reviewer\",\"name\":\"Pengulas\",\"description\":\"3 ulasan\",\"icon\":\"pen\"}]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\":\"Check in at this place before you review it.\",\"code\":\"REVIEW_REQUIRES_CHECK_IN\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 409,
+                            "body": "{\"message\":\"You already reviewed this place. Edit your review instead.\",\"code\":\"REVIEW_ALREADY_EXISTS\",\"details\":{\"review_id\":7}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"rating\":[\"The rating field must be between 1 and 5.\"]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 429,
+                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Edit my review",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/reviews\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/reviews\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 7,
+                                    "description": "The review id."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"rating\":4,\"comment\":\"Masih enak, tapi agak ramai\"}"
+                        },
+                        "description": "Replaces the rating and the text of the signed-in user's own review. Someone else's review answers `403`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":7,\"cafe_id\":12,\"rating\":4,\"comment\":\"Masih enak, tapi agak ramai\",\"user\":{\"username\":\"fauzan_ngopi\"},\"is_mine\":true,\"created_at\":\"2026-11-10T03:00:00+00:00\",\"updated_at\":\"2026-11-12T08:30:00+00:00\",\"cafe\":{\"id\":12,\"rating_avg\":4,\"rating_count\":2},\"new_badges\":[]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\":\"This action is unauthorized.\",\"code\":\"FORBIDDEN\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"rating\":[\"The rating field is required.\"]}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 429,
+                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Delete a review",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/reviews\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/reviews\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 7,
+                                    "description": "The review id."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "The author can delete their own review, and an admin can delete any. The cafe's rating is recalculated. After deleting, the author can write a new review. Returns `204 No Content`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\":\"This action is unauthorized.\",\"code\":\"FORBIDDEN\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         },
                         {

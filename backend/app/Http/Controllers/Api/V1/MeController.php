@@ -7,6 +7,7 @@ use App\Http\Requests\Me\DeleteAccountRequest;
 use App\Http\Requests\Me\UpdatePasswordRequest;
 use App\Http\Requests\Me\UpdateProfileRequest;
 use App\Http\Resources\MeResource;
+use App\Services\Reviews\ReviewService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -78,19 +79,23 @@ class MeController extends Controller
     /**
      * Delete my account
      *
-     * Permanently deletes the account and all of its tokens. Returns `204 No Content`.
+     * Permanently deletes the account, all of its tokens and its reviews (the rating of each reviewed place is recalculated). Returns `204 No Content`.
      *
      * @bodyParam password string required The current password, as confirmation. Example: secret-pass-123
      *
      * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"password":["The password is incorrect."]}}
      */
-    public function destroy(DeleteAccountRequest $request): Response
+    public function destroy(DeleteAccountRequest $request, ReviewService $reviews): Response
     {
         $user = $request->user();
 
-        DB::transaction(function () use ($user) {
+        DB::transaction(function () use ($user, $reviews) {
             // Sanctum tokens have no foreign key, so remove them explicitly.
             $user->tokens()->delete();
+
+            // Take the reviews out first, so each cafe's rating is recalculated without them.
+            $reviews->removeAllFor($user);
+
             $user->delete();
         });
 
