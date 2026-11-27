@@ -12,8 +12,10 @@ import 'package:titik_bogor/features/cafes/data/cafe_models.dart';
 import 'package:titik_bogor/features/cafes/data/cafe_repository.dart';
 import 'package:titik_bogor/features/location/data/location_service.dart';
 import 'package:titik_bogor/features/onboarding/data/onboarding_storage.dart';
+import 'package:titik_bogor/features/reviews/data/review_repository.dart';
 
 import '../../helpers/fakes.dart';
+import '../../helpers/review_fakes.dart';
 
 /// Remembers every link the app tried to open.
 class UrlRecorder {
@@ -69,6 +71,7 @@ Future<void> pumpHome(
         onboardingStorageProvider.overrideWithValue(InMemoryOnboardingStorage(seen: true)),
         splashMinimumProvider.overrideWith((ref) async {}),
         cafeRepositoryProvider.overrideWithValue(repo),
+        reviewRepositoryProvider.overrideWithValue(FakeReviewRepository()),
         locationServiceProvider.overrideWithValue(
           location ?? FakeLocationService(currentStatus: LocationStatus.denied),
         ),

@@ -8,9 +8,11 @@ import '../../../core/utils/format.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/pop_circle.dart';
+import '../../../core/widgets/star_rating.dart';
 import '../../cafes/presentation/cafe_map_providers.dart';
 import '../../gamification/data/gamification_models.dart';
 import '../../location/data/location_service.dart';
+import '../../reviews/presentation/review_sheet.dart';
 import 'check_in_controller.dart';
 
 /// The full-screen check-in: a spinner while the server decides, then the result.
@@ -73,6 +75,7 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
                         for (final badge in result.newBadges) _NewBadgeCard(badge: badge),
                         if (result.rankAfter != null)
                           _RankCard(before: result.rankBefore, after: result.rankAfter!),
+                        _ReviewPromptCard(cafeId: result.cafeId, cafeName: result.cafeName),
                       ],
                       actions: [
                         AppButton(
@@ -395,7 +398,7 @@ class _NewBadgeCard extends StatelessWidget {
   }
 }
 
-/// "Peringkat kamu  #42 → #39".
+/// "Peringkat kamu  #42 -> #39".
 class _RankCard extends StatelessWidget {
   const _RankCard({required this.before, required this.after});
 
@@ -422,6 +425,56 @@ class _RankCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// "Bagaimana kesanmu di ...?" with five stars: one tap opens the review form with
+/// that rating. Only shown to someone who can review this cafe and has not yet.
+class _ReviewPromptCard extends ConsumerWidget {
+  const _ReviewPromptCard({required this.cafeId, required this.cafeName});
+
+  final int cafeId;
+  final String cafeName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textTheme = Theme.of(context).textTheme;
+    final access = ref.watch(cafeDetailProvider(cafeId)).value?.review;
+    final visible = access != null && access.canReview && access.myReview == null;
+
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 250),
+      alignment: Alignment.topCenter,
+      child: visible
+          ? Card(
+              key: const Key('review-prompt'),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  spacing: 2,
+                  children: [
+                    Text(
+                      AppStrings.reviewPromptTitle(cafeName),
+                      textAlign: TextAlign.center,
+                      style: textTheme.labelLarge?.copyWith(color: AppColors.ink),
+                    ),
+                    Text(AppStrings.reviewPromptBody, style: textTheme.bodySmall),
+                    StarPicker(
+                      rating: 0,
+                      keyPrefix: 'prompt-star',
+                      onChanged: (rating) => showReviewSheet(
+                        context,
+                        cafeId: cafeId,
+                        cafeName: cafeName,
+                        initialRating: rating,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : const SizedBox(width: double.infinity),
     );
   }
 }

@@ -15,7 +15,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 |---|---|---|
 | Voice and step-by-step turn-by-turn navigation inside the app | A large feature of its own. "Buka di Google Maps" covers it | Maybe later |
 | Rating filter on the explore screen (FR-MAP-4) | Every rating is 0 until reviews exist, so it would hide everything | Milestone 6 |
-| Reviews list and "Tulis ulasan" on the cafe detail | Reviews do not exist yet | Milestone 6 |
 | Device push tokens, notifications | Needs Firebase | Milestone 7 |
 
 ## Before release (Milestone 9)
@@ -58,3 +57,5 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Badges "Raja Warmindo" and "Pemburu Jajanan" are switched off (the dataset has one warmindo, and "lainnya" is a catch-all). Switch them on again (set `is_active` on the badge) when there are enough places.
 - Hidden reviews: the author still sees a hidden review as their own. Tell them when it was hidden, together with the admin moderation in Milestone 8.
 - Review writes use `throttle:10,1` (set in `config/reviews.php`). Move it to a named limiter next to the other limiters.
+- After a review is written, edited or deleted, the explore list reloads from page 1 so its cards show the new rating. Patch the one card in place instead.
+- The review form counts characters as the user sees them, and the server counts code points, so a text full of emoji can pass the form and be refused by the server. The form then says the text is too long.

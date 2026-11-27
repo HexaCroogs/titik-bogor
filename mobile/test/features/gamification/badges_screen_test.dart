@@ -158,6 +158,52 @@ void main() {
     expect(find.byKey(const Key('badge-sheet')), findsNothing);
   });
 
+  testWidgets('earned badges come first, the newest on top, then the locked ones', (tester) async {
+    final gamification = FakeGamificationRepository(
+      collection: BadgeCollection(
+        earned: 2,
+        total: 4,
+        badges: [
+          badgeInfo(
+            'first_checkin',
+            name: 'Check-in Pertama',
+            earned: true,
+            current: 1,
+            target: 1,
+            earnedAt: DateTime.utc(2026, 11, 10, 3),
+          ),
+          badgeInfo('coffee_lover', name: 'Penikmat Kopi', current: 3),
+          badgeInfo('top_10', name: 'Top 10'),
+          // Last in the server order, but earned most recently.
+          badgeInfo(
+            'reviewer',
+            name: 'Pengulas',
+            earned: true,
+            current: 3,
+            target: 3,
+            earnedAt: DateTime.utc(2026, 11, 26, 3),
+          ),
+        ],
+      ),
+    );
+
+    await openBadges(tester, gamification: gamification);
+
+    // The grid reads row by row, left to right.
+    final positions = {
+      for (final code in ['first_checkin', 'coffee_lover', 'top_10', 'reviewer'])
+        code: tester.getTopLeft(find.byKey(Key('badge-$code'))),
+    };
+    final shown = positions.keys.toList()
+      ..sort((a, b) {
+        final byRow = positions[a]!.dy.compareTo(positions[b]!.dy);
+
+        return byRow != 0 ? byRow : positions[a]!.dx.compareTo(positions[b]!.dx);
+      });
+
+    expect(shown, ['reviewer', 'first_checkin', 'coffee_lover', 'top_10']);
+  });
+
   testWidgets('pulling down refreshes the badges', (tester) async {
     final gamification = threeBadges();
     await openBadges(tester, gamification: gamification);

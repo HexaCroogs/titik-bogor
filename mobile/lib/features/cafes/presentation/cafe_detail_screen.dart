@@ -13,6 +13,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_header.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/rise_in.dart';
+import '../../reviews/presentation/reviews_section.dart';
 import '../data/cafe_models.dart';
 import 'cafe_map_providers.dart';
 import 'widgets/category_chip.dart';
@@ -35,6 +36,8 @@ class CafeDetailScreen extends ConsumerWidget {
       body: cafeId == null
           ? const _Message(text: AppStrings.emptyTitle)
           : ref.watch(cafeDetailProvider(cafeId)).when(
+                // Keep the screen (and the scroll position) while it reloads, for example after a review.
+                skipLoadingOnReload: true,
                 data: (cafe) => _DetailBody(cafe: cafe),
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) {
@@ -180,17 +183,7 @@ class _DetailBody extends ConsumerWidget {
                 RiseIn(
                   key: const ValueKey('rise-reviews'),
                   index: 3,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 6,
-                    children: [
-                      Text(AppStrings.reviewsTitle, style: textTheme.titleMedium),
-                      Text(
-                        AppStrings.reviewsPlaceholder,
-                        style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
-                      ),
-                    ],
-                  ),
+                  child: ReviewsSection(cafe: cafe),
                 ),
               ],
             ),

@@ -153,6 +153,37 @@ class BadgeCollection {
   final int total;
 }
 
+/// The order the badge screen shows: earned badges first, the one earned most
+/// recently on top, then the locked badges in the order the server sent them.
+/// Every refresh gives the same order, so a badge that was just unlocked moves up
+/// and stays there.
+List<BadgeInfo> sortBadgesForDisplay(List<BadgeInfo> badges) {
+  final indexed = badges.indexed.toList();
+
+  indexed.sort((a, b) {
+    final (indexA, badgeA) = a;
+    final (indexB, badgeB) = b;
+
+    if (badgeA.earned != badgeB.earned) return badgeA.earned ? -1 : 1;
+
+    if (badgeA.earned) {
+      final newestFirst = _earnedTime(badgeB).compareTo(_earnedTime(badgeA));
+
+      if (newestFirst != 0) return newestFirst;
+    }
+
+    // Same group, same time: keep the server's order.
+    return indexA.compareTo(indexB);
+  });
+
+  return [for (final (_, badge) in indexed) badge];
+}
+
+/// A badge without a date counts as the oldest one.
+DateTime _earnedTime(BadgeInfo badge) {
+  return badge.earnedAt ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
+}
+
 /// A badge just unlocked by a check-in.
 class BadgeSummary {
   const BadgeSummary({
