@@ -100,13 +100,48 @@ abstract final class AppStrings {
   static const fromYou = 'dari lokasimu';
   static String reviewCount(int count) => '$count ulasan';
   static const reviewsTitle = 'Ulasan';
-  static const reviewsPlaceholder = 'Ulasan akan muncul di sini.';
   static const directions = 'Petunjuk arah';
   static const googleMaps = 'Google Maps';
   static const openInGoogleMaps = 'Buka di Google Maps';
   static const call = 'Telepon';
   static const website = 'Situs web';
   static const cannotOpen = 'Tidak bisa membuka aplikasi untuk ini.';
+
+  // Reviews
+  static const reviewsEmptyFirst = 'Jadilah yang pertama mengulas tempat ini.';
+  static const reviewsEmptyOthers = 'Belum ada yang mengulas tempat ini.';
+  static const reviewNeedsCheckIn = 'Check-in di sini untuk bisa menulis ulasan.';
+  static const reviewsLoadError = 'Gagal memuat ulasan.';
+  static const writeReview = 'Tulis ulasan';
+  static const editReview = 'Ubah ulasan';
+  static const edit = 'Ubah';
+  static const yourReview = 'Ulasanmu';
+  static String starCount(int count) => '$count bintang';
+  static String ratingLabel(int rating) => switch (rating) {
+        1 => 'Mengecewakan',
+        2 => 'Kurang',
+        3 => 'Lumayan',
+        4 => 'Bagus',
+        _ => 'Luar biasa',
+      };
+  static const ratingHint = 'Ketuk bintang untuk memberi nilai';
+  static const reviewCommentHint = 'Ceritakan pengalamanmu (opsional)';
+  static const reviewSubmit = 'Kirim ulasan';
+  static const reviewRatingRequired = 'Pilih jumlah bintang dulu.';
+  static const reviewCommentTooLong = 'Ulasan terlalu panjang. Maksimal 500 karakter.';
+  static const reviewNeedsCheckInError = 'Check-in dulu di tempat ini sebelum menulis ulasan.';
+  static const reviewAlreadyExists = 'Kamu sudah mengulas tempat ini.';
+  static const reviewSaveError = 'Ulasan belum tersimpan. Coba lagi.';
+  static const reviewDeleteError = 'Ulasan belum terhapus. Coba lagi.';
+  static const reviewSaved = 'Ulasan tersimpan';
+  static const reviewUpdated = 'Ulasan diperbarui';
+  static const reviewDeleted = 'Ulasan dihapus';
+  static const deleteReview = 'Hapus ulasan';
+  static const deleteReviewBody =
+      'Hapus ulasanmu? Penilaian tempat ini dihitung ulang tanpa ulasanmu.';
+  static const deleteReviewConfirm = 'Ya, hapus';
+  static String reviewPromptTitle(String cafe) => 'Bagaimana kesanmu di $cafe?';
+  static const reviewPromptBody = 'Ketuk bintang untuk menulis ulasan.';
 
   // Check-in on the detail screen
   static const checkInHere = 'Check in di sini';

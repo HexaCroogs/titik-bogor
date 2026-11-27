@@ -349,6 +349,7 @@ class FakeCafeRepository extends Fake implements CafeRepository {
               website: specific.website,
               openingHours: specific.openingHours,
               checkIn: specific.checkIn,
+              review: specific.review,
             );
     }
 

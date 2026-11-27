@@ -86,7 +86,7 @@ class BadgesScreen extends ConsumerWidget {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         children: [
-                          for (final (index, badge) in collection.badges.indexed)
+                          for (final (index, badge) in sortBadgesForDisplay(collection.badges).indexed)
                             RiseIn(
                               key: ValueKey('rise-${badge.code}'),
                               index: index > 10 ? 10 : index,

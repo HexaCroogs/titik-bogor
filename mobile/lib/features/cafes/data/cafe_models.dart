@@ -1,3 +1,5 @@
+import '../../reviews/data/review_models.dart';
+
 class CafeCategory {
   const CafeCategory({required this.id, required this.name, required this.slug});
 
@@ -95,11 +97,13 @@ class CafeDetail extends Cafe {
     this.website,
     this.openingHours,
     this.checkIn,
+    this.review = const ReviewAccess(),
   });
 
   factory CafeDetail.fromJson(Map<String, dynamic> json) {
     final base = Cafe.fromJson(json);
     final rules = json['check_in'];
+    final review = json['review'];
 
     return CafeDetail(
       id: base.id,
@@ -116,6 +120,7 @@ class CafeDetail extends Cafe {
       website: json['website'] as String?,
       openingHours: json['opening_hours'] as String?,
       checkIn: rules is Map<String, dynamic> ? CheckInRules.fromJson(rules) : null,
+      review: review is Map<String, dynamic> ? ReviewAccess.fromJson(review) : const ReviewAccess(),
     );
   }
 
@@ -128,6 +133,9 @@ class CafeDetail extends Cafe {
 
   /// The check-in radius, points and whether the user already checked in today.
   final CheckInRules? checkIn;
+
+  /// Whether the user can review this cafe, and their own review if they did.
+  final ReviewAccess review;
 }
 
 /// The smallest record a map pin needs.
