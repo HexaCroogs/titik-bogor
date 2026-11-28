@@ -826,7 +826,7 @@ paths:
                 sort:
                   type: string
                   description: ''
-                  example: rating
+                  example: name
                   enum:
                     - distance
                     - rating
@@ -1043,6 +1043,16 @@ paths:
             example: kopi
         -
           in: query
+          name: min_rating
+          description: 'Minimum average rating, 0 to 5. Places nobody has reviewed yet have no rating, so they are left out.'
+          example: 4.0
+          required: false
+          schema:
+            type: number
+            description: 'Minimum average rating, 0 to 5. Places nobody has reviewed yet have no rating, so they are left out.'
+            example: 4.0
+        -
+          in: query
           name: lat
           description: 'Your latitude. Required with `lng` or `max_distance_m`.'
           example: -6.595
@@ -1166,6 +1176,11 @@ paths:
                   description: 'Must not be greater than 100 characters.'
                   example: k
                   nullable: true
+                min_rating:
+                  type: number
+                  description: 'Must be between 0 and 5.'
+                  example: 0
+                  nullable: true
                 lat:
                   type: number
                   description: 'This field is required when <code>lng</code> or <code>max_distance_m</code> is present. Must be between -90 and 90.'
@@ -1179,7 +1194,7 @@ paths:
                 max_distance_m:
                   type: integer
                   description: 'Must be at least 1. Must not be greater than 100000.'
-                  example: 8
+                  example: 6
                   nullable: true
   '/api/v1/cafes/{id}':
     get:

@@ -97,6 +97,7 @@ class CafeListController extends AsyncNotifier<CafeListState> {
     return ref.read(cafeRepositoryProvider).list(
           query: filters.query,
           categoryId: filters.categoryId,
+          minRating: filters.minRating,
           latitude: point?.latitude,
           longitude: point?.longitude,
           maxDistanceM: point == null ? null : filters.maxDistanceM,

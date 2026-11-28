@@ -35,16 +35,32 @@ class FilterSheet extends ConsumerStatefulWidget {
 }
 
 class _FilterSheetState extends ConsumerState<FilterSheet> {
-  static const _options = <int?>[null, 1000, 3000, 5000, 10000];
+  static const _distances = <int?>[null, 1000, 3000, 5000, 10000];
+  static const _ratings = <double?>[null, 3, 4, 4.5];
 
   late int? _distance = ref.read(exploreFiltersProvider).maxDistanceM;
+  late double? _minRating = ref.read(exploreFiltersProvider).minRating;
 
-  String _label(int? meters) => meters == null ? AppStrings.all : '${meters ~/ 1000} km';
+  String _distanceLabel(int? meters) => meters == null ? AppStrings.all : '${meters ~/ 1000} km';
+
+  String _ratingLabel(double? rating) {
+    return rating == null ? AppStrings.all : AppStrings.ratingAtLeast(rating);
+  }
+
+  /// "all", "3", "4" or "4.5", for the keys of the rating pills.
+  String _ratingKey(double? rating) {
+    if (rating == null) return 'all';
+
+    return rating == rating.roundToDouble() ? rating.toStringAsFixed(0) : rating.toString();
+  }
 
   void _apply() {
     final hasLocation = ref.read(locationControllerProvider) is LocationReady;
 
-    ref.read(exploreFiltersProvider.notifier).setMaxDistance(hasLocation ? _distance : null);
+    ref.read(exploreFiltersProvider.notifier).setLimits(
+          maxDistanceM: hasLocation ? _distance : null,
+          minRating: _minRating,
+        );
     Navigator.of(context).pop();
   }
 
@@ -68,10 +84,10 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final option in _options)
+                for (final option in _distances)
                   AppPill(
                     key: Key('distance-${option ?? 'all'}'),
-                    label: _label(option),
+                    label: _distanceLabel(option),
                     selected: _distance == option,
                     enabled: hasLocation || option == null,
                     onTap: () => setState(() => _distance = option),
@@ -79,6 +95,21 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
               ],
             ),
             if (!hasLocation) Text(AppStrings.distanceNeedsLocation, style: textTheme.bodySmall),
+            Text(AppStrings.minRating, style: textTheme.labelMedium),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final option in _ratings)
+                  AppPill(
+                    key: Key('rating-${_ratingKey(option)}'),
+                    label: _ratingLabel(option),
+                    selected: _minRating == option,
+                    onTap: () => setState(() => _minRating = option),
+                  ),
+              ],
+            ),
+            if (_minRating != null) Text(AppStrings.ratingFilterNote, style: textTheme.bodySmall),
             Row(
               spacing: 8,
               children: [
@@ -87,7 +118,10 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
                     key: const Key('reset-filter'),
                     label: AppStrings.reset,
                     ghost: true,
-                    onPressed: () => setState(() => _distance = null),
+                    onPressed: () => setState(() {
+                      _distance = null;
+                      _minRating = null;
+                    }),
                   ),
                 ),
                 Expanded(

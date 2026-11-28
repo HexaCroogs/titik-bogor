@@ -18,6 +18,7 @@ final cafeMarkersProvider = FutureProvider<List<CafeMarker>>((ref) {
   return ref.watch(cafeRepositoryProvider).markers(
         categoryId: filters.categoryId,
         query: filters.query,
+        minRating: filters.minRating,
         latitude: point?.latitude,
         longitude: point?.longitude,
         maxDistanceM: point == null ? null : filters.maxDistanceM,

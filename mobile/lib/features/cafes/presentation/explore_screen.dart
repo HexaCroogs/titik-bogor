@@ -187,6 +187,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> with WidgetsBindi
                       key: const Key('open-filter'),
                       icon: Icons.tune,
                       label: AppStrings.filterTitle,
+                      marked: filters.hasLimits,
                       onTap: () => showFilterSheet(context),
                     ),
                   ],
@@ -197,12 +198,12 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> with WidgetsBindi
             ),
           ),
         ),
-        ..._results(list),
+        ..._results(list, filters),
       ],
     );
   }
 
-  List<Widget> _results(AsyncValue<CafeListState> list) {
+  List<Widget> _results(AsyncValue<CafeListState> list, ExploreFilters filters) {
     if (_view == 1) {
       return const [
         SliverPadding(
@@ -234,7 +235,14 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> with WidgetsBindi
     }
 
     if (data.items.isEmpty) {
-      return const [SliverToBoxAdapter(child: _EmptyView())];
+      return [
+        SliverToBoxAdapter(
+          child: _EmptyView(
+            minRating: filters.minRating,
+            onClearRating: () => ref.read(exploreFiltersProvider.notifier).setMinRating(null),
+          ),
+        ),
+      ];
     }
 
     final hasFooter = data.loadingMore || data.loadMoreError != null;
@@ -328,6 +336,7 @@ class _RoundButton extends StatelessWidget {
     required this.onTap,
     this.color = AppColors.ink,
     this.busy = false,
+    this.marked = false,
   });
 
   final IconData icon;
@@ -335,6 +344,9 @@ class _RoundButton extends StatelessWidget {
   final VoidCallback onTap;
   final Color color;
   final bool busy;
+
+  /// Shows a small dot: something behind this button is switched on.
+  final bool marked;
 
   @override
   Widget build(BuildContext context) {
@@ -347,12 +359,33 @@ class _RoundButton extends StatelessWidget {
         child: SizedBox(
           width: 36,
           height: 36,
-          child: busy
-              ? const Padding(
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (busy)
+                const Padding(
                   padding: EdgeInsets.all(9),
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : Icon(icon, size: 18, color: color, semanticLabel: label),
+              else
+                Icon(icon, size: 18, color: color, semanticLabel: label),
+              if (marked)
+                Positioned(
+                  top: 3,
+                  right: 3,
+                  child: Container(
+                    key: const Key('filter-active'),
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: AppColors.rust,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.card, width: 1.5),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -410,11 +443,17 @@ class _PromptCard extends StatelessWidget {
 }
 
 class _EmptyView extends StatelessWidget {
-  const _EmptyView();
+  const _EmptyView({this.minRating, this.onClearRating});
+
+  /// Set when the list is empty because of a minimum rating: then there is a
+  /// different message and a way to take the rating filter off.
+  final double? minRating;
+  final VoidCallback? onClearRating;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final filtered = minRating != null;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
@@ -428,12 +467,26 @@ class _EmptyView extends StatelessWidget {
             decoration: const BoxDecoration(color: Color(0x33D89A3F), shape: BoxShape.circle),
             child: const Text('\u{1F50D}', style: TextStyle(fontSize: 40)),
           ),
-          Text(AppStrings.emptyTitle, style: textTheme.titleMedium),
           Text(
-            AppStrings.emptyBody,
+            filtered ? AppStrings.emptyRatingTitle : AppStrings.emptyTitle,
+            textAlign: TextAlign.center,
+            style: textTheme.titleMedium,
+          ),
+          Text(
+            filtered ? AppStrings.emptyRatingBody : AppStrings.emptyBody,
             textAlign: TextAlign.center,
             style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
           ),
+          if (filtered)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: AppButton(
+                key: const Key('clear-rating-filter'),
+                label: AppStrings.clearRatingFilter,
+                ghost: true,
+                onPressed: onClearRating,
+              ),
+            ),
         ],
       ),
     );

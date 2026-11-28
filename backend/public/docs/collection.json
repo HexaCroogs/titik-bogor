@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "51b43147-0cb2-414b-9154-64324d949b12",
+        "_postman_id": "fdd99715-414d-4eff-97a4-25ed3dfa0285",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -310,7 +310,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"rating\",\"per_page\":1}"
+                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"name\",\"per_page\":1}"
                         },
                         "description": "Active cafes only, paginated. Search, filters and sorting can be combined. When `lat` and `lng` are sent, every cafe includes `distance_m` (meters, calculated by PostGIS)."
                     },
@@ -415,6 +415,12 @@
                                     "disabled": false
                                 },
                                 {
+                                    "key": "min_rating",
+                                    "value": "4",
+                                    "description": "Minimum average rating, 0 to 5. Places nobody has reviewed yet have no rating, so they are left out.",
+                                    "disabled": false
+                                },
+                                {
                                     "key": "lat",
                                     "value": "-6.595",
                                     "description": "Your latitude. Required with `lng` or `max_distance_m`.",
@@ -433,7 +439,7 @@
                                     "disabled": false
                                 }
                             ],
-                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/map?bbox=106.78%2C-6.61%2C106.81%2C-6.58&category_id=1&q=kopi&lat=-6.595&lng=106.7942&max_distance_m=3000"
+                            "raw": "{{baseUrl}}\/api\/v1\/cafes\/map?bbox=106.78%2C-6.61%2C106.81%2C-6.58&category_id=1&q=kopi&min_rating=4&lat=-6.595&lng=106.7942&max_distance_m=3000"
                         },
                         "method": "GET",
                         "header": [
@@ -448,7 +454,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"category_id\":16,\"bbox\":\"1,42.3268)))\",\"q\":\"k\",\"lat\":-90,\"lng\":-180,\"max_distance_m\":8}"
+                            "raw": "{\"category_id\":16,\"bbox\":\"1,42.3268)))\",\"q\":\"k\",\"min_rating\":0,\"lat\":-90,\"lng\":-180,\"max_distance_m\":6}"
                         },
                         "description": "Every active cafe as a small record (id, name, position, category), for drawing pins. It accepts the same search and filters as the list, so the map and the list show the same places. Pass `bbox` to get only the cafes in the visible part of the map."
                     },

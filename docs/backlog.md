@@ -14,7 +14,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 | Item | Why | When |
 |---|---|---|
 | Voice and step-by-step turn-by-turn navigation inside the app | A large feature of its own. "Buka di Google Maps" covers it | Maybe later |
-| Rating filter on the explore screen (FR-MAP-4) | Every rating is 0 until reviews exist, so it would hide everything | Milestone 6 |
 | Device push tokens, notifications | Needs Firebase | Milestone 7 |
 
 ## Before release (Milestone 9)

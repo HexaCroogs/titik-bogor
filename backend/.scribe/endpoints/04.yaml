@@ -245,7 +245,7 @@ endpoints:
         name: sort
         description: ''
         required: false
-        example: rating
+        example: name
         type: string
         enumValues:
           - distance
@@ -272,7 +272,7 @@ endpoints:
       lat: -90
       lng: -179
       max_distance_m: 17
-      sort: rating
+      sort: name
       per_page: 1
     fileParameters: []
     responses:
@@ -470,6 +470,17 @@ endpoints:
         exampleWasSpecified: true
         nullable: false
         deprecated: false
+      min_rating:
+        custom: []
+        name: min_rating
+        description: 'Minimum average rating, 0 to 5. Places nobody has reviewed yet have no rating, so they are left out.'
+        required: false
+        example: 4.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
       lat:
         custom: []
         name: lat
@@ -507,6 +518,7 @@ endpoints:
       bbox: '106.78,-6.61,106.81,-6.58'
       category_id: 1
       q: kopi
+      min_rating: 4.0
       lat: -6.595
       lng: 106.7942
       max_distance_m: 3000
@@ -544,6 +556,17 @@ endpoints:
         exampleWasSpecified: false
         nullable: true
         deprecated: false
+      min_rating:
+        custom: []
+        name: min_rating
+        description: 'Must be between 0 and 5.'
+        required: false
+        example: 0
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
       lat:
         custom: []
         name: lat
@@ -571,7 +594,7 @@ endpoints:
         name: max_distance_m
         description: 'Must be at least 1. Must not be greater than 100000.'
         required: false
-        example: 8
+        example: 6
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -581,9 +604,10 @@ endpoints:
       category_id: 16
       bbox: '1,42.3268)))'
       q: k
+      min_rating: 0
       lat: -90
       lng: -180
-      max_distance_m: 8
+      max_distance_m: 6
     fileParameters: []
     responses:
       -

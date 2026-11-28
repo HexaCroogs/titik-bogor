@@ -277,4 +277,141 @@ void main() {
     expect(find.text(AppStrings.locationBlocked), findsNothing);
     expect(repo.listCalls.last['latitude'], -6.5950);
   });
+
+  group('the rating filter', () {
+    Future<void> openFilter(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('open-filter')));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> chooseRating(WidgetTester tester, String key) async {
+      await tester.tap(find.byKey(Key('rating-$key')));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> apply(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('apply-filter')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('the sheet offers 3+, 4+ and 4,5+ next to "Semua"', (tester) async {
+      await pumpExplore(tester, repo: FakeCafeRepository(pages: [onePage([makeCafe(1)])]));
+
+      await openFilter(tester);
+
+      expect(find.text(AppStrings.minRating), findsOneWidget);
+      expect(find.byKey(const Key('rating-all')), findsOneWidget);
+      expect(find.text('\u2605 3+'), findsOneWidget);
+      expect(find.text('\u2605 4+'), findsOneWidget);
+      expect(find.text('\u2605 4,5+'), findsOneWidget);
+    });
+
+    testWidgets('a chosen minimum is sent to the list', (tester) async {
+      final repo = FakeCafeRepository(pages: [onePage([makeCafe(1)])]);
+      await pumpExplore(tester, repo: repo);
+      expect(repo.listCalls.last['minRating'], isNull);
+
+      await openFilter(tester);
+      await chooseRating(tester, '4');
+      await apply(tester);
+
+      expect(repo.listCalls.last['minRating'], 4.0);
+    });
+
+    testWidgets('4,5+ is sent as 4.5', (tester) async {
+      final repo = FakeCafeRepository(pages: [onePage([makeCafe(1)])]);
+      await pumpExplore(tester, repo: repo);
+
+      await openFilter(tester);
+      await chooseRating(tester, '4.5');
+      await apply(tester);
+
+      expect(repo.listCalls.last['minRating'], 4.5);
+    });
+
+    testWidgets('it works without a location, and the list loads only once', (tester) async {
+      final repo = FakeCafeRepository(pages: [onePage([makeCafe(1)])]);
+      await pumpExplore(tester, repo: repo);
+      final callsBefore = repo.listCalls.length;
+
+      await openFilter(tester);
+      await chooseRating(tester, '3');
+      await apply(tester);
+
+      expect(repo.listCalls.last['minRating'], 3.0);
+      expect(repo.listCalls.last['maxDistanceM'], isNull);
+      expect(repo.listCalls.length, callsBefore + 1);
+    });
+
+    testWidgets('it explains that places without reviews are left out', (tester) async {
+      await pumpExplore(tester, repo: FakeCafeRepository(pages: [onePage([makeCafe(1)])]));
+
+      await openFilter(tester);
+      expect(find.text(AppStrings.ratingFilterNote), findsNothing);
+
+      await chooseRating(tester, '4');
+      expect(find.text(AppStrings.ratingFilterNote), findsOneWidget);
+
+      await chooseRating(tester, 'all');
+      expect(find.text(AppStrings.ratingFilterNote), findsNothing);
+    });
+
+    testWidgets('the sheet opens with the minimum chosen earlier, and reset clears it', (tester) async {
+      final repo = FakeCafeRepository(pages: [onePage([makeCafe(1)])]);
+      await pumpExplore(tester, repo: repo);
+
+      await openFilter(tester);
+      await chooseRating(tester, '4');
+      await apply(tester);
+
+      await openFilter(tester);
+      expect(find.text(AppStrings.ratingFilterNote), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('reset-filter')));
+      await tester.pumpAndSettle();
+      await apply(tester);
+
+      expect(repo.listCalls.last['minRating'], isNull);
+    });
+
+    testWidgets('the filter button shows a dot while a limit is on', (tester) async {
+      final repo = FakeCafeRepository(pages: [onePage([makeCafe(1)])]);
+      await pumpExplore(tester, repo: repo);
+      expect(find.byKey(const Key('filter-active')), findsNothing);
+
+      await openFilter(tester);
+      await chooseRating(tester, '4');
+      await apply(tester);
+      expect(find.byKey(const Key('filter-active')), findsOneWidget);
+
+      await openFilter(tester);
+      await tester.tap(find.byKey(const Key('reset-filter')));
+      await tester.pumpAndSettle();
+      await apply(tester);
+      expect(find.byKey(const Key('filter-active')), findsNothing);
+    });
+
+    testWidgets('when no place passes, the message says so and the filter can be removed', (tester) async {
+      // A repository with no pages has no cafes at all.
+      final repo = FakeCafeRepository();
+      await pumpExplore(tester, repo: repo);
+      expect(find.text(AppStrings.emptyTitle), findsOneWidget);
+      expect(find.byKey(const Key('clear-rating-filter')), findsNothing);
+
+      await openFilter(tester);
+      await chooseRating(tester, '4');
+      await apply(tester);
+
+      expect(find.text(AppStrings.emptyRatingTitle), findsOneWidget);
+      expect(find.text(AppStrings.emptyRatingBody), findsOneWidget);
+      expect(find.text(AppStrings.emptyTitle), findsNothing);
+
+      await tester.tap(find.byKey(const Key('clear-rating-filter')));
+      await tester.pumpAndSettle();
+
+      expect(repo.listCalls.last['minRating'], isNull);
+      expect(find.text(AppStrings.emptyTitle), findsOneWidget);
+      expect(find.byKey(const Key('filter-active')), findsNothing);
+    });
+  });
 }
