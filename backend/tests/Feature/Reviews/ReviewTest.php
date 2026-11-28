@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\Badges\BadgeService;
 use Database\Seeders\BadgeSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class ReviewTest extends TestCase
@@ -37,9 +38,19 @@ class ReviewTest extends TestCase
         $this->withToken($user->createToken('test')->plainTextToken);
     }
 
+    /**
+     * A check-in at 12:00 in Jakarta, which is 05:00 UTC (times are stored in UTC). It is
+     * never a "night" check-in, so the Kopi Malam badge cannot join in, whatever time of
+     * day the tests run.
+     */
     private function checkInAt(User $user, ?Cafe $cafe = null): void
     {
-        CheckIn::factory()->create(['user_id' => $user->id, 'cafe_id' => ($cafe ?? $this->cafe)->id]);
+        CheckIn::factory()->create([
+            'user_id' => $user->id,
+            'cafe_id' => ($cafe ?? $this->cafe)->id,
+            'checked_in_at' => Carbon::parse('2026-11-10 05:00:00', 'UTC'),
+            'check_in_date' => '2026-11-10',
+        ]);
     }
 
     private function reviewsUrl(?Cafe $cafe = null): string
