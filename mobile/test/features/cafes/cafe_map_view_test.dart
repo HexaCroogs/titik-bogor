@@ -100,6 +100,21 @@ void main() {
     expect(repo.markerCalls.last['query'], 'bean');
   });
 
+  testWidgets('the map asks for the same minimum rating as the list', (tester) async {
+    final repo = FakeCafeRepository(markerList: _markers);
+    await pumpMap(tester, repo: repo);
+    expect(repo.markerCalls.last['minRating'], isNull);
+
+    await tester.tap(find.byKey(const Key('open-filter')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('rating-4')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('apply-filter')));
+    await tester.pumpAndSettle();
+
+    expect(repo.markerCalls.last['minRating'], 4.0);
+  });
+
   testWidgets('the map sends the position once the location is known', (tester) async {
     final repo = FakeCafeRepository(markerList: _markers);
     await pumpMap(tester, repo: repo, location: FakeLocationService());

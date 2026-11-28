@@ -286,6 +286,7 @@ class FakeCafeRepository extends Fake implements CafeRepository {
     listCalls.add({
       'query': query,
       'categoryId': categoryId,
+      'minRating': minRating,
       'latitude': latitude,
       'maxDistanceM': maxDistanceM,
       'sort': sort,
@@ -309,6 +310,7 @@ class FakeCafeRepository extends Fake implements CafeRepository {
     String? bbox,
     int? categoryId,
     String? query,
+    double? minRating,
     double? latitude,
     double? longitude,
     int? maxDistanceM,
@@ -316,6 +318,7 @@ class FakeCafeRepository extends Fake implements CafeRepository {
     markerCalls.add({
       'categoryId': categoryId,
       'query': query,
+      'minRating': minRating,
       'latitude': latitude,
       'maxDistanceM': maxDistanceM,
     });

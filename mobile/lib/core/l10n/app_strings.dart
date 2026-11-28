@@ -107,6 +107,22 @@ abstract final class AppStrings {
   static const website = 'Situs web';
   static const cannotOpen = 'Tidak bisa membuka aplikasi untuk ini.';
 
+  // Rating filter
+  static const minRating = 'Rating minimal';
+  static String ratingAtLeast(double rating) {
+    final text = rating == rating.roundToDouble()
+        ? rating.toStringAsFixed(0)
+        : rating.toStringAsFixed(1).replaceAll('.', ',');
+
+    return '\u2605 $text+';
+  }
+
+  static const ratingFilterNote = 'Tempat yang belum punya ulasan tidak ikut ditampilkan.';
+  static const emptyRatingTitle = 'Belum ada tempat dengan rating ini';
+  static const emptyRatingBody =
+      'Ulasan baru mulai terkumpul. Coba rating yang lebih rendah, atau jadilah yang pertama mengulas.';
+  static const clearRatingFilter = 'Hapus filter rating';
+
   // Reviews
   static const reviewsEmptyFirst = 'Jadilah yang pertama mengulas tempat ini.';
   static const reviewsEmptyOthers = 'Belum ada yang mengulas tempat ini.';

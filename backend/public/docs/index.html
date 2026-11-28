@@ -197,7 +197,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 26, 2026</li>
+        <li>Last updated: November 27, 2026</li>
     </ul>
 </div>
 
@@ -1176,7 +1176,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"lat\": -90,
     \"lng\": -179,
     \"max_distance_m\": 17,
-    \"sort\": \"rating\",
+    \"sort\": \"name\",
     \"per_page\": 1
 }"
 </code></pre></div>
@@ -1214,7 +1214,7 @@ let body = {
     "lat": -90,
     "lng": -179,
     "max_distance_m": 17,
-    "sort": "rating",
+    "sort": "name",
     "per_page": 1
 };
 
@@ -1552,10 +1552,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="sort"                data-endpoint="GETapi-v1-cafes"
-               value="rating"
+               value="name"
                data-component="body">
     <br>
-<p>Example: <code>rating</code></p>
+<p>Example: <code>name</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>distance</code></li> <li><code>rating</code></li> <li><code>name</code></li></ul>
         </div>
@@ -1847,7 +1847,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/cafes/map?bbox=106.78%2C-6.61%2C106.81%2C-6.58&amp;category_id=1&amp;q=kopi&amp;lat=-6.595&amp;lng=106.7942&amp;max_distance_m=3000" \
+    --get "http://localhost:8000/api/v1/cafes/map?bbox=106.78%2C-6.61%2C106.81%2C-6.58&amp;category_id=1&amp;q=kopi&amp;min_rating=4&amp;lat=-6.595&amp;lng=106.7942&amp;max_distance_m=3000" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -1855,9 +1855,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"category_id\": 16,
     \"bbox\": \"1,42.3268)))\",
     \"q\": \"k\",
+    \"min_rating\": 0,
     \"lat\": -90,
     \"lng\": -180,
-    \"max_distance_m\": 8
+    \"max_distance_m\": 6
 }"
 </code></pre></div>
 
@@ -1871,6 +1872,7 @@ const params = {
     "bbox": "106.78,-6.61,106.81,-6.58",
     "category_id": "1",
     "q": "kopi",
+    "min_rating": "4",
     "lat": "-6.595",
     "lng": "106.7942",
     "max_distance_m": "3000",
@@ -1888,9 +1890,10 @@ let body = {
     "category_id": 16,
     "bbox": "1,42.3268)))",
     "q": "k",
+    "min_rating": 0,
     "lat": -90,
     "lng": -180,
-    "max_distance_m": 8
+    "max_distance_m": 6
 };
 
 fetch(url, {
@@ -2056,6 +2059,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>Search by name or address, case-insensitive. Example: <code>kopi</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>min_rating</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="min_rating"                data-endpoint="GETapi-v1-cafes-map"
+               value="4"
+               data-component="query">
+    <br>
+<p>Minimum average rating, 0 to 5. Places nobody has reviewed yet have no rating, so they are left out. Example: <code>4</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>lat</code></b>&nbsp;&nbsp;
 <small>number</small>&nbsp;
 <i>optional</i> &nbsp;
@@ -2129,6 +2144,18 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>Must not be greater than 100 characters. Example: <code>k</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>min_rating</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="min_rating"                data-endpoint="GETapi-v1-cafes-map"
+               value="0"
+               data-component="body">
+    <br>
+<p>Must be between 0 and 5. Example: <code>0</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>lat</code></b>&nbsp;&nbsp;
 <small>number</small>&nbsp;
 <i>optional</i> &nbsp;
@@ -2159,10 +2186,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="max_distance_m"                data-endpoint="GETapi-v1-cafes-map"
-               value="8"
+               value="6"
                data-component="body">
     <br>
-<p>Must be at least 1. Must not be greater than 100000. Example: <code>8</code></p>
+<p>Must be at least 1. Must not be greater than 100000. Example: <code>6</code></p>
         </div>
         </form>
 

@@ -125,6 +125,7 @@ class CafeController extends Controller
      * @queryParam bbox string West, south, east, north in decimal degrees. Example: 106.78,-6.61,106.81,-6.58
      * @queryParam category_id integer Only this category. Example: 1
      * @queryParam q string Search by name or address, case-insensitive. Example: kopi
+     * @queryParam min_rating number Minimum average rating, 0 to 5. Places nobody has reviewed yet have no rating, so they are left out. Example: 4
      * @queryParam lat number Your latitude. Required with `lng` or `max_distance_m`. Example: -6.595
      * @queryParam lng number Your longitude. Example: 106.7942
      * @queryParam max_distance_m integer Only cafes within this many meters (needs `lat` and `lng`). Example: 3000
@@ -145,6 +146,10 @@ class CafeController extends Controller
 
         if ($request->validated('q') !== null) {
             $query->search($request->validated('q'));
+        }
+
+        if ($request->validated('min_rating') !== null) {
+            $query->where('cafes.rating_avg', '>=', $request->validated('min_rating'));
         }
 
         if ($request->validated('max_distance_m') !== null) {
