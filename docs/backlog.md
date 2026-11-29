@@ -58,3 +58,5 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Review writes use `throttle:10,1` (set in `config/reviews.php`). Move it to a named limiter next to the other limiters.
 - After a review is written, edited or deleted, the explore list reloads from page 1 so its cards show the new rating. Patch the one card in place instead.
 - The review form counts characters as the user sees them, and the server counts code points, so a text full of emoji can pass the form and be refused by the server. The form then says the text is too long.
+- Routing: OpenRouteService has already changed its address once (api.openrouteservice.org was removed on 24 November 2026). Watch its announcements (ask.openrouteservice.org, section Announcements), and add a scheduled check that asks the provider for one test route, so a change is noticed before a user hits it.
+- Routing quota: the free key allows about 2,000 directions requests a day. It is now managed at account.heigit.org.
