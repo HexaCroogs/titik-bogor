@@ -79,7 +79,7 @@ class MeController extends Controller
     /**
      * Delete my account
      *
-     * Permanently deletes the account, all of its tokens and its reviews (the rating of each reviewed place is recalculated). Returns `204 No Content`.
+     * Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated) and its notifications. Returns `204 No Content`.
      *
      * @bodyParam password string required The current password, as confirmation. Example: secret-pass-123
      *
@@ -95,6 +95,9 @@ class MeController extends Controller
 
             // Take the reviews out first, so each cafe's rating is recalculated without them.
             $reviews->removeAllFor($user);
+
+            // Notifications point at the user without a foreign key, so remove them explicitly.
+            $user->notifications()->delete();
 
             $user->delete();
         });

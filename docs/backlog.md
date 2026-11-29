@@ -60,3 +60,7 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - The review form counts characters as the user sees them, and the server counts code points, so a text full of emoji can pass the form and be refused by the server. The form then says the text is too long.
 - Routing: OpenRouteService has already changed its address once (api.openrouteservice.org was removed on 24 November 2026). Watch its announcements (ask.openrouteservice.org, section Announcements), and add a scheduled check that asks the provider for one test route, so a change is noticed before a user hits it.
 - Routing quota: the free key allows about 2,000 directions requests a day. It is now managed at account.heigit.org.
+- Notifications are created inside the request that causes them. When push arrives (Step 42), send the push from a queued job so the request does not wait for it.
+- Notification titles and texts are fixed Indonesian strings in `app/Notifications`. Move them to translation files if the app gets more than one language.
+- Old notifications are never deleted. Add a scheduled cleanup (for example, read ones older than 90 days).
+- Tell a user when they are overtaken on the leaderboard? Not in the brief; the inbox only reports rank improvements.
