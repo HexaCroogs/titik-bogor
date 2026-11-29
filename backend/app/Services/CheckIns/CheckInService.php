@@ -10,6 +10,7 @@ use App\Models\PointTransaction;
 use App\Models\User;
 use App\Services\Badges\BadgeService;
 use App\Services\Leaderboard\LeaderboardService;
+use App\Services\Notifications\NotificationService;
 use App\Support\CheckInDate;
 use Carbon\CarbonInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -20,6 +21,7 @@ class CheckInService
     public function __construct(
         private readonly LeaderboardService $leaderboard,
         private readonly BadgeService $badges,
+        private readonly NotificationService $notifications,
     ) {
         //
     }
@@ -153,6 +155,10 @@ class CheckInService
         // The board changed: forget the remembered one, then see where we landed.
         $this->leaderboard->forget();
         $rankAfter = $this->leaderboard->rankOf($user);
+
+        // The inbox, in the order things happened. The badges are added when they are awarded.
+        $this->notifications->checkedIn($user, $cafe->id, $cafe->name, $points);
+        $this->notifications->rankChanged($user, $rankBefore, $rankAfter);
         $newBadges = $this->badges->evaluate($user);
 
         CheckInCompleted::dispatch($checkIn);

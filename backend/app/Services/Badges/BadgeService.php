@@ -6,20 +6,23 @@ use App\Models\Badge;
 use App\Models\User;
 use App\Models\UserBadge;
 use App\Services\Leaderboard\LeaderboardService;
+use App\Services\Notifications\NotificationService;
 use Carbon\CarbonInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Collection;
 
 class BadgeService
 {
-    public function __construct(private readonly LeaderboardService $leaderboard)
-    {
+    public function __construct(
+        private readonly LeaderboardService $leaderboard,
+        private readonly NotificationService $notifications,
+    ) {
         //
     }
 
     /**
-     * Awards every active badge the user has now earned and does not have yet.
-     * Returns only the new ones.
+     * Awards every active badge the user has now earned and does not have yet,
+     * and puts each one in their inbox. Returns only the new ones.
      *
      * @return Collection<int, Badge>
      */
@@ -42,6 +45,7 @@ class BadgeService
                 ])->save();
 
                 $awarded->push($badge);
+                $this->notifications->badgeUnlocked($user, $badge);
             } catch (UniqueConstraintViolationException) {
                 // A parallel request awarded it first. Nothing to do.
             }

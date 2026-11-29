@@ -26,6 +26,9 @@ tags:
     name: Leaderboard
     description: ''
   -
+    name: Notifications
+    description: ''
+  -
     name: Profile
     description: ''
   -
@@ -2097,6 +2100,286 @@ paths:
                         example: 50
       tags:
         - Leaderboard
+  /api/v1/notifications:
+    get:
+      summary: 'Get my inbox'
+      operationId: getMyInbox
+      description: "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank` or `badge`; `data` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank)."
+      parameters:
+        -
+          in: query
+          name: page
+          description: 'The page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'The page number.'
+            example: 1
+        -
+          in: query
+          name: per_page
+          description: 'How many per page, from 1 to 50.'
+          example: 20
+          required: false
+          schema:
+            type: integer
+            description: 'How many per page, from 1 to 50.'
+            example: 20
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      id: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
+                      kind: badge
+                      title: 'Badge baru: Pengulas'
+                      body: '3 ulasan'
+                      data:
+                        badge_code: reviewer
+                        badge_icon: pen
+                      read: false
+                      read_at: null
+                      created_at: '2026-11-29T10:00:00+00:00'
+                  links:
+                    first: '...'
+                    last: '...'
+                    prev: null
+                    next: null
+                  meta:
+                    current_page: 1
+                    last_page: 1
+                    per_page: 20
+                    total: 1
+                  unread_count: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
+                        kind: badge
+                        title: 'Badge baru: Pengulas'
+                        body: '3 ulasan'
+                        data:
+                          badge_code: reviewer
+                          badge_icon: pen
+                        read: false
+                        read_at: null
+                        created_at: '2026-11-29T10:00:00+00:00'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          example: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
+                        kind:
+                          type: string
+                          example: badge
+                        title:
+                          type: string
+                          example: 'Badge baru: Pengulas'
+                        body:
+                          type: string
+                          example: '3 ulasan'
+                        data:
+                          type: object
+                          properties:
+                            badge_code:
+                              type: string
+                              example: reviewer
+                            badge_icon:
+                              type: string
+                              example: pen
+                        read:
+                          type: boolean
+                          example: false
+                        read_at:
+                          type: string
+                          example: null
+                          nullable: true
+                        created_at:
+                          type: string
+                          example: '2026-11-29T10:00:00+00:00'
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: '...'
+                      last:
+                        type: string
+                        example: '...'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 1
+                  unread_count:
+                    type: integer
+                    example: 1
+      tags:
+        - Notifications
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                  description: 'Must be at least 1.'
+                  example: 16
+                  nullable: true
+                per_page:
+                  type: integer
+                  description: 'Must be between 1 and 50.'
+                  example: 2
+                  nullable: true
+  /api/v1/notifications/unread-count:
+    get:
+      summary: 'Count my unread notifications'
+      operationId: countMyUnreadNotifications
+      description: 'A light call for the dot on the bell, so the app does not have to load the inbox.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    count: 3
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      count:
+                        type: integer
+                        example: 3
+      tags:
+        - Notifications
+  /api/v1/notifications/read-all:
+    post:
+      summary: 'Mark all notifications as read'
+      operationId: markAllNotificationsAsRead
+      description: 'Returns `204 No Content`.'
+      parameters: []
+      responses: {  }
+      tags:
+        - Notifications
+  '/api/v1/notifications/{id}/read':
+    post:
+      summary: 'Mark one notification as read'
+      operationId: markOneNotificationAsRead
+      description: "Reading a notification that is already read changes nothing. Someone else's notification, or one that does not exist, answers `404`."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    id: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
+                    kind: badge
+                    title: 'Badge baru: Pengulas'
+                    body: '3 ulasan'
+                    data:
+                      badge_code: reviewer
+                      badge_icon: pen
+                    read: true
+                    read_at: '2026-11-29T10:05:00+00:00'
+                    created_at: '2026-11-29T10:00:00+00:00'
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        example: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
+                      kind:
+                        type: string
+                        example: badge
+                      title:
+                        type: string
+                        example: 'Badge baru: Pengulas'
+                      body:
+                        type: string
+                        example: '3 ulasan'
+                      data:
+                        type: object
+                        properties:
+                          badge_code:
+                            type: string
+                            example: reviewer
+                          badge_icon:
+                            type: string
+                            example: pen
+                      read:
+                        type: boolean
+                        example: true
+                      read_at:
+                        type: string
+                        example: '2026-11-29T10:05:00+00:00'
+                      created_at:
+                        type: string
+                        example: '2026-11-29T10:00:00+00:00'
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Resource not found.'
+                  code: NOT_FOUND
+                properties:
+                  message:
+                    type: string
+                    example: 'Resource not found.'
+                  code:
+                    type: string
+                    example: NOT_FOUND
+      tags:
+        - Notifications
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The notification id.'
+        example: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
+        required: true
+        schema:
+          type: string
   /api/v1/me:
     get:
       summary: 'Get my profile'
@@ -2280,7 +2563,7 @@ paths:
     delete:
       summary: 'Delete my account'
       operationId: deleteMyAccount
-      description: 'Permanently deletes the account, all of its tokens and its reviews (the rating of each reviewed place is recalculated). Returns `204 No Content`.'
+      description: 'Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated) and its notifications. Returns `204 No Content`.'
       parameters: []
       responses:
         422:

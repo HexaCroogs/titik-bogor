@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "fdd99715-414d-4eff-97a4-25ed3dfa0285",
+        "_postman_id": "e748024b-0d03-43ee-98a8-eb77e572f317",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -818,6 +818,163 @@
             ]
         },
         {
+            "name": "Notifications",
+            "description": "",
+            "item": [
+                {
+                    "name": "Get my inbox",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/notifications",
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "The page number.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "20",
+                                    "description": "How many per page, from 1 to 50.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/notifications?page=1&per_page=20"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"page\":16,\"per_page\":2}"
+                        },
+                        "description": "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank` or `badge`; `data` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank)."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"id\":\"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11\",\"kind\":\"badge\",\"title\":\"Badge baru: Pengulas\",\"body\":\"3 ulasan\",\"data\":{\"badge_code\":\"reviewer\",\"badge_icon\":\"pen\"},\"read\":false,\"read_at\":null,\"created_at\":\"2026-11-29T10:00:00+00:00\"}],\"links\":{\"first\":\"...\",\"last\":\"...\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":1},\"unread_count\":1}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Count my unread notifications",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/notifications\/unread-count",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/notifications\/unread-count"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "A light call for the dot on the bell, so the app does not have to load the inbox."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"count\":3}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Mark all notifications as read",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/notifications\/read-all",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/notifications\/read-all"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Returns `204 No Content`."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Mark one notification as read",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/notifications\/:id\/read",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/notifications\/:id\/read",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11",
+                                    "description": "The notification id."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Reading a notification that is already read changes nothing. Someone else's notification, or one that does not exist, answers `404`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":\"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11\",\"kind\":\"badge\",\"title\":\"Badge baru: Pengulas\",\"body\":\"3 ulasan\",\"data\":{\"badge_code\":\"reviewer\",\"badge_icon\":\"pen\"},\"read\":true,\"read_at\":\"2026-11-29T10:05:00+00:00\",\"created_at\":\"2026-11-29T10:00:00+00:00\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "name": "Profile",
             "description": "",
             "item": [
@@ -930,7 +1087,7 @@
                             "mode": "raw",
                             "raw": "{\"password\":\"secret-pass-123\"}"
                         },
-                        "description": "Permanently deletes the account, all of its tokens and its reviews (the rating of each reviewed place is recalculated). Returns `204 No Content`."
+                        "description": "Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated) and its notifications. Returns `204 No Content`."
                     },
                     "response": [
                         {
