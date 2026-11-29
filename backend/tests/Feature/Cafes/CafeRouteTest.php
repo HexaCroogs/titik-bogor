@@ -53,7 +53,7 @@ class CafeRouteTest extends TestCase
 
     private function fakeProvider(): void
     {
-        Http::fake(['api.openrouteservice.org/*' => Http::response($this->providerRoute())]);
+        Http::fake(['api.heigit.org/*' => Http::response($this->providerRoute())]);
     }
 
     private function near(): Cafe
@@ -90,7 +90,7 @@ class CafeRouteTest extends TestCase
             ->assertJsonPath('data.attribution', config('routing.attribution'));
 
         Http::assertSent(function (Request $request) {
-            return $request->url() === 'https://api.openrouteservice.org/v2/directions/foot-walking/geojson'
+            return $request->url() === 'https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson'
                 && $request->hasHeader('Authorization', 'test-key')
                 // The provider wants longitude first, then latitude.
                 && $request['coordinates'] === [[self::LNG, self::LAT], [106.7948, -6.5953]];
@@ -180,7 +180,7 @@ class CafeRouteTest extends TestCase
     {
         $this->signIn();
         Http::fake([
-            'api.openrouteservice.org/*' => Http::response(
+            'api.heigit.org/*' => Http::response(
                 ['error' => ['code' => 2010, 'message' => 'Could not find routable point']],
                 404,
             ),
@@ -195,7 +195,7 @@ class CafeRouteTest extends TestCase
     {
         $this->signIn();
         Http::fake([
-            'api.openrouteservice.org/*' => Http::response(
+            'api.heigit.org/*' => Http::response(
                 ['error' => ['code' => 2004, 'message' => 'Route distance exceeds limit']],
                 400,
             ),
@@ -209,7 +209,7 @@ class CafeRouteTest extends TestCase
     public function test_provider_trouble_is_reported_as_unavailable_without_leaking_details(): void
     {
         $this->signIn();
-        Http::fake(['api.openrouteservice.org/*' => Http::response('boom', 500)]);
+        Http::fake(['api.heigit.org/*' => Http::response('boom', 500)]);
 
         $response = $this->getJson($this->url($this->near()))
             ->assertStatus(503)
@@ -273,7 +273,7 @@ class CafeRouteTest extends TestCase
     {
         $this->signIn();
         Log::spy();
-        Http::fake(['api.openrouteservice.org/*' => Http::response(['features' => []])]);
+        Http::fake(['api.heigit.org/*' => Http::response(['features' => []])]);
 
         $this->getJson($this->url($this->near()))->assertStatus(503);
 
@@ -294,6 +294,34 @@ class CafeRouteTest extends TestCase
 
             return str_contains($accept, 'application/geo+json');
         });
+    }
+
+    public function test_the_provider_address_can_be_changed_in_the_settings(): void
+    {
+        $this->signIn();
+        config(['routing.openrouteservice.base_url' => 'https://ors.example.test/api/']);
+        Http::fake(['ors.example.test/*' => Http::response($this->providerRoute())]);
+
+        $this->getJson($this->url($this->near()))->assertOk();
+
+        Http::assertSent(fn (Request $request) => $request->url() === 'https://ors.example.test/api/v2/directions/foot-walking/geojson');
+    }
+
+    public function test_a_refusal_from_the_provider_is_logged_with_its_status_and_host(): void
+    {
+        $this->signIn();
+        Log::spy();
+        Http::fake(['api.heigit.org/*' => Http::response('gone', 410)]);
+
+        $this->getJson($this->url($this->near()))
+            ->assertStatus(503)
+            ->assertJsonPath('code', 'ROUTING_UNAVAILABLE');
+
+        Log::shouldHaveReceived('warning')
+            ->withArgs(fn ($message, $context = []) => str_contains($message, 'request failed')
+                && ($context['status'] ?? null) === 410
+                && ($context['host'] ?? null) === 'api.heigit.org')
+            ->once();
     }
 
     public function test_route_requests_are_rate_limited(): void

@@ -51,6 +51,7 @@ class RouteService
     private function fetch(string $key, string $profile, float $fromLat, float $fromLng, float $toLat, float $toLng): array
     {
         $url = rtrim((string) config('routing.openrouteservice.base_url'), '/')."/v2/directions/{$profile}/geojson";
+        $host = (string) parse_url($url, PHP_URL_HOST);
 
         try {
             $response = Http::withHeaders([
@@ -69,13 +70,13 @@ class RouteService
                 ]);
         } catch (ConnectionException $e) {
             // This is how we find out why routing is down. The key is never logged.
-            Log::warning('Routing provider could not be reached', ['error' => $e->getMessage()]);
+            Log::warning('Routing provider could not be reached', ['host' => $host, 'error' => $e->getMessage()]);
 
             throw $this->unavailable();
         }
 
         if ($response->failed()) {
-            throw $this->failure($response);
+            throw $this->failure($response, $host);
         }
 
         $feature = $response->json('features.0');
@@ -84,6 +85,7 @@ class RouteService
 
         if (! is_array($coordinates) || count($coordinates) < 2 || ! is_array($summary)) {
             Log::warning('Routing provider sent an unexpected answer', [
+                'host' => $host,
                 'status' => $response->status(),
                 'body' => mb_substr($response->body(), 0, 300),
             ]);
@@ -108,7 +110,7 @@ class RouteService
         ];
     }
 
-    private function failure(Response $response): ApiException
+    private function failure(Response $response, string $host): ApiException
     {
         $providerCode = (int) data_get($response->json(), 'error.code', 0);
 
@@ -124,6 +126,7 @@ class RouteService
 
         // Quota, key problems and outages are our problem, not the user's.
         Log::warning('Routing provider request failed', [
+            'host' => $host,
             'status' => $response->status(),
             'provider_code' => $providerCode,
             'provider_message' => mb_substr((string) data_get($response->json(), 'error.message', ''), 0, 200),
