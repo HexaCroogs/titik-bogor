@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Notifications\Channels\PushChannel;
 use Illuminate\Notifications\Notification;
 
 /**
@@ -17,11 +18,13 @@ abstract class InboxNotification extends Notification
     abstract protected function payload(): array;
 
     /**
+     * The inbox always; the push only when it is switched on (see `config/push.php`).
+     *
      * @return list<string>
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', PushChannel::class];
     }
 
     /**

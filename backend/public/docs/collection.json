@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "e748024b-0d03-43ee-98a8-eb77e572f317",
+        "_postman_id": "42b86b49-2b08-4434-a02d-47dbccf1a30c",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -584,7 +584,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"walking\"}"
+                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"driving\"}"
                         },
                         "description": "The route from a point (usually the user's position) to an active cafe, calculated by OpenRouteService and cached briefly. `points` are `[latitude, longitude]` pairs, in order from start to finish; `bbox` is `[west, south, east, north]`. Walking is refused beyond 10 km (straight line)."
                     },
@@ -739,6 +739,75 @@
             ]
         },
         {
+            "name": "Devices",
+            "description": "",
+            "item": [
+                {
+                    "name": "Register this phone for push notifications",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me\/devices",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/devices"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"token\":\"fcm-registration-token-of-this-phone\",\"platform\":\"android\"}"
+                        },
+                        "description": "Call it after sign-in and whenever Firebase gives the phone a new token. Sending a token that is already known updates it, and a token that belonged to another user moves to the signed-in user (the phone changed hands). Returns `204 No Content`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"token\":[\"The token field is required.\"]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Stop push notifications on this phone",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/me\/devices",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/me\/devices"
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"token\":\"fcm-registration-token-of-this-phone\",\"platform\":\"ios\"}"
+                        },
+                        "description": "Call it when the user signs out. Only the signed-in user's own tokens are removed; any other token is ignored. Returns `204 No Content`."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
             "name": "Health",
             "description": "",
             "item": [
@@ -858,13 +927,13 @@
                             "mode": "raw",
                             "raw": "{\"page\":16,\"per_page\":2}"
                         },
-                        "description": "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank` or `badge`; `data` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank)."
+                        "description": "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank` or `badge`; `params` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank)."
                     },
                     "response": [
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\"data\":[{\"id\":\"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11\",\"kind\":\"badge\",\"title\":\"Badge baru: Pengulas\",\"body\":\"3 ulasan\",\"data\":{\"badge_code\":\"reviewer\",\"badge_icon\":\"pen\"},\"read\":false,\"read_at\":null,\"created_at\":\"2026-11-29T10:00:00+00:00\"}],\"links\":{\"first\":\"...\",\"last\":\"...\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":1},\"unread_count\":1}",
+                            "body": "{\"data\":[{\"id\":\"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11\",\"kind\":\"badge\",\"title\":\"Badge baru: Pengulas\",\"body\":\"3 ulasan\",\"params\":{\"badge_code\":\"reviewer\",\"badge_icon\":\"pen\"},\"read\":false,\"read_at\":null,\"created_at\":\"2026-11-29T10:00:00+00:00\"}],\"links\":{\"first\":\"...\",\"last\":\"...\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":1},\"unread_count\":1}",
                             "name": ""
                         }
                     ]
@@ -961,7 +1030,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\"data\":{\"id\":\"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11\",\"kind\":\"badge\",\"title\":\"Badge baru: Pengulas\",\"body\":\"3 ulasan\",\"data\":{\"badge_code\":\"reviewer\",\"badge_icon\":\"pen\"},\"read\":true,\"read_at\":\"2026-11-29T10:05:00+00:00\",\"created_at\":\"2026-11-29T10:00:00+00:00\"}}",
+                            "body": "{\"data\":{\"id\":\"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11\",\"kind\":\"badge\",\"title\":\"Badge baru: Pengulas\",\"body\":\"3 ulasan\",\"params\":{\"badge_code\":\"reviewer\",\"badge_icon\":\"pen\"},\"read\":true,\"read_at\":\"2026-11-29T10:05:00+00:00\",\"created_at\":\"2026-11-29T10:00:00+00:00\"}}",
                             "name": ""
                         },
                         {
