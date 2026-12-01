@@ -74,3 +74,5 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - The admin log is written by observers, so it only sees changes made through Eloquent models (the panel). Raw SQL and cafes:import are not logged, on purpose.
 - Dashboard numbers are computed live on each load and refresh every 30 to 60 seconds. If the data grows large, cache them.
 - Move the other admin-panel times to Jakarta, as the new screens already are.
+- Admin: removing a check-in does not notify the user, and a review stays even if its only check-in was removed.
+- Admin: roles and passwords can only be changed in the database; admin accounts cannot be blocked or deleted from the panel.

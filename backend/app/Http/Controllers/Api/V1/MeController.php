@@ -7,10 +7,9 @@ use App\Http\Requests\Me\DeleteAccountRequest;
 use App\Http\Requests\Me\UpdatePasswordRequest;
 use App\Http\Requests\Me\UpdateProfileRequest;
 use App\Http\Resources\MeResource;
-use App\Services\Reviews\ReviewService;
+use App\Services\Users\AccountDeleter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 
 /**
  * @group Profile
@@ -79,28 +78,15 @@ class MeController extends Controller
     /**
      * Delete my account
      *
-     * Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated) and its notifications. Returns `204 No Content`.
+     * Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated), its notifications, check-ins, badges and push devices. Returns `204 No Content`.
      *
      * @bodyParam password string required The current password, as confirmation. Example: secret-pass-123
      *
      * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"password":["The password is incorrect."]}}
      */
-    public function destroy(DeleteAccountRequest $request, ReviewService $reviews): Response
+    public function destroy(DeleteAccountRequest $request, AccountDeleter $accounts): Response
     {
-        $user = $request->user();
-
-        DB::transaction(function () use ($user, $reviews) {
-            // Sanctum tokens have no foreign key, so remove them explicitly.
-            $user->tokens()->delete();
-
-            // Take the reviews out first, so each cafe's rating is recalculated without them.
-            $reviews->removeAllFor($user);
-
-            // Notifications point at the user without a foreign key, so remove them explicitly.
-            $user->notifications()->delete();
-
-            $user->delete();
-        });
+        $accounts->delete($request->user());
 
         return response()->noContent();
     }
