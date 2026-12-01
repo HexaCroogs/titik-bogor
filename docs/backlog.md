@@ -39,16 +39,13 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Follow-mode extras: rotate the map to the heading, and a "recenter" animation instead of a jump.
 - Diagnose and fix grey map tiles when zooming in (check OpenStreetMap's public server limits; switch `TILE_URL_TEMPLATE` to a keyed provider if needed).
 - Tune the check-in rules (100 m radius, 100 m accuracy cap) with real-device tests in Bogor; consider allowing `distance - accuracy <= radius` with a cap.
-- Decide how long exact check-in coordinates are kept (`check_ins.user_latitude` and `user_longitude`), for example null or round them after 90 days. The brief asks for minimal retention.
 - First-visit bonus or per-category points: open in the brief, not built.
 - Flag impossible travel (two check-ins too far apart in too little time) for admin review (post-MVP in the brief).
-- Nightly consistency check: `users.total_points` against the sum of `point_transactions`.
 - Success screen extras from the design: "Badge baru" card and "Peringkat kamu" card, and the "Lihat badge" button (arrive with Milestone 5).
 - Check-in history: infinite scroll instead of the "Muat lebih banyak" button.
 - Real-device tuning of the check-in rules (radius, accuracy cap, timeout of the GPS reading) in Bogor.
 - Monthly leaderboard ("Bulan ini") from the design: not in the brief, so only the all-time board exists.
 - Admin screens (Filament) to edit badges (names, thresholds, switching on and off).
-- Nightly check that `users.total_points` equals the sum of the points ledger.
 - Leaderboard decision to revisit: users who never reached 1 point and admins are hidden.
 - Reviews: decide whether a review should earn points (the brief leaves it open). Today a review earns none.
 - Rating sort: weight the average by the number of reviews (a Bayesian average) once there are enough reviews, so one 5-star review does not beat 40 reviews averaging 4.8.
@@ -61,7 +58,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Routing quota: the free key allows about 2,000 directions requests a day. It is now managed at account.heigit.org.
 - Notifications are created inside the request that causes them. When push arrives (Step 42), send the push from a queued job so the request does not wait for it.
 - Notification titles and texts are fixed Indonesian strings in `app/Notifications`. Move them to translation files if the app gets more than one language.
-- Old notifications are never deleted. Add a scheduled cleanup (for example, read ones older than 90 days).
 - Tell a user when they are overtaken on the leaderboard? Not in the brief; the inbox only reports rank improvements.
 - The bell count refreshes when the app returns to the foreground and after the user's own actions. When push arrives (Step 42), refresh it when a push is received too.
 - Notifications cannot be deleted or swiped away yet; the inbox only grows. Add that together with the server-side cleanup of old ones.
@@ -78,3 +74,5 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Admin: roles and passwords can only be changed in the database; admin accounts cannot be blocked or deleted from the panel.
 - Announcements: sent immediately to every active account (no draft, schedule or audience choice); tapping one only opens the inbox.
 - Reviews: the author is not told when an admin hides or deletes their review.
+- Retention (config/retention.php, run nightly by data:prune): read notifications are deleted 90 days after reading, push tokens unseen for 60 days are deleted, check-in coordinates older than 90 days are rounded to 2 decimals (about 1 km).
+- Notifications still cannot be deleted or swiped away by the user; only the nightly cleanup removes them
