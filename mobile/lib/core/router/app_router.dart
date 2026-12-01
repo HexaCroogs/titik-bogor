@@ -12,6 +12,7 @@ import '../../features/directions/presentation/directions_screen.dart';
 import '../../features/gamification/presentation/badges_screen.dart';
 import '../../features/gamification/presentation/leaderboard_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/presentation/onboarding_controller.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
@@ -101,6 +102,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           state,
           CheckInScreen(id: int.tryParse(state.pathParameters['id'] ?? '')),
         ),
+      ),
+      GoRoute(
+        path: '/notifications',
+        pageBuilder: (context, state) => slidePage(state, const NotificationsScreen()),
       ),
       // The main tabs, with the bottom navigation bar.
       StatefulShellRoute.indexedStack(

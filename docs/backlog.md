@@ -48,7 +48,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Real-device tuning of the check-in rules (radius, accuracy cap, timeout of the GPS reading) in Bogor.
 - Monthly leaderboard ("Bulan ini") from the design: not in the brief, so only the all-time board exists.
 - Admin screens (Filament) to edit badges (names, thresholds, switching on and off).
-- Tell users about new badges and rank changes with notifications (Milestone 7).
 - Nightly check that `users.total_points` equals the sum of the points ledger.
 - Leaderboard decision to revisit: users who never reached 1 point and admins are hidden.
 - Reviews: decide whether a review should earn points (the brief leaves it open). Today a review earns none.
@@ -64,3 +63,5 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Notification titles and texts are fixed Indonesian strings in `app/Notifications`. Move them to translation files if the app gets more than one language.
 - Old notifications are never deleted. Add a scheduled cleanup (for example, read ones older than 90 days).
 - Tell a user when they are overtaken on the leaderboard? Not in the brief; the inbox only reports rank improvements.
+- The bell count refreshes when the app returns to the foreground and after the user's own actions. When push arrives (Step 42), refresh it when a push is received too.
+- Notifications cannot be deleted or swiped away yet; the inbox only grows. Add that together with the server-side cleanup of old ones.

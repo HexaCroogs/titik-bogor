@@ -8,6 +8,7 @@ import '../data/check_in_models.dart';
 import '../data/check_in_repository.dart';
 import 'check_in_history.dart';
 import '../../gamification/data/gamification_repository.dart';
+import '../../notifications/presentation/notification_list_controller.dart';
 
 /// Why a check-in did not count.
 enum CheckInProblem {
@@ -125,6 +126,10 @@ class CheckInController extends Notifier<CheckInState> {
       ref.invalidate(checkInHistoryProvider);
       ref.invalidate(leaderboardProvider);
       ref.invalidate(badgesProvider);
+
+      // The check-in, the rank and any badge are in the inbox now.
+      ref.invalidate(unreadNotificationsProvider);
+      ref.invalidate(notificationListControllerProvider);
 
       try {
         await ref.read(authControllerProvider.notifier).refreshUser();
