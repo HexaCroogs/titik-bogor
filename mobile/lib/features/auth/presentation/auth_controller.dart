@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_error.dart';
 import '../../../core/storage/token_storage.dart';
+import '../../push/presentation/push_registration.dart';
 import '../data/app_user.dart';
 import '../data/auth_repository.dart';
 
@@ -52,6 +53,8 @@ class AuthController extends AsyncNotifier<AppUser?> {
   }
 
   Future<void> logout() async {
+    // Take this phone off the account while the token still works.
+    await ref.read(pushRegistrationProvider).unregister();
     await ref.read(authRepositoryProvider).logout();
     state = const AsyncData(null);
   }
@@ -64,6 +67,8 @@ class AuthController extends AsyncNotifier<AppUser?> {
   /// Ends the session locally without calling the server
   /// (used after the account was deleted).
   Future<void> clearSession() async {
+    // The server already removed this account's phones with the account.
+    await ref.read(pushRegistrationProvider).forget();
     await ref.read(tokenStorageProvider).clear();
     state = const AsyncData(null);
   }
