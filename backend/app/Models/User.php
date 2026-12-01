@@ -53,6 +53,11 @@ class User extends Authenticatable implements FilamentUser
         return $this->role === Role::Admin;
     }
 
+    public function checkIns(): HasMany
+    {
+        return $this->hasMany(CheckIn::class);
+    }
+
     public function userBadges(): HasMany
     {
         return $this->hasMany(UserBadge::class);
