@@ -4,6 +4,7 @@ namespace App\Services\Notifications;
 
 use App\Models\Badge;
 use App\Models\User;
+use App\Notifications\AnnouncementPosted;
 use App\Notifications\BadgeUnlocked;
 use App\Notifications\CheckInRecorded;
 use App\Notifications\RankImproved;
@@ -51,6 +52,12 @@ class NotificationService
     public function badgeUnlocked(User $user, Badge $badge): void
     {
         $this->send($user, new BadgeUnlocked($badge->code, $badge->name, $badge->description, $badge->icon));
+    }
+
+    /** An announcement from the admins. `$announcementId` is null for a test sent to one admin. */
+    public function announcement(User $user, ?int $announcementId, string $title, string $body): void
+    {
+        $this->send($user, new AnnouncementPosted($announcementId, $title, $body));
     }
 
     /** The smallest rank group the rank belongs to, or null when it is outside all of them. */

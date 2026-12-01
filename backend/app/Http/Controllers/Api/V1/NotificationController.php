@@ -20,7 +20,7 @@ class NotificationController extends Controller
     /**
      * Get my inbox
      *
-     * The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank` or `badge`; `params` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank).
+     * The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank`, `badge` or `announcement`; `params` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank, `announcement_id` for an announcement, which opens no screen).
      *
      * @queryParam page integer The page number. Example: 1
      * @queryParam per_page integer How many per page, from 1 to 50. Example: 20

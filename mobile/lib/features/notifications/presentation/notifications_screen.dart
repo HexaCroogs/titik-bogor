@@ -11,7 +11,7 @@ import '../../../core/widgets/rise_in.dart';
 import '../data/notification_models.dart';
 import 'notification_list_controller.dart';
 
-/// The inbox: check-ins, rank groups and badges, newest first.
+/// The inbox: check-ins, rank groups, badges and announcements, newest first.
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
@@ -171,6 +171,7 @@ String _icon(InboxItem item) {
   return switch (item.kind) {
     'check_in' => '\u2615',
     'rank' => '\u{1F4C8}',
+    'announcement' => '\u{1F4E2}',
     _ => item.badgeIcon ?? '\u{1F396}\u{FE0F}',
   };
 }
