@@ -95,6 +95,19 @@ class ReviewService
     }
 
     /**
+     * Hides a review from everybody, or shows it again, and updates the cafe's rating.
+     * Used by admins: a hidden review stays in the table but is never shown or counted.
+     */
+    public function setHidden(Review $review, bool $hidden): void
+    {
+        DB::transaction(function () use ($review, $hidden) {
+            $review->forceFill(['is_hidden' => $hidden])->save();
+
+            $this->refreshRating($review->cafe_id);
+        });
+    }
+
+    /**
      * Removes every review of a user for good, for when the account is deleted,
      * and fixes the rating of each cafe they had reviewed. Call it inside the
      * transaction that deletes the account.

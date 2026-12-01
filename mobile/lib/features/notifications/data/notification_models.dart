@@ -27,7 +27,7 @@ class InboxItem {
 
   final String id;
 
-  /// `check_in`, `rank` or `badge`.
+  /// `check_in`, `rank`, `badge` or `announcement`.
   final String kind;
   final String title;
   final String body;

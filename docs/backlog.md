@@ -76,3 +76,5 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Move the other admin-panel times to Jakarta, as the new screens already are.
 - Admin: removing a check-in does not notify the user, and a review stays even if its only check-in was removed.
 - Admin: roles and passwords can only be changed in the database; admin accounts cannot be blocked or deleted from the panel.
+- Announcements: sent immediately to every active account (no draft, schedule or audience choice); tapping one only opens the inbox.
+- Reviews: the author is not told when an admin hides or deletes their review.
