@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\MeCheckInController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\ReviewController;
+use App\Http\Middleware\TrackLastSeen;
 use Illuminate\Support\Facades\Route;
 
 // Public health check. Must never expose sensitive data.
@@ -27,7 +28,7 @@ Route::prefix('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 });
 
-Route::middleware(['auth:sanctum', 'active'])->group(function () {
+Route::middleware(['auth:sanctum', 'active', TrackLastSeen::class])->group(function () {
     Route::prefix('me')->group(function () {
         Route::get('/', [MeController::class, 'show']);
         Route::match(['put', 'patch'], '/', [MeController::class, 'update']);
