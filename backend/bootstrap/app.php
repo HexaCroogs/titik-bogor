@@ -2,6 +2,7 @@
 
 use App\Exceptions\ApiExceptionHandler;
 use App\Http\Middleware\EnsureAccountIsActive;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->throttleApi();
+        // Safe browser headers on every answer: the API, the admin panel and the docs.
+        $middleware->append(SecurityHeaders::class);
         $middleware->alias(['active' => EnsureAccountIsActive::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -138,7 +138,7 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: 'Delete my account'
-      description: 'Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated) and its notifications. Returns `204 No Content`.'
+      description: 'Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated), its notifications, check-ins, badges and push devices. Returns `204 No Content`.'
       authenticated: true
       deprecated: false
     headers:

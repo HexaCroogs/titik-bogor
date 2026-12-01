@@ -106,7 +106,7 @@ endpoints:
         name: platform
         description: ''
         required: false
-        example: ios
+        example: android
         type: string
         enumValues:
           - android
@@ -116,7 +116,7 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       token: fcm-registration-token-of-this-phone
-      platform: ios
+      platform: android
     fileParameters: []
     responses: []
     responseFields: []

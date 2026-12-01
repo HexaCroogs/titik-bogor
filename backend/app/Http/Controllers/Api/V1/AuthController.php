@@ -19,6 +19,12 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     /**
+     * A real hash of nothing in particular. Checked when the email is unknown, so the answer
+     * takes as long as for a wrong password and the timing does not say which emails exist.
+     */
+    private const UNKNOWN_USER_HASH = '$2y$12$PymUga2BeIXt0j5kNJuVC.qb5wzkpFJc3POZqH3V/JjoG0S7oCbxW';
+
+    /**
      * Register
      *
      * Creates an account and signs the user in. Usernames and emails are stored in lowercase.
@@ -62,8 +68,10 @@ class AuthController extends Controller
     {
         $user = User::where('email', $request->validated('email'))->first();
 
-        // Same error for "unknown email" and "wrong password" on purpose.
-        if (! $user || ! Hash::check($request->validated('password'), $user->password)) {
+        // Same error, and the same time, for "unknown email" and "wrong password" on purpose.
+        $passwordMatches = Hash::check($request->validated('password'), $user->password ?? self::UNKNOWN_USER_HASH);
+
+        if (! $user || ! $passwordMatches) {
             throw new ApiException('The email or password is incorrect.', 'INVALID_CREDENTIALS', 401);
         }
 

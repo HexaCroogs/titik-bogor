@@ -20,10 +20,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', HealthController::class);
 
 Route::prefix('auth')->group(function () {
-    Route::middleware('throttle:auth')->group(function () {
-        Route::post('/register', [AuthController::class, 'register']);
-        Route::post('/login', [AuthController::class, 'login']);
-    });
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:auth');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 });
@@ -32,7 +30,8 @@ Route::middleware(['auth:sanctum', 'active', TrackLastSeen::class])->group(funct
     Route::prefix('me')->group(function () {
         Route::get('/', [MeController::class, 'show']);
         Route::match(['put', 'patch'], '/', [MeController::class, 'update']);
-        Route::delete('/', [MeController::class, 'destroy']);
+        // Strict limit: this endpoint checks the current password too.
+        Route::delete('/', [MeController::class, 'destroy'])->middleware('throttle:auth');
 
         // Strict limit: this endpoint checks the current password.
         Route::put('/password', [MeController::class, 'updatePassword'])->middleware('throttle:auth');
