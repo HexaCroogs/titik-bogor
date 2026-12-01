@@ -33,5 +33,6 @@
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
         <env name="CHECKIN_RADIUS_M" value="100"/>
+        <env name="PUSH_ENABLED" value="false"/>
     </php>
 </phpunit>

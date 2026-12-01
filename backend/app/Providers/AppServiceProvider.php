@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Cafe;
 use App\Models\User;
+use App\Observers\CafeObserver;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -18,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // What admins do to cafes in the admin panel is written to the admin log.
+        Cafe::observe(CafeObserver::class);
+
         // Admin-only actions: put `can:admin` on the route.
         Gate::define('admin', fn (User $user) => $user->isAdmin());
 

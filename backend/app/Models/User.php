@@ -43,6 +43,7 @@ class User extends Authenticatable implements FilamentUser
             'total_points' => 'integer',
             'total_checkins' => 'integer',
             'points_reached_at' => 'datetime',
+            'last_seen_at' => 'datetime',
             'is_active' => 'boolean',
         ];
     }

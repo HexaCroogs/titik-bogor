@@ -65,3 +65,12 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Tell a user when they are overtaken on the leaderboard? Not in the brief; the inbox only reports rank improvements.
 - The bell count refreshes when the app returns to the foreground and after the user's own actions. When push arrives (Step 42), refresh it when a push is received too.
 - Notifications cannot be deleted or swiped away yet; the inbox only grows. Add that together with the server-side cleanup of old ones.
+- Pushes show in the system tray only while the app is closed or in the background. While it's open, the bell updates silently, so a check-in doesn't get a second popup on top of the badge toast.
+- The notification permission is asked right after sign-in. A friendlier moment (after the first check-in) is not done yet.
+- iOS push needs an Apple developer account and an APNs key in Firebase. Not done, Android only.
+- google-services.json is not in git. A fresh clone must copy it in before flutter run.
+- Pushes use Android's default channel. A custom channel with higher importance (pop-up banners) needs native code.
+- "Online now" means the app asked the server for something in the last 5 minutes. A user reading a screen without a request shows as offline after that. Add a heartbeat only if real use shows it matters.
+- The admin log is written by observers, so it only sees changes made through Eloquent models (the panel). Raw SQL and cafes:import are not logged, on purpose.
+- Dashboard numbers are computed live on each load and refresh every 30 to 60 seconds. If the data grows large, cache them.
+- Move the other admin-panel times to Jakarta, as the new screens already are.
