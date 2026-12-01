@@ -1,27 +1,39 @@
-name: Notifications
+name: Reviews
 description: ''
 endpoints:
   -
     custom: []
     httpMethods:
       - GET
-    uri: api/v1/notifications
+    uri: 'api/v1/cafes/{id}/reviews'
     metadata:
       custom: []
-      groupName: Notifications
+      groupName: Reviews
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Get my inbox'
-      description: "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank` or `badge`; `data` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank)."
+      title: "List a cafe's reviews"
+      description: "Newest first, 20 per page by default. Hidden and deleted reviews are left out. Only the username of the author is shown. `is_mine` marks the signed-in user's own review. Unknown and switched-off cafes answer `404`."
       authenticated: true
       deprecated: false
     headers:
       Authorization: 'Bearer {YOUR_AUTH_KEY}'
       Content-Type: application/json
       Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The cafe id.'
+        required: true
+        example: 12
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 12
     queryParameters:
       page:
         custom: []
@@ -37,7 +49,7 @@ endpoints:
       per_page:
         custom: []
         name: per_page
-        description: 'How many per page, from 1 to 50.'
+        description: 'How many reviews per page, from 1 to 50.'
         required: false
         example: 20
         type: integer
@@ -79,48 +91,13 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":[{"id":"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11","kind":"badge","title":"Badge baru: Pengulas","body":"3 ulasan","data":{"badge_code":"reviewer","badge_icon":"pen"},"read":false,"read_at":null,"created_at":"2026-11-29T10:00:00+00:00"}],"links":{"first":"...","last":"...","prev":null,"next":null},"meta":{"current_page":1,"last_page":1,"per_page":20,"total":1},"unread_count":1}'
+        content: '{"data":[{"id":7,"cafe_id":12,"rating":5,"comment":"Enak dan nyaman untuk kerja","user":{"username":"fauzan_ngopi"},"is_mine":false,"created_at":"2026-11-10T03:00:00+00:00","updated_at":"2026-11-10T03:00:00+00:00"}],"links":{"first":"...","last":"...","prev":null,"next":null},"meta":{"current_page":1,"last_page":1,"per_page":20,"total":1}}'
         headers: []
         description: ''
-    responseFields: []
-    auth:
-      - headers
-      - Authorization
-      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
-    controller: null
-    method: null
-    route: null
-  -
-    custom: []
-    httpMethods:
-      - GET
-    uri: api/v1/notifications/unread-count
-    metadata:
-      custom: []
-      groupName: Notifications
-      groupDescription: ''
-      subgroup: ''
-      subgroupDescription: ''
-      title: 'Count my unread notifications'
-      description: 'A light call for the dot on the bell, so the app does not have to load the inbox.'
-      authenticated: true
-      deprecated: false
-    headers:
-      Authorization: 'Bearer {YOUR_AUTH_KEY}'
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters: []
-    cleanBodyParameters: []
-    fileParameters: []
-    responses:
       -
         custom: []
-        status: 200
-        content: '{"data":{"count":3}}'
+        status: 404
+        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
         headers: []
         description: ''
     responseFields: []
@@ -135,50 +112,15 @@ endpoints:
     custom: []
     httpMethods:
       - POST
-    uri: api/v1/notifications/read-all
+    uri: 'api/v1/cafes/{id}/reviews'
     metadata:
       custom: []
-      groupName: Notifications
+      groupName: Reviews
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Mark all notifications as read'
-      description: 'Returns `204 No Content`.'
-      authenticated: true
-      deprecated: false
-    headers:
-      Authorization: 'Bearer {YOUR_AUTH_KEY}'
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters: []
-    cleanBodyParameters: []
-    fileParameters: []
-    responses: []
-    responseFields: []
-    auth:
-      - headers
-      - Authorization
-      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
-    controller: null
-    method: null
-    route: null
-  -
-    custom: []
-    httpMethods:
-      - POST
-    uri: 'api/v1/notifications/{id}/read'
-    metadata:
-      custom: []
-      groupName: Notifications
-      groupDescription: ''
-      subgroup: ''
-      subgroupDescription: ''
-      title: 'Mark one notification as read'
-      description: "Reading a notification that is already read changes nothing. Someone else's notification, or one that does not exist, answers `404`."
+      title: 'Write a review'
+      description: "Only people who have checked in at the cafe can review it, and only once: to change a review, edit it. The rating is a whole number from 1 to 5. The text is optional, up to 500 characters. The answer holds the cafe's new rating, so the app can update itself, and lists any badges this review unlocked."
       authenticated: true
       deprecated: false
     headers:
@@ -189,16 +131,224 @@ endpoints:
       id:
         custom: []
         name: id
-        description: 'The notification id.'
+        description: 'The cafe id.'
         required: true
-        example: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
-        type: string
+        example: 12
+        type: integer
         enumValues: []
         exampleWasSpecified: true
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
+      id: 12
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      rating:
+        custom: []
+        name: rating
+        description: 'From 1 to 5.'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      comment:
+        custom: []
+        name: comment
+        description: 'Up to 500 characters. Optional.'
+        required: false
+        example: 'Enak dan nyaman untuk kerja'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      rating: 5
+      comment: 'Enak dan nyaman untuk kerja'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: '{"data":{"id":7,"cafe_id":12,"rating":5,"comment":"Enak dan nyaman untuk kerja","user":{"username":"fauzan_ngopi"},"is_mine":true,"created_at":"2026-11-10T03:00:00+00:00","updated_at":"2026-11-10T03:00:00+00:00","cafe":{"id":12,"rating_avg":4.5,"rating_count":2},"new_badges":[{"id":11,"code":"reviewer","name":"Pengulas","description":"3 ulasan","icon":"pen"}]}}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: '{"message":"Check in at this place before you review it.","code":"REVIEW_REQUIRES_CHECK_IN"}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 404
+        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 409
+        content: '{"message":"You already reviewed this place. Edit your review instead.","code":"REVIEW_ALREADY_EXISTS","details":{"review_id":7}}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 422
+        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"rating":["The rating field must be between 1 and 5."]}}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 429
+        content: '{"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/v1/reviews/{id}'
+    metadata:
+      custom: []
+      groupName: Reviews
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Edit my review'
+      description: "Replaces the rating and the text of the signed-in user's own review. Someone else's review answers `403`."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The review id.'
+        required: true
+        example: 7
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 7
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      rating:
+        custom: []
+        name: rating
+        description: 'From 1 to 5.'
+        required: true
+        example: 4
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      comment:
+        custom: []
+        name: comment
+        description: 'Up to 500 characters. Leave it out or send null to remove the text.'
+        required: false
+        example: 'Masih enak, tapi agak ramai'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      rating: 4
+      comment: 'Masih enak, tapi agak ramai'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":{"id":7,"cafe_id":12,"rating":4,"comment":"Masih enak, tapi agak ramai","user":{"username":"fauzan_ngopi"},"is_mine":true,"created_at":"2026-11-10T03:00:00+00:00","updated_at":"2026-11-12T08:30:00+00:00","cafe":{"id":12,"rating_avg":4,"rating_count":2},"new_badges":[]}}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: '{"message":"This action is unauthorized.","code":"FORBIDDEN"}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 404
+        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 422
+        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"rating":["The rating field is required."]}}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 429
+        content: '{"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/reviews/{id}'
+    metadata:
+      custom: []
+      groupName: Reviews
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete a review'
+      description: "The author can delete their own review, and an admin can delete any. The cafe's rating is recalculated. After deleting, the author can write a new review. Returns `204 No Content`."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The review id.'
+        required: true
+        example: 7
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 7
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -207,14 +357,20 @@ endpoints:
     responses:
       -
         custom: []
-        status: 200
-        content: '{"data":{"id":"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11","kind":"badge","title":"Badge baru: Pengulas","body":"3 ulasan","data":{"badge_code":"reviewer","badge_icon":"pen"},"read":true,"read_at":"2026-11-29T10:05:00+00:00","created_at":"2026-11-29T10:00:00+00:00"}}'
+        status: 403
+        content: '{"message":"This action is unauthorized.","code":"FORBIDDEN"}'
         headers: []
         description: ''
       -
         custom: []
         status: 404
         content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 429
+        content: '{"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}'
         headers: []
         description: ''
     responseFields: []

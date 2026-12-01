@@ -1,19 +1,19 @@
-name: Badges
+name: Leaderboard
 description: ''
 endpoints:
   -
     custom: []
     httpMethods:
       - GET
-    uri: api/v1/badges
+    uri: api/v1/leaderboard
     metadata:
       custom: []
-      groupName: Badges
+      groupName: Leaderboard
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'My badges'
-      description: 'Every active badge with the signed-in user''s status: whether it is earned (and when), and the progress towards it. `progress` is null for badges without a counter, like "Top 10".'
+      title: Leaderboard
+      description: "The top players of all time, best first (50 by default), shown by username only. `meta.me` is the signed-in user's own position even when they are outside the top list, and is null if they are not ranked (no points yet, or an admin). Ties go to whoever reached the score first, then to whoever has more check-ins."
       authenticated: true
       deprecated: false
     headers:
@@ -31,7 +31,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":[{"id":1,"code":"first_checkin","name":"Check-in Pertama","description":"1 check-in","icon":"☕","earned":true,"earned_at":"2026-11-10T03:00:00+00:00","progress":{"current":1,"target":1}},{"id":2,"code":"coffee_lover","name":"Penikmat Kopi","description":"5 check-in","icon":"🔥","earned":false,"earned_at":null,"progress":{"current":3,"target":5}},{"id":6,"code":"top_10","name":"Top 10","description":"Masuk 10 besar","icon":"👑","earned":false,"earned_at":null,"progress":null}],"meta":{"earned":1,"total":3}}'
+        content: '{"data":[{"rank":1,"user":{"id":3,"username":"fauzan_ngopi"},"total_points":120,"total_checkins":12,"is_me":false}],"meta":{"me":{"rank":57,"total_points":20,"total_checkins":2},"total":240,"size":50}}'
         headers: []
         description: ''
     responseFields: []

@@ -130,6 +130,19 @@
                             </li>
                                                                         </ul>
                             </ul>
+                    <ul id="tocify-header-devices" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="devices">
+                    <a href="#devices">Devices</a>
+                </li>
+                                    <ul id="tocify-subheader-devices" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="devices-POSTapi-v1-me-devices">
+                                <a href="#devices-POSTapi-v1-me-devices">Register this phone for push notifications</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="devices-DELETEapi-v1-me-devices">
+                                <a href="#devices-DELETEapi-v1-me-devices">Stop push notifications on this phone</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
                     <ul id="tocify-header-health" class="tocify-header">
                 <li class="tocify-item level-1" data-unique="health">
                     <a href="#health">Health</a>
@@ -216,7 +229,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 29, 2026</li>
+        <li>Last updated: December 1, 2026</li>
     </ul>
 </div>
 
@@ -2485,7 +2498,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"lat\": -89,
     \"lng\": -179,
-    \"mode\": \"walking\"
+    \"mode\": \"driving\"
 }"
 </code></pre></div>
 
@@ -2512,7 +2525,7 @@ const headers = {
 let body = {
     "lat": -89,
     "lng": -179,
-    "mode": "walking"
+    "mode": "driving"
 };
 
 fetch(url, {
@@ -2759,10 +2772,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="mode"                data-endpoint="GETapi-v1-cafes--id--route"
-               value="walking"
+               value="driving"
                data-component="body">
     <br>
-<p>Example: <code>walking</code></p>
+<p>Example: <code>driving</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>walking</code></li> <li><code>driving</code></li></ul>
         </div>
@@ -3300,6 +3313,349 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
+                <h1 id="devices">Devices</h1>
+
+    
+
+                                <h2 id="devices-POSTapi-v1-me-devices">Register this phone for push notifications</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Call it after sign-in and whenever Firebase gives the phone a new token. Sending a token that is already known updates it, and a token that belonged to another user moves to the signed-in user (the phone changed hands). Returns <code>204 No Content</code>.</p>
+
+<span id="example-requests-POSTapi-v1-me-devices">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost:8000/api/v1/me/devices" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"token\": \"fcm-registration-token-of-this-phone\",
+    \"platform\": \"android\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/me/devices"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "token": "fcm-registration-token-of-this-phone",
+    "platform": "android"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-v1-me-devices">
+            <blockquote>
+            <p>Example response (422):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
+    &quot;errors&quot;: {
+        &quot;token&quot;: [
+            &quot;The token field is required.&quot;
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-v1-me-devices" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-me-devices"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-me-devices"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-me-devices" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-me-devices">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-v1-me-devices" data-method="POST"
+      data-path="api/v1/me/devices"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-me-devices', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-me-devices"
+                    onclick="tryItOut('POSTapi-v1-me-devices');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-me-devices"
+                    onclick="cancelTryOut('POSTapi-v1-me-devices');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-me-devices"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/me/devices</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v1-me-devices"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-v1-me-devices"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-v1-me-devices"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>token</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="token"                data-endpoint="POSTapi-v1-me-devices"
+               value="fcm-registration-token-of-this-phone"
+               data-component="body">
+    <br>
+<p>The Firebase registration token of the phone, 20 to 512 characters. Example: <code>fcm-registration-token-of-this-phone</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="POSTapi-v1-me-devices"
+               value="android"
+               data-component="body">
+    <br>
+<p><code>android</code> (the default) or <code>ios</code>. Example: <code>android</code></p>
+        </div>
+        </form>
+
+                    <h2 id="devices-DELETEapi-v1-me-devices">Stop push notifications on this phone</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Call it when the user signs out. Only the signed-in user's own tokens are removed; any other token is ignored. Returns <code>204 No Content</code>.</p>
+
+<span id="example-requests-DELETEapi-v1-me-devices">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://localhost:8000/api/v1/me/devices" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"token\": \"fcm-registration-token-of-this-phone\",
+    \"platform\": \"ios\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/me/devices"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "token": "fcm-registration-token-of-this-phone",
+    "platform": "ios"
+};
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-v1-me-devices">
+</span>
+<span id="execution-results-DELETEapi-v1-me-devices" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-v1-me-devices"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-v1-me-devices"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-v1-me-devices" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-v1-me-devices">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-v1-me-devices" data-method="DELETE"
+      data-path="api/v1/me/devices"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-v1-me-devices', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-v1-me-devices"
+                    onclick="tryItOut('DELETEapi-v1-me-devices');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-v1-me-devices"
+                    onclick="cancelTryOut('DELETEapi-v1-me-devices');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-v1-me-devices"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/v1/me/devices</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-v1-me-devices"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-v1-me-devices"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-v1-me-devices"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>token</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="token"                data-endpoint="DELETEapi-v1-me-devices"
+               value="fcm-registration-token-of-this-phone"
+               data-component="body">
+    <br>
+<p>The Firebase registration token of the phone. Example: <code>fcm-registration-token-of-this-phone</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="DELETEapi-v1-me-devices"
+               value="ios"
+               data-component="body">
+    <br>
+<p>Example: <code>ios</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>android</code></li> <li><code>ios</code></li></ul>
+        </div>
+        </form>
+
                 <h1 id="health">Health</h1>
 
     
@@ -3595,7 +3951,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>The signed-in user's notifications, newest first, 20 per page by default. <code>unread_count</code> is the number of unread notifications in the whole inbox, not only on this page. <code>kind</code> is <code>check_in</code>, <code>rank</code> or <code>badge</code>; <code>data</code> holds what the app needs to open the right screen (<code>cafe_id</code> for a check-in, <code>badge_code</code> for a badge, <code>rank</code> for a rank).</p>
+<p>The signed-in user's notifications, newest first, 20 per page by default. <code>unread_count</code> is the number of unread notifications in the whole inbox, not only on this page. <code>kind</code> is <code>check_in</code>, <code>rank</code> or <code>badge</code>; <code>params</code> holds what the app needs to open the right screen (<code>cafe_id</code> for a check-in, <code>badge_code</code> for a badge, <code>rank</code> for a rank).</p>
 
 <span id="example-requests-GETapi-v1-notifications">
 <blockquote>Example request:</blockquote>
@@ -3658,7 +4014,7 @@ fetch(url, {
             &quot;kind&quot;: &quot;badge&quot;,
             &quot;title&quot;: &quot;Badge baru: Pengulas&quot;,
             &quot;body&quot;: &quot;3 ulasan&quot;,
-            &quot;data&quot;: {
+            &quot;params&quot;: {
                 &quot;badge_code&quot;: &quot;reviewer&quot;,
                 &quot;badge_icon&quot;: &quot;pen&quot;
             },
@@ -4132,7 +4488,7 @@ fetch(url, {
         &quot;kind&quot;: &quot;badge&quot;,
         &quot;title&quot;: &quot;Badge baru: Pengulas&quot;,
         &quot;body&quot;: &quot;3 ulasan&quot;,
-        &quot;data&quot;: {
+        &quot;params&quot;: {
             &quot;badge_code&quot;: &quot;reviewer&quot;,
             &quot;badge_icon&quot;: &quot;pen&quot;
         },

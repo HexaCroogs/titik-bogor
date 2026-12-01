@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\CafeController;
 use App\Http\Controllers\Api\V1\CafeRouteController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CheckInController;
+use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\LeaderboardController;
 use App\Http\Controllers\Api\V1\MeCheckInController;
@@ -36,6 +37,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::put('/password', [MeController::class, 'updatePassword'])->middleware('throttle:auth');
 
         Route::get('/check-ins', [MeCheckInController::class, 'index']);
+        Route::post('/devices', [DeviceController::class, 'store']);
+        Route::delete('/devices', [DeviceController::class, 'destroy']);
     });
 
     Route::get('/categories', [CategoryController::class, 'index']);
