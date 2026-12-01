@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../features/notifications/presentation/notification_bell.dart';
 import '../l10n/app_strings.dart';
 import '../theme/app_colors.dart';
 import 'app_avatar.dart';
 import 'app_logo.dart';
 
-/// The design's main header: logo on the left, avatar button on the right.
+/// The design's main header: logo on the left, then the notification bell and
+/// the avatar button on the right.
 class MainHeader extends StatelessWidget implements PreferredSizeWidget {
   const MainHeader({super.key, required this.initials, required this.onProfile});
 
@@ -30,9 +32,11 @@ class MainHeader extends StatelessWidget implements PreferredSizeWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
+                spacing: 12,
                 children: [
                   const AppLogo(),
                   const Spacer(),
+                  const NotificationBell(),
                   InkWell(
                     key: const Key('go-profile'),
                     customBorder: const CircleBorder(),

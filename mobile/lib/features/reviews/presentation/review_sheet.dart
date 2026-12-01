@@ -12,6 +12,7 @@ import '../../cafes/presentation/cafe_list_controller.dart';
 import '../../cafes/presentation/cafe_map_providers.dart';
 import '../../gamification/data/gamification_repository.dart';
 import '../../gamification/presentation/badge_toast.dart';
+import '../../notifications/presentation/notification_list_controller.dart';
 import '../data/review_models.dart';
 import '../data/review_repository.dart';
 import 'review_list_controller.dart';
@@ -111,6 +112,10 @@ class _ReviewSheetState extends ConsumerState<ReviewSheet> {
     if (!badgesChanged) return;
 
     ref.invalidate(badgesProvider);
+
+    // The new badge is in the inbox.
+    ref.invalidate(unreadNotificationsProvider);
+    ref.invalidate(notificationListControllerProvider);
 
     try {
       await ref.read(authControllerProvider.notifier).refreshUser();

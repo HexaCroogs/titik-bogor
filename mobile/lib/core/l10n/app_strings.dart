@@ -107,6 +107,17 @@ abstract final class AppStrings {
   static const website = 'Situs web';
   static const cannotOpen = 'Tidak bisa membuka aplikasi untuk ini.';
 
+  // Notifications
+  static const notificationsTitle = 'Notifikasi';
+  static String notificationsUnread(int count) => '$count notifikasi belum dibaca';
+  static String unreadCount(int count) => '$count belum dibaca';
+  static const allRead = 'Semua sudah dibaca';
+  static const markAllRead = 'Tandai semua dibaca';
+  static const notificationsEmptyTitle = 'Belum ada notifikasi';
+  static const notificationsEmptyBody =
+      'Check-in, naik peringkat, dan badge baru akan muncul di sini.';
+  static const notificationsLoadError = 'Gagal memuat notifikasi.';
+
   // Rating filter
   static const minRating = 'Rating minimal';
   static String ratingAtLeast(double rating) {
