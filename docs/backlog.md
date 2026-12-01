@@ -20,9 +20,13 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 
 - Switch map tiles from OpenStreetMap's public servers to a tile provider with a key (`TILE_URL_TEMPLATE`), and add its credit (`TILE_ATTRIBUTION`).
 - Check the routing provider's free quota against real usage (OpenRouteService: about 2,000 directions requests a day, shared by all users). Switch provider or self-host if needed; the backend hides the provider from the app.
-- Review the public API documentation (`backend/public/docs`) before exposing it.
 - A page with credits (OpenStreetMap contributors, routing provider).
 - Check `android:allowBackup`, the INTERNET permission and other release settings.
+- Deployment (Step 52): set TRUSTED_PROXIES behind a reverse proxy, or every rate limit sees only the proxy's address. Run `php artisan security:check` on the server; it must pass.
+- API docs (public/docs) are public on purpose; regenerate them with `php artisan scribe:generate` after changing endpoints.
+- Registering tells whether an email or username is already taken (422). Accepted for now.
+- Not done: Larastan/PHPStan in CI (the brief suggests it) and 2FA for admins (post-MVP in the brief).
+- Merge the weekly Dependabot PRs; the Security workflow runs `composer audit` every Monday.
 
 ## Smaller items
 

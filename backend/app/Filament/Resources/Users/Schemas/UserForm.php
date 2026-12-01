@@ -51,10 +51,12 @@ class UserForm
                         ->dehydrated(false),
                     TextInput::make('total_points')
                         ->label('Points')
+                        ->formatStateUsing(fn (mixed $state): string => number_format((int) $state))
                         ->disabled()
                         ->dehydrated(false),
                     TextInput::make('total_checkins')
                         ->label('Check-ins')
+                        ->formatStateUsing(fn (mixed $state): string => number_format((int) $state))
                         ->disabled()
                         ->dehydrated(false),
                     TextInput::make('last_seen_at')

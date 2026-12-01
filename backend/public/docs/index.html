@@ -254,7 +254,7 @@
         <h1 id="authenticating-requests">Authenticating requests</h1>
 <p>To authenticate requests, include an <strong><code>Authorization</code></strong> header with the value <strong><code>"Bearer {YOUR_AUTH_KEY}"</code></strong>.</p>
 <p>All authenticated endpoints are marked with a <code>requires authentication</code> badge in the documentation below.</p>
-<p>You can retrieve your token by visiting your dashboard and clicking <b>Generate API token</b>.</p>
+<p>Get a token with <b>Log in</b> (or <b>Register</b>) in the Authentication group, then send it as <code>Authorization: Bearer &lt;token&gt;</code>.</p>
 
         <h1 id="authentication">Authentication</h1>
 
@@ -1208,7 +1208,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"lat\": -90,
     \"lng\": -179,
     \"max_distance_m\": 17,
-    \"sort\": \"name\",
+    \"sort\": \"rating\",
     \"per_page\": 1
 }"
 </code></pre></div>
@@ -1246,7 +1246,7 @@ let body = {
     "lat": -90,
     "lng": -179,
     "max_distance_m": 17,
-    "sort": "name",
+    "sort": "rating",
     "per_page": 1
 };
 
@@ -1584,10 +1584,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="sort"                data-endpoint="GETapi-v1-cafes"
-               value="name"
+               value="rating"
                data-component="body">
     <br>
-<p>Example: <code>name</code></p>
+<p>Example: <code>rating</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>distance</code></li> <li><code>rating</code></li> <li><code>name</code></li></ul>
         </div>
@@ -2498,7 +2498,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"lat\": -89,
     \"lng\": -179,
-    \"mode\": \"driving\"
+    \"mode\": \"walking\"
 }"
 </code></pre></div>
 
@@ -2525,7 +2525,7 @@ const headers = {
 let body = {
     "lat": -89,
     "lng": -179,
-    "mode": "driving"
+    "mode": "walking"
 };
 
 fetch(url, {
@@ -2772,10 +2772,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="mode"                data-endpoint="GETapi-v1-cafes--id--route"
-               value="driving"
+               value="walking"
                data-component="body">
     <br>
-<p>Example: <code>driving</code></p>
+<p>Example: <code>walking</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>walking</code></li> <li><code>driving</code></li></ul>
         </div>
@@ -3513,7 +3513,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"token\": \"fcm-registration-token-of-this-phone\",
-    \"platform\": \"ios\"
+    \"platform\": \"android\"
 }"
 </code></pre></div>
 
@@ -3531,7 +3531,7 @@ const headers = {
 
 let body = {
     "token": "fcm-registration-token-of-this-phone",
-    "platform": "ios"
+    "platform": "android"
 };
 
 fetch(url, {
@@ -3647,10 +3647,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="platform"                data-endpoint="DELETEapi-v1-me-devices"
-               value="ios"
+               value="android"
                data-component="body">
     <br>
-<p>Example: <code>ios</code></p>
+<p>Example: <code>android</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>android</code></li> <li><code>ios</code></li></ul>
         </div>
@@ -3951,7 +3951,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>The signed-in user's notifications, newest first, 20 per page by default. <code>unread_count</code> is the number of unread notifications in the whole inbox, not only on this page. <code>kind</code> is <code>check_in</code>, <code>rank</code> or <code>badge</code>; <code>params</code> holds what the app needs to open the right screen (<code>cafe_id</code> for a check-in, <code>badge_code</code> for a badge, <code>rank</code> for a rank).</p>
+<p>The signed-in user's notifications, newest first, 20 per page by default. <code>unread_count</code> is the number of unread notifications in the whole inbox, not only on this page. <code>kind</code> is <code>check_in</code>, <code>rank</code>, <code>badge</code> or <code>announcement</code>; <code>params</code> holds what the app needs to open the right screen (<code>cafe_id</code> for a check-in, <code>badge_code</code> for a badge, <code>rank</code> for a rank, <code>announcement_id</code> for an announcement, which opens no screen).</p>
 
 <span id="example-requests-GETapi-v1-notifications">
 <blockquote>Example request:</blockquote>
@@ -4979,7 +4979,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated) and its notifications. Returns <code>204 No Content</code>.</p>
+<p>Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated), its notifications, check-ins, badges and push devices. Returns <code>204 No Content</code>.</p>
 
 <span id="example-requests-DELETEapi-v1-me">
 <blockquote>Example request:</blockquote>

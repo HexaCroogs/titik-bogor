@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "42b86b49-2b08-4434-a02d-47dbccf1a30c",
+        "_postman_id": "12733ff9-8449-42f2-876b-4f7833aa3bfe",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -310,7 +310,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"name\",\"per_page\":1}"
+                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"rating\",\"per_page\":1}"
                         },
                         "description": "Active cafes only, paginated. Search, filters and sorting can be combined. When `lat` and `lng` are sent, every cafe includes `distance_m` (meters, calculated by PostGIS)."
                     },
@@ -584,7 +584,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"driving\"}"
+                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"walking\"}"
                         },
                         "description": "The route from a point (usually the user's position) to an active cafe, calculated by OpenRouteService and cached briefly. `points` are `[latitude, longitude]` pairs, in order from start to finish; `bbox` is `[west, south, east, north]`. Walking is refused beyond 10 km (straight line)."
                     },
@@ -799,7 +799,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"token\":\"fcm-registration-token-of-this-phone\",\"platform\":\"ios\"}"
+                            "raw": "{\"token\":\"fcm-registration-token-of-this-phone\",\"platform\":\"android\"}"
                         },
                         "description": "Call it when the user signs out. Only the signed-in user's own tokens are removed; any other token is ignored. Returns `204 No Content`."
                     },
@@ -927,7 +927,7 @@
                             "mode": "raw",
                             "raw": "{\"page\":16,\"per_page\":2}"
                         },
-                        "description": "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank` or `badge`; `params` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank)."
+                        "description": "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank`, `badge` or `announcement`; `params` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank, `announcement_id` for an announcement, which opens no screen)."
                     },
                     "response": [
                         {
@@ -1156,7 +1156,7 @@
                             "mode": "raw",
                             "raw": "{\"password\":\"secret-pass-123\"}"
                         },
-                        "description": "Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated) and its notifications. Returns `204 No Content`."
+                        "description": "Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated), its notifications, check-ins, badges and push devices. Returns `204 No Content`."
                     },
                     "response": [
                         {

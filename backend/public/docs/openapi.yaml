@@ -42,7 +42,7 @@ components:
     default:
       type: http
       scheme: bearer
-      description: 'You can retrieve your token by visiting your dashboard and clicking <b>Generate API token</b>.'
+      description: 'Get a token with <b>Log in</b> (or <b>Register</b>) in the Authentication group, then send it as <code>Authorization: Bearer &lt;token&gt;</code>.'
 security:
   -
     default: []
@@ -832,7 +832,7 @@ paths:
                 sort:
                   type: string
                   description: ''
-                  example: name
+                  example: rating
                   enum:
                     - distance
                     - rating
@@ -1566,7 +1566,7 @@ paths:
                 mode:
                   type: string
                   description: ''
-                  example: driving
+                  example: walking
                   enum:
                     - walking
                     - driving
@@ -2065,7 +2065,7 @@ paths:
                 platform:
                   type: string
                   description: ''
-                  example: ios
+                  example: android
                   enum:
                     - android
                     - ios
@@ -2191,7 +2191,7 @@ paths:
     get:
       summary: 'Get my inbox'
       operationId: getMyInbox
-      description: "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank` or `badge`; `params` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank)."
+      description: "The signed-in user's notifications, newest first, 20 per page by default. `unread_count` is the number of unread notifications in the whole inbox, not only on this page. `kind` is `check_in`, `rank`, `badge` or `announcement`; `params` holds what the app needs to open the right screen (`cafe_id` for a check-in, `badge_code` for a badge, `rank` for a rank, `announcement_id` for an announcement, which opens no screen)."
       parameters:
         -
           in: query
@@ -2650,7 +2650,7 @@ paths:
     delete:
       summary: 'Delete my account'
       operationId: deleteMyAccount
-      description: 'Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated) and its notifications. Returns `204 No Content`.'
+      description: 'Permanently deletes the account, all of its tokens, its reviews (the rating of each reviewed place is recalculated), its notifications, check-ins, badges and push devices. Returns `204 No Content`.'
       parameters: []
       responses:
         422:

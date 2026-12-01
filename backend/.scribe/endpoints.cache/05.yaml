@@ -247,7 +247,7 @@ endpoints:
         name: sort
         description: ''
         required: false
-        example: name
+        example: rating
         type: string
         enumValues:
           - distance
@@ -274,7 +274,7 @@ endpoints:
       lat: -90
       lng: -179
       max_distance_m: 17
-      sort: name
+      sort: rating
       per_page: 1
     fileParameters: []
     responses:
@@ -838,7 +838,7 @@ endpoints:
         name: mode
         description: ''
         required: false
-        example: driving
+        example: walking
         type: string
         enumValues:
           - walking
@@ -849,7 +849,7 @@ endpoints:
     cleanBodyParameters:
       lat: -89
       lng: -179
-      mode: driving
+      mode: walking
     fileParameters: []
     responses:
       -

@@ -130,7 +130,7 @@ INTRO,
         'placeholder' => '{YOUR_AUTH_KEY}',
 
         // Any extra authentication-related info for your users. Markdown and HTML are supported.
-        'extra_info' => 'You can retrieve your token by visiting your dashboard and clicking <b>Generate API token</b>.',
+        'extra_info' => 'Get a token with <b>Log in</b> (or <b>Register</b>) in the Authentication group, then send it as <code>Authorization: Bearer &lt;token&gt;</code>.',
     ],
 
     // Example requests for each endpoint will be shown in each of these languages.
