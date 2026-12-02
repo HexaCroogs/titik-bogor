@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Log;
  */
 class RouteService
 {
+    public function __construct(private readonly RouteQuota $quota) {}
+
     /**
      * @return array{
      *     distance_m: int,
@@ -46,12 +48,41 @@ class RouteService
     }
 
     /**
+     * Asks the provider for one short real route, skipping the cache, to see that routing works.
+     * Used by `php artisan routing:check --probe`.
+     */
+    public function probe(): bool
+    {
+        $key = config('routing.openrouteservice.key');
+
+        if (! $key) {
+            Log::warning('Routing is not configured: ORS_API_KEY is empty');
+
+            return false;
+        }
+
+        try {
+            // Bogor station to Tugu Kujang, on foot.
+            $this->fetch((string) $key, (string) config('routing.profiles.walking'), -6.5942, 106.7905, -6.5984, 106.8061);
+
+            return true;
+        } catch (ApiException) {
+            return false;
+        }
+    }
+
+    /**
      * @return array{distance_m: int, duration_s: int, points: list<array{0: float, 1: float}>, bbox: array{0: float, 1: float, 2: float, 3: float}}
      */
     private function fetch(string $key, string $profile, float $fromLat, float $fromLng, float $toLat, float $toLng): array
     {
         $url = rtrim((string) config('routing.openrouteservice.base_url'), '/')."/v2/directions/{$profile}/geojson";
         $host = (string) parse_url($url, PHP_URL_HOST);
+
+        // Our own guard: never spend more of the shared free quota than we allow ourselves.
+        if (! $this->quota->reserve()) {
+            throw $this->unavailable();
+        }
 
         try {
             $response = Http::withHeaders([
@@ -73,6 +104,14 @@ class RouteService
             Log::warning('Routing provider could not be reached', ['host' => $host, 'error' => $e->getMessage()]);
 
             throw $this->unavailable();
+        }
+
+        $this->quota->noteProviderLimits($response);
+
+        // 429 = too many requests a minute, 403 = the daily quota (or the key) is refused.
+        // Stop asking for a while instead of hammering a provider that already said no.
+        if (in_array($response->status(), [403, 429], true)) {
+            $this->quota->coolDown($response->status());
         }
 
         if ($response->failed()) {

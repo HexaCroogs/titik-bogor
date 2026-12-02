@@ -17,9 +17,7 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 | Device push tokens, notifications | Needs Firebase | Milestone 7 |
 
 ## Before release (Milestone 9)
-
-- Switch map tiles from OpenStreetMap's public servers to a tile provider with a key (`TILE_URL_TEMPLATE`), and add its credit (`TILE_ATTRIBUTION`).
-- Check the routing provider's free quota against real usage (OpenRouteService: about 2,000 directions requests a day, shared by all users). Switch provider or self-host if needed; the backend hides the provider from the app.
+.
 - A page with credits (OpenStreetMap contributors, routing provider).
 - Check `android:allowBackup`, the INTERNET permission and other release settings.
 - Deployment (Step 52): set TRUSTED_PROXIES behind a reverse proxy, or every rate limit sees only the proxy's address. Run `php artisan security:check` on the server; it must pass.
@@ -40,7 +38,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Run `flutter analyze` and `flutter test` before every push: CI fails on any analyzer message, even informational ones.
 - Keep the screen awake while following a route (needs a wake-lock package); today the phone may dim during a long trip.
 - Follow-mode extras: rotate the map to the heading, and a "recenter" animation instead of a jump.
-- Diagnose and fix grey map tiles when zooming in (check OpenStreetMap's public server limits; switch `TILE_URL_TEMPLATE` to a keyed provider if needed).
 - Tune the check-in rules (100 m radius, 100 m accuracy cap) with real-device tests in Bogor; consider allowing `distance - accuracy <= radius` with a cap.
 - First-visit bonus or per-category points: open in the brief, not built.
 - Flag impossible travel (two check-ins too far apart in too little time) for admin review (post-MVP in the brief).
@@ -82,3 +79,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Check whether badge names/descriptions and category names in the database are all Indonesian
 - Admin panel stays English on purpose (Filament's built-in labels); revisit only if non-English-speaking staff join
 - API docs (Scribe) text is English; only the example responses were translated
+- Production app build must set TILE_URL_TEMPLATE, TILE_ATTRIBUTION, TILE_ATTRIBUTION_URL; without them it falls back to OpenStreetMap's public tile server (Step 52)
+- Show routing usage (routing:check) as a card on the admin dashboard.
+- Watch the Geoapify dashboard (3,000 credits a day); the key ships inside the app.

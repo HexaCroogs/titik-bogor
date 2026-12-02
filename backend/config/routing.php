@@ -21,5 +21,21 @@ return [
     // The same trip asked again within this time is answered from the cache.
     'cache_seconds' => 300,
 
+    // Our own guard in front of the provider's free quota (2,000 directions a day and 40 a
+    // minute for all users together). Trips answered from the cache do not count.
+    'limits' => [
+        'per_minute' => 35,
+        'per_day' => 1900,
+        // `routing:check` complains when this share of the day's allowance is used.
+        'warn_at' => 0.8,
+    ],
+
+    // How long we stop asking the provider after it refuses us: too many requests per minute
+    // (429), or the daily quota / the key is refused (403).
+    'cooldown_seconds' => [
+        'rate_limited' => 60,
+        'quota_exceeded' => 1800,
+    ],
+
     'attribution' => "openrouteservice.org | \u{00A9} OpenStreetMap contributors",
 ];

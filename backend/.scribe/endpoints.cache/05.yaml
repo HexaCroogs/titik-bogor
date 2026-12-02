@@ -838,7 +838,7 @@ endpoints:
         name: mode
         description: ''
         required: false
-        example: driving
+        example: walking
         type: string
         enumValues:
           - walking
@@ -849,7 +849,7 @@ endpoints:
     cleanBodyParameters:
       lat: -89
       lng: -179
-      mode: driving
+      mode: walking
     fileParameters: []
     responses:
       -

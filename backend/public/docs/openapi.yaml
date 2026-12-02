@@ -1566,7 +1566,7 @@ paths:
                 mode:
                   type: string
                   description: ''
-                  example: driving
+                  example: walking
                   enum:
                     - walking
                     - driving
