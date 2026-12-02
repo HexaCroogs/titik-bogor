@@ -44,13 +44,14 @@
 <body>
 <main>
     <h1>Kebijakan privasi</h1>
-    <p class="muted">Berlaku sejak 2 Desember 2026</p>
+    <p class="muted">Berlaku sejak 4 Desember 2026</p>
 
     <p>Titik Bogor membantumu menemukan tempat ngopi di Bogor dan mengumpulkan poin dari check-in. Halaman ini menjelaskan data apa yang kami simpan, untuk apa, dan apa yang bisa kamu lakukan.</p>
 
     <h2>Data yang kami simpan</h2>
     <ul>
         <li>Akun: nama, username, email, dan password. Password disimpan dalam bentuk hash, jadi tidak bisa kami baca.</li>
+        <li>Kode verifikasi 6 digit yang kami kirim ke emailmu untuk memastikan alamat itu milikmu dan untuk reset password. Kode disimpan dalam bentuk hash, berlaku 15 menit, dan hanya bisa dipakai sekali.</li>
         <li>Check-in: tempat, waktu, posisi (lintang dan bujur) serta akurasi GPS dari ponselmu, dan tanda apakah ponselmu melaporkan lokasi palsu.</li>
         <li>Ulasan dan rating yang kamu tulis.</li>
         <li>Poin, badge, dan notifikasi di dalam aplikasi.</li>
@@ -76,6 +77,7 @@
         <li>Gambar peta diambil dari penyedia peta (lihat halaman Kredit di aplikasi). Penyedia peta bisa melihat alamat IP dan area peta yang kamu buka.</li>
         <li>Untuk menghitung rute, titik awal dan tujuan dikirim lewat server kami ke OpenRouteService.</li>
         <li>Notifikasi push diantar oleh Firebase Cloud Messaging (Google) memakai token perangkatmu.</li>
+        <li>Email berisi kode verifikasi dikirim lewat Gmail (Google), sehingga alamat emailmu dan isi email itu melewati layanan tersebut.</li>
         <li>Tombol "Buka di Google Maps" membuka aplikasi lain di ponselmu. Data yang kamu bagikan di sana tunduk pada kebijakan aplikasi itu.</li>
     </ul>
 
@@ -90,6 +92,7 @@
     <h2>Kendalimu</h2>
     <ul>
         <li>Ubah nama dan username di Profil, tab Edit profil.</li>
+        <li>Lupa password? Minta kode reset lewat emailmu di layar masuk.</li>
         <li>Ubah password di Profil, tab Keamanan.</li>
         <li>Hapus akun di Profil, tab Keamanan. Akunmu dan seluruh datanya dihapus permanen dan tidak bisa dikembalikan.</li>
     </ul>

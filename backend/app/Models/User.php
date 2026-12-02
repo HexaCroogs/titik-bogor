@@ -53,6 +53,12 @@ class User extends Authenticatable implements FilamentUser
         return $this->role === Role::Admin;
     }
 
+    /** True once the user has typed the code from the verification email (or reset the password with one). */
+    public function hasVerifiedEmail(): bool
+    {
+        return $this->email_verified_at !== null;
+    }
+
     public function checkIns(): HasMany
     {
         return $this->hasMany(CheckIn::class);
