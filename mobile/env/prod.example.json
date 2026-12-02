@@ -1,0 +1,7 @@
+{
+  "API_BASE_URL": "https://titikbogor.duckdns.org/api/v1",
+  "TILE_URL_TEMPLATE": "https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}.png?apiKey=YOUR_GEOAPIFY_KEY",
+  "TILE_ATTRIBUTION": "Powered by Geoapify | \u00A9 OpenMapTiles \u00A9 OpenStreetMap contributors",
+  "TILE_ATTRIBUTION_URL": "https://www.geoapify.com/",
+  "CONTACT_EMAIL": "you@example.com"
+}
