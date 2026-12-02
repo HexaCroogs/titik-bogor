@@ -5,13 +5,28 @@ updates:
     directory: /backend
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    # One pull request a week for all small updates instead of one per package.
+    groups:
+      php-small-updates:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # PHPUnit 13 and its helpers need PHP 8.4. We run PHP 8.3 (here, in CI and on the server).
+      # Remove this when the project moves to PHP 8.4.
+      - dependency-name: phpunit/phpunit
+        update-types:
+          - version-update:semver-major
 
+  # Paused on purpose: newer Flutter packages already need a newer Dart than the Flutter in CI
+  # (3.38, Dart 3.10), so every update fails. Upgrade Flutter first (see docs/backlog.md), then
+  # raise the limit again. Security updates still arrive.
   - package-ecosystem: pub
     directory: /mobile
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 0
 
   - package-ecosystem: github-actions
     directory: /
