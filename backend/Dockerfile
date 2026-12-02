@@ -45,6 +45,11 @@ RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --pr
 
 COPY . .
 
+# Scribe (the tool that writes the API docs) is a development package, so it is not installed
+# here, but its settings file would still be loaded on every start and fail. The finished docs
+# are already in public/docs, which Caddy serves as ordinary files.
+RUN rm -f config/scribe.php
+
 # No database and no .env exist while the image is built, so the commands below run with
 # harmless in-memory drivers. (The scripts in composer.json are skipped for the same reason;
 # the two artisan commands here are the parts of them the production image needs.)
