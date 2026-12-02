@@ -13,20 +13,29 @@ import '../../../core/widgets/app_button.dart';
 import '../../location/presentation/location_controller.dart';
 import '../data/cafe_models.dart';
 import 'cafe_map_providers.dart';
+import 'map_focus.dart';
 import 'widgets/cafe_card.dart';
+import 'widgets/cafe_pin.dart';
 
 const _bogorCenter = LatLng(-6.5950, 106.7942);
 
 /// The "Peta" tab: every matching cafe as a pin, and the tapped cafe's card below.
 class CafeMapView extends ConsumerStatefulWidget {
-  const CafeMapView({super.key});
+  const CafeMapView({super.key, this.categories = const <CafeCategory>[]});
+
+  /// Gives each pin its category's look. Without it every pin looks like "Lainnya".
+  final List<CafeCategory> categories;
 
   @override
   ConsumerState<CafeMapView> createState() => _CafeMapViewState();
 }
 
-class _CafeMapViewState extends ConsumerState<CafeMapView> {
+class _CafeMapViewState extends ConsumerState<CafeMapView> with SingleTickerProviderStateMixin {
   final _controller = MapController();
+  late final AnimationController _camera;
+
+  /// Where the camera is gliding to after a pin was tapped.
+  ({LatLng from, LatLng to, double fromZoom, double toZoom})? _move;
   int? _selectedId;
   bool _mapReady = false;
 
@@ -34,7 +43,15 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
   String? _fittedKey;
 
   @override
+  void initState() {
+    super.initState();
+    _camera = AnimationController(vsync: this, duration: const Duration(milliseconds: 450))
+      ..addListener(_onCameraTick);
+  }
+
+  @override
   void dispose() {
+    _camera.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -50,6 +67,7 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
   void _fitTo(List<CafeMarker> pins) {
     if (!_mapReady || pins.isEmpty) return;
 
+    _camera.stop();
     _controller.fitCamera(
       CameraFit.bounds(
         bounds: LatLngBounds.fromPoints([
@@ -77,25 +95,57 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
     _fitTo(pins);
   }
 
-  Marker _pin(CafeMarker pin) {
+  /// Selects a cafe and glides the camera onto it.
+  void _select(CafeMarker pin) {
+    setState(() => _selectedId = pin.id);
+    _focusOn(LatLng(pin.latitude, pin.longitude));
+  }
+
+  /// Moves the camera to [target] and zooms in on it. It never zooms out.
+  void _focusOn(LatLng target) {
+    if (!_mapReady) return;
+
+    final camera = _controller.camera;
+
+    _move = (
+      from: camera.center,
+      to: target,
+      fromZoom: camera.zoom,
+      toZoom: MapFocus.zoomFor(camera.zoom),
+    );
+    _camera.forward(from: 0);
+  }
+
+  void _onCameraTick() {
+    final move = _move;
+
+    if (move == null || !_mapReady) return;
+
+    final t = Curves.easeInOut.transform(_camera.value);
+
+    _controller.move(
+      MapFocus.between(move.from, move.to, t),
+      move.fromZoom + (move.toZoom - move.fromZoom) * t,
+    );
+  }
+
+  Marker _pin(CafeMarker pin, String? slug) {
     final selected = pin.id == _selectedId;
 
     return Marker(
       point: LatLng(pin.latitude, pin.longitude),
-      width: 36,
-      height: 36,
-      alignment: Alignment.topCenter,
+      width: CafePins.width,
+      height: CafePins.height,
+      alignment: CafePins.markerAlignment,
       child: GestureDetector(
         key: Key('pin-${pin.id}'),
         behavior: HitTestBehavior.opaque,
-        onTap: () => setState(() => _selectedId = pin.id),
+        onTap: () => _select(pin),
         child: AnimatedScale(
-          scale: selected ? 1.4 : 1,
-          alignment: Alignment.bottomCenter,
+          scale: selected ? 1.3 : 1,
+          alignment: CafePins.tipAlignment,
           duration: const Duration(milliseconds: 200),
-          child: const Center(
-            child: Text('\u{1F4CD}', style: TextStyle(fontSize: 26)),
-          ),
+          child: CafePin(slug: slug, label: pin.name),
         ),
       ),
     );
@@ -114,6 +164,7 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
     );
     final userPoint = user == null ? null : LatLng(user.latitude, user.longitude);
     final pins = markers.value ?? const <CafeMarker>[];
+    final slugs = {for (final category in widget.categories) category.id: category.slug};
 
     // The selected pin is drawn last, so it sits on top of its neighbours.
     final ordered = [...pins]
@@ -144,6 +195,10 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
                     _fitIfChanged(ref.read(cafeMarkersProvider));
                   },
                   onTap: (_, _) => setState(() => _selectedId = null),
+                  onPositionChanged: (_, hasGesture) {
+                    // The user took over the map: stop gliding.
+                    if (hasGesture) _camera.stop();
+                  },
                 ),
                 children: [
                   TileLayer(
@@ -151,7 +206,7 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
                     userAgentPackageName: AppConfig.applicationId,
                     tileProvider: ref.watch(tileProviderProvider),
                   ),
-                  MarkerLayer(markers: [for (final pin in ordered) _pin(pin)]),
+                  MarkerLayer(markers: [for (final pin in ordered) _pin(pin, slugs[pin.categoryId])]),
                   if (userPoint != null)
                     MarkerLayer(
                       markers: [
@@ -205,7 +260,10 @@ class _CafeMapViewState extends ConsumerState<CafeMapView> {
                         key: const Key('recenter'),
                         icon: Icons.my_location,
                         label: AppStrings.myLocation,
-                        onTap: () => _controller.move(userPoint, 15),
+                        onTap: () {
+                          _camera.stop();
+                          _controller.move(userPoint, 15);
+                        },
                       ),
                   ],
                 ),

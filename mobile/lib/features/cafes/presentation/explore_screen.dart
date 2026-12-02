@@ -198,17 +198,21 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> with WidgetsBindi
             ),
           ),
         ),
-        ..._results(list, filters),
+        ..._results(list, filters, categories),
       ],
     );
   }
 
-  List<Widget> _results(AsyncValue<CafeListState> list, ExploreFilters filters) {
+  List<Widget> _results(
+    AsyncValue<CafeListState> list,
+    ExploreFilters filters,
+    List<CafeCategory> categories,
+  ) {
     if (_view == 1) {
-      return const [
+      return [
         SliverPadding(
-          padding: EdgeInsets.all(16),
-          sliver: SliverToBoxAdapter(child: CafeMapView()),
+          padding: const EdgeInsets.all(16),
+          sliver: SliverToBoxAdapter(child: CafeMapView(categories: categories)),
         ),
       ];
     }

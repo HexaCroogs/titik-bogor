@@ -79,6 +79,10 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Check whether badge names/descriptions and category names in the database are all Indonesian
 - Admin panel stays English on purpose (Filament's built-in labels); revisit only if non-English-speaking staff join
 - API docs (Scribe) text is English; only the example responses were translated
-- Production app build must set TILE_URL_TEMPLATE, TILE_ATTRIBUTION, TILE_ATTRIBUTION_URL; without them it falls back to OpenStreetMap's public tile server (Step 52)
 - Show routing usage (routing:check) as a card on the admin dashboard.
 - Watch the Geoapify dashboard (3,000 credits a day); the key ships inside the app.
+- Before a public Play Store release, move the API from the free DuckDNS name to a domain of your own (docs/deployment.md, "Change the domain"), then rebuild the app.
+- Switch on push notifications on the server: copy the Firebase credentials file there and set PUSH_ENABLED=true (docs/deployment.md, "Switch on push notifications").
+- Copy database backups off the server regularly (scp), and add a free uptime monitor on https://YOUR-DOMAIN/up.
+Dependabot for the Docker base images (php:8.3-fpm-alpine, caddy:2, postgis), and update Scribe's docs locally and commit public/docs, since the server image has no Scribe.
+- Check whether the Biznet portal offers server snapshots or backups, and what they cost.
