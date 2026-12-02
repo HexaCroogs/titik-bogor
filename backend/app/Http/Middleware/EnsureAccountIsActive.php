@@ -17,7 +17,7 @@ class EnsureAccountIsActive
         $user = $request->user();
 
         if ($user && ! $user->is_active) {
-            throw new ApiException('This account has been disabled.', 'ACCOUNT_DISABLED', 403);
+            throw new ApiException('Akun ini dinonaktifkan.', 'ACCOUNT_DISABLED', 403);
         }
 
         return $next($request);

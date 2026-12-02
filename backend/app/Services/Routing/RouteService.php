@@ -116,12 +116,12 @@ class RouteService
 
         // 2009 / 2010: no road found near a point, or no connection between them.
         if (in_array($providerCode, [2009, 2010], true)) {
-            return new ApiException('No route could be found between these two points.', 'ROUTE_NOT_FOUND', 422);
+            return new ApiException('Rute antara kedua titik ini tidak ditemukan.', 'ROUTE_NOT_FOUND', 422);
         }
 
         // 2004: the trip is longer than the provider allows.
         if ($providerCode === 2004) {
-            return new ApiException('These two points are too far apart for this kind of route.', 'ROUTE_TOO_FAR', 422);
+            return new ApiException('Kedua titik ini terlalu jauh untuk jenis rute ini.', 'ROUTE_TOO_FAR', 422);
         }
 
         // Quota, key problems and outages are our problem, not the user's.
@@ -138,7 +138,7 @@ class RouteService
     private function unavailable(): ApiException
     {
         return new ApiException(
-            'Routing is not available right now. Please try again later.',
+            'Layanan rute sedang tidak tersedia. Coba lagi nanti.',
             'ROUTING_UNAVAILABLE',
             503,
         );

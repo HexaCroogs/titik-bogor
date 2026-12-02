@@ -31,7 +31,7 @@ class ApiError implements Exception {
       final rawDetails = data['details'];
 
       return ApiError(
-        message: (data['message'] as String?) ?? 'Request failed.',
+        message: (data['message'] as String?) ?? 'Permintaan gagal. Coba lagi.',
         code: data['code'] as String,
         statusCode: response.statusCode,
         fieldErrors: fields,
@@ -41,14 +41,14 @@ class ApiError implements Exception {
 
     if (response != null) {
       return ApiError(
-        message: 'Unexpected server response.',
+        message: 'Jawaban server tidak terduga. Coba lagi nanti.',
         code: 'UNKNOWN',
         statusCode: response.statusCode,
       );
     }
 
     return const ApiError(
-      message: 'Cannot reach the server. Check your connection and try again.',
+      message: 'Tidak bisa terhubung ke server. Periksa koneksimu, lalu coba lagi.',
       code: 'NETWORK_ERROR',
     );
   }

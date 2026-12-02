@@ -188,25 +188,25 @@ endpoints:
       -
         custom: []
         status: 404
-        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        content: '{"message":"Data tidak ditemukan.","code":"NOT_FOUND"}'
         headers: []
         description: ''
       -
         custom: []
         status: 409
-        content: '{"message":"You already checked in here today.","code":"ALREADY_CHECKED_IN","details":{"check_in_date":"2026-11-10"}}'
+        content: '{"message":"Kamu sudah check-in di sini hari ini.","code":"ALREADY_CHECKED_IN","details":{"check_in_date":"2026-11-10"}}'
         headers: []
         description: ''
       -
         custom: []
         status: 422
-        content: '{"message":"You are too far from this place to check in.","code":"CHECKIN_OUT_OF_RANGE","details":{"distance_m":312,"radius_m":100}}'
+        content: '{"message":"Kamu terlalu jauh dari tempat ini untuk check-in.","code":"CHECKIN_OUT_OF_RANGE","details":{"distance_m":312,"radius_m":100}}'
         headers: []
         description: ''
       -
         custom: []
         status: 429
-        content: '{"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}'
+        content: '{"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}'
         headers: []
         description: ''
     responseFields: []

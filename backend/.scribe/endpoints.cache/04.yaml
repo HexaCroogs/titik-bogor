@@ -57,7 +57,7 @@ endpoints:
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"token":["The token field is required."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"token":["The token field is required."]}}'
         headers: []
         description: ''
     responseFields: []

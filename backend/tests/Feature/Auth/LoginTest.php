@@ -45,7 +45,7 @@ class LoginTest extends TestCase
         User::factory()->create(['email' => 'login@example.com']);
 
         $expected = [
-            'message' => 'The email or password is incorrect.',
+            'message' => 'Email atau password salah.',
             'code' => 'INVALID_CREDENTIALS',
         ];
 

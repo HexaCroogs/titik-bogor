@@ -58,7 +58,7 @@ class NotificationController extends Controller
      * @urlParam id string required The notification id. Example: 9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11
      *
      * @response 200 {"data":{"id":"9d3f6c1e-6c1a-4b1e-9d0a-2f6d8f0c7a11","kind":"badge","title":"Badge baru: Pengulas","body":"3 ulasan","params":{"badge_code":"reviewer","badge_icon":"pen"},"read":true,"read_at":"2026-11-29T10:05:00+00:00","created_at":"2026-11-29T10:00:00+00:00"}}
-     * @response 404 {"message":"Resource not found.","code":"NOT_FOUND"}
+     * @response 404 {"message":"Data tidak ditemukan.","code":"NOT_FOUND"}
      */
     public function read(Request $request, string $id): NotificationResource
     {

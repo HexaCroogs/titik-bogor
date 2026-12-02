@@ -28,9 +28,9 @@ class CafeRouteController extends Controller
      * @queryParam mode string `walking` (default) or `driving`. Example: walking
      *
      * @response 200 {"data":{"mode":"walking","distance_m":843,"duration_s":604,"bbox":[106.7942,-6.5953,106.7948,-6.5948],"points":[[-6.595,106.7942],[-6.5948,106.7945],[-6.5953,106.7948]],"attribution":"openrouteservice.org | © OpenStreetMap contributors"}}
-     * @response 404 {"message":"Resource not found.","code":"NOT_FOUND"}
-     * @response 422 {"message":"This place is too far to walk. Try the driving route.","code":"ROUTE_TOO_FAR","details":{"mode":"walking","distance_m":25400,"max_m":10000}}
-     * @response 503 {"message":"Routing is not available right now. Please try again later.","code":"ROUTING_UNAVAILABLE"}
+     * @response 404 {"message":"Data tidak ditemukan.","code":"NOT_FOUND"}
+     * @response 422 {"message":"Tempat ini terlalu jauh untuk berjalan kaki. Coba rute berkendara.","code":"ROUTE_TOO_FAR","details":{"mode":"walking","distance_m":25400,"max_m":10000}}
+     * @response 503 {"message":"Layanan rute sedang tidak tersedia. Coba lagi nanti.","code":"ROUTING_UNAVAILABLE"}
      */
     public function __invoke(RouteRequest $request, RouteService $routes, int $id): JsonResponse
     {
@@ -49,7 +49,7 @@ class CafeRouteController extends Controller
 
         if ($mode === 'walking' && $straightLine > (int) config('routing.walking_max_m')) {
             throw new ApiException(
-                'This place is too far to walk. Try the driving route.',
+                'Tempat ini terlalu jauh untuk berjalan kaki. Coba rute berkendara.',
                 'ROUTE_TOO_FAR',
                 422,
                 [

@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "12733ff9-8449-42f2-876b-4f7833aa3bfe",
+        "_postman_id": "23169a8f-1537-492b-b5b4-972d35b315be",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -58,13 +58,13 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"username\":[\"The username has already been taken.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"username\":[\"Username ini sudah dipakai.\"]}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 429,
-                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "body": "{\"message\":\"Terlalu banyak percobaan. Coba lagi nanti.\",\"code\":\"TOO_MANY_REQUESTS\"}",
                             "name": ""
                         }
                     ]
@@ -108,19 +108,19 @@
                         {
                             "header": [],
                             "code": 401,
-                            "body": "{\"message\":\"The email or password is incorrect.\",\"code\":\"INVALID_CREDENTIALS\"}",
+                            "body": "{\"message\":\"Email atau password salah.\",\"code\":\"INVALID_CREDENTIALS\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 403,
-                            "body": "{\"message\":\"This account has been disabled.\",\"code\":\"ACCOUNT_DISABLED\"}",
+                            "body": "{\"message\":\"Akun ini dinonaktifkan.\",\"code\":\"ACCOUNT_DISABLED\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 429,
-                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "body": "{\"message\":\"Terlalu banyak percobaan. Coba lagi nanti.\",\"code\":\"TOO_MANY_REQUESTS\"}",
                             "name": ""
                         }
                     ]
@@ -152,7 +152,7 @@
                         {
                             "header": [],
                             "code": 401,
-                            "body": "{\"message\":\"Unauthenticated.\",\"code\":\"UNAUTHENTICATED\"}",
+                            "body": "{\"message\":\"Kamu belum masuk. Silakan masuk dulu.\",\"code\":\"UNAUTHENTICATED\"}",
                             "name": ""
                         }
                     ]
@@ -310,7 +310,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"rating\",\"per_page\":1}"
+                            "raw": "{\"q\":\"b\",\"category_id\":16,\"min_rating\":1,\"lat\":-90,\"lng\":-179,\"max_distance_m\":17,\"sort\":\"name\",\"per_page\":1}"
                         },
                         "description": "Active cafes only, paginated. Search, filters and sorting can be combined. When `lat` and `lng` are sent, every cafe includes `distance_m` (meters, calculated by PostGIS)."
                     },
@@ -324,7 +324,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"lat\":[\"The lat field is required when sort is distance.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"lat\":[\"Latitude wajib diisi jika urutan adalah distance.\"]}}",
                             "name": ""
                         }
                     ]
@@ -384,7 +384,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"lat\":[\"The lat field is required.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"lat\":[\"Latitude wajib diisi.\"]}}",
                             "name": ""
                         }
                     ]
@@ -468,7 +468,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"bbox\":[\"The bbox must be west,south,east,north with west < east and south < north.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"bbox\":[\"Area peta tidak valid. Gunakan barat,selatan,timur,utara dengan barat < timur dan selatan < utara.\"]}}",
                             "name": ""
                         }
                     ]
@@ -530,7 +530,7 @@
                         {
                             "header": [],
                             "code": 404,
-                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "body": "{\"message\":\"Data tidak ditemukan.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         }
                     ]
@@ -584,7 +584,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"walking\"}"
+                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"driving\"}"
                         },
                         "description": "The route from a point (usually the user's position) to an active cafe, calculated by OpenRouteService and cached briefly. `points` are `[latitude, longitude]` pairs, in order from start to finish; `bbox` is `[west, south, east, north]`. Walking is refused beyond 10 km (straight line)."
                     },
@@ -598,19 +598,19 @@
                         {
                             "header": [],
                             "code": 404,
-                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "body": "{\"message\":\"Data tidak ditemukan.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"This place is too far to walk. Try the driving route.\",\"code\":\"ROUTE_TOO_FAR\",\"details\":{\"mode\":\"walking\",\"distance_m\":25400,\"max_m\":10000}}",
+                            "body": "{\"message\":\"Tempat ini terlalu jauh untuk berjalan kaki. Coba rute berkendara.\",\"code\":\"ROUTE_TOO_FAR\",\"details\":{\"mode\":\"walking\",\"distance_m\":25400,\"max_m\":10000}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 503,
-                            "body": "{\"message\":\"Routing is not available right now. Please try again later.\",\"code\":\"ROUTING_UNAVAILABLE\"}",
+                            "body": "{\"message\":\"Layanan rute sedang tidak tersedia. Coba lagi nanti.\",\"code\":\"ROUTING_UNAVAILABLE\"}",
                             "name": ""
                         }
                     ]
@@ -713,25 +713,25 @@
                         {
                             "header": [],
                             "code": 404,
-                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "body": "{\"message\":\"Data tidak ditemukan.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 409,
-                            "body": "{\"message\":\"You already checked in here today.\",\"code\":\"ALREADY_CHECKED_IN\",\"details\":{\"check_in_date\":\"2026-11-10\"}}",
+                            "body": "{\"message\":\"Kamu sudah check-in di sini hari ini.\",\"code\":\"ALREADY_CHECKED_IN\",\"details\":{\"check_in_date\":\"2026-11-10\"}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"You are too far from this place to check in.\",\"code\":\"CHECKIN_OUT_OF_RANGE\",\"details\":{\"distance_m\":312,\"radius_m\":100}}",
+                            "body": "{\"message\":\"Kamu terlalu jauh dari tempat ini untuk check-in.\",\"code\":\"CHECKIN_OUT_OF_RANGE\",\"details\":{\"distance_m\":312,\"radius_m\":100}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 429,
-                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "body": "{\"message\":\"Terlalu banyak percobaan. Coba lagi nanti.\",\"code\":\"TOO_MANY_REQUESTS\"}",
                             "name": ""
                         }
                     ]
@@ -772,7 +772,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"token\":[\"The token field is required.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"token\":[\"The token field is required.\"]}}",
                             "name": ""
                         }
                     ]
@@ -1036,7 +1036,7 @@
                         {
                             "header": [],
                             "code": 404,
-                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "body": "{\"message\":\"Data tidak ditemukan.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         }
                     ]
@@ -1080,13 +1080,13 @@
                         {
                             "header": [],
                             "code": 401,
-                            "body": "{\"message\":\"Unauthenticated.\",\"code\":\"UNAUTHENTICATED\"}",
+                            "body": "{\"message\":\"Kamu belum masuk. Silakan masuk dulu.\",\"code\":\"UNAUTHENTICATED\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 403,
-                            "body": "{\"message\":\"This account has been disabled.\",\"code\":\"ACCOUNT_DISABLED\"}",
+                            "body": "{\"message\":\"Akun ini dinonaktifkan.\",\"code\":\"ACCOUNT_DISABLED\"}",
                             "name": ""
                         }
                     ]
@@ -1127,7 +1127,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"username\":[\"The username has already been taken.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"username\":[\"Username ini sudah dipakai.\"]}}",
                             "name": ""
                         }
                     ]
@@ -1162,7 +1162,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"password\":[\"The password is incorrect.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"password\":[\"The password is incorrect.\"]}}",
                             "name": ""
                         }
                     ]
@@ -1197,13 +1197,13 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"current_password\":[\"The password is incorrect.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"current_password\":[\"The password is incorrect.\"]}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 429,
-                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "body": "{\"message\":\"Terlalu banyak percobaan. Coba lagi nanti.\",\"code\":\"TOO_MANY_REQUESTS\"}",
                             "name": ""
                         }
                     ]
@@ -1271,7 +1271,7 @@
                         {
                             "header": [],
                             "code": 404,
-                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "body": "{\"message\":\"Data tidak ditemukan.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         }
                     ]
@@ -1320,31 +1320,31 @@
                         {
                             "header": [],
                             "code": 403,
-                            "body": "{\"message\":\"Check in at this place before you review it.\",\"code\":\"REVIEW_REQUIRES_CHECK_IN\"}",
+                            "body": "{\"message\":\"Check-in dulu di tempat ini sebelum menulis ulasan.\",\"code\":\"REVIEW_REQUIRES_CHECK_IN\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 404,
-                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "body": "{\"message\":\"Data tidak ditemukan.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 409,
-                            "body": "{\"message\":\"You already reviewed this place. Edit your review instead.\",\"code\":\"REVIEW_ALREADY_EXISTS\",\"details\":{\"review_id\":7}}",
+                            "body": "{\"message\":\"Kamu sudah mengulas tempat ini. Ubah ulasanmu saja.\",\"code\":\"REVIEW_ALREADY_EXISTS\",\"details\":{\"review_id\":7}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"rating\":[\"The rating field must be between 1 and 5.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"rating\":[\"The rating field must be between 1 and 5.\"]}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 429,
-                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "body": "{\"message\":\"Terlalu banyak percobaan. Coba lagi nanti.\",\"code\":\"TOO_MANY_REQUESTS\"}",
                             "name": ""
                         }
                     ]
@@ -1399,19 +1399,19 @@
                         {
                             "header": [],
                             "code": 404,
-                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "body": "{\"message\":\"Data tidak ditemukan.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\"message\":\"The given data was invalid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"rating\":[\"The rating field is required.\"]}}",
+                            "body": "{\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_FAILED\",\"errors\":{\"rating\":[\"The rating field is required.\"]}}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 429,
-                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "body": "{\"message\":\"Terlalu banyak percobaan. Coba lagi nanti.\",\"code\":\"TOO_MANY_REQUESTS\"}",
                             "name": ""
                         }
                     ]
@@ -1457,13 +1457,13 @@
                         {
                             "header": [],
                             "code": 404,
-                            "body": "{\"message\":\"Resource not found.\",\"code\":\"NOT_FOUND\"}",
+                            "body": "{\"message\":\"Data tidak ditemukan.\",\"code\":\"NOT_FOUND\"}",
                             "name": ""
                         },
                         {
                             "header": [],
                             "code": 429,
-                            "body": "{\"message\":\"Too Many Attempts.\",\"code\":\"TOO_MANY_REQUESTS\"}",
+                            "body": "{\"message\":\"Terlalu banyak percobaan. Coba lagi nanti.\",\"code\":\"TOO_MANY_REQUESTS\"}",
                             "name": ""
                         }
                     ]

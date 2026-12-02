@@ -74,7 +74,7 @@ class CheckInService
 
         if ($capturedAt->lt($now->copy()->subSeconds($maxAge)) || $capturedAt->gt($now->copy()->addSeconds($maxFuture))) {
             throw new ApiException(
-                'Your location reading is out of date. Please try again.',
+                'Pembacaan lokasimu sudah kedaluwarsa. Coba lagi.',
                 'CHECKIN_STALE_LOCATION',
                 422,
                 ['max_age_seconds' => $maxAge],
@@ -85,7 +85,7 @@ class CheckInService
 
         if ($accuracy !== null && $accuracy > $maxAccuracy) {
             throw new ApiException(
-                'Your GPS signal is too weak to confirm where you are. Move to an open area and try again.',
+                'Sinyal GPS terlalu lemah untuk memastikan posisimu. Pindah ke area terbuka, lalu coba lagi.',
                 'CHECKIN_ACCURACY_TOO_LOW',
                 422,
                 ['accuracy_m' => round($accuracy), 'max_accuracy_m' => $maxAccuracy],
@@ -94,7 +94,7 @@ class CheckInService
 
         if ($isMock && config('checkin.reject_mock_locations')) {
             throw new ApiException(
-                'A mock location was detected. Turn it off to check in.',
+                'Lokasi palsu terdeteksi. Matikan untuk check-in.',
                 'CHECKIN_MOCK_LOCATION',
                 422,
             );
@@ -103,7 +103,7 @@ class CheckInService
         // 4. Close enough to the cafe?
         if ((int) $cafe->within_radius !== 1) {
             throw new ApiException(
-                'You are too far from this place to check in.',
+                'Kamu terlalu jauh dari tempat ini untuk check-in.',
                 'CHECKIN_OUT_OF_RANGE',
                 422,
                 ['distance_m' => (int) round((float) $cafe->distance_m), 'radius_m' => $radius],
@@ -169,7 +169,7 @@ class CheckInService
     private function alreadyCheckedIn(string $date): ApiException
     {
         return new ApiException(
-            'You already checked in here today.',
+            'Kamu sudah check-in di sini hari ini.',
             'ALREADY_CHECKED_IN',
             409,
             ['check_in_date' => $date],

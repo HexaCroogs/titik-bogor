@@ -7,7 +7,6 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
@@ -22,6 +21,25 @@ final class ApiExceptionHandler
         409 => 'CONFLICT',
         422 => 'UNPROCESSABLE',
         429 => 'TOO_MANY_REQUESTS',
+    ];
+
+    /**
+     * What the user reads for plain HTTP errors, keyed by status. Framework messages
+     * ("Too Many Attempts.", "This action is unauthorized.") are English and can name
+     * internal things, so they are never echoed.
+     */
+    private const HTTP_MESSAGES = [
+        401 => 'Kamu belum masuk. Silakan masuk dulu.',
+        403 => 'Kamu tidak punya akses untuk ini.',
+        404 => 'Data tidak ditemukan.',
+        405 => 'Metode permintaan tidak diizinkan.',
+        409 => 'Terjadi bentrok data. Coba lagi.',
+        422 => 'Data yang dikirim tidak valid.',
+        429 => 'Terlalu banyak percobaan. Coba lagi nanti.',
+        500 => 'Terjadi kesalahan di server.',
+        502 => 'Server sedang bermasalah. Coba lagi nanti.',
+        503 => 'Layanan sedang tidak tersedia. Coba lagi nanti.',
+        504 => 'Server terlalu lama menjawab. Coba lagi nanti.',
     ];
 
     public static function register(Exceptions $exceptions): void
@@ -45,7 +63,7 @@ final class ApiExceptionHandler
             }
 
             return ApiError::response(
-                'The given data was invalid.',
+                self::HTTP_MESSAGES[422],
                 'VALIDATION_FAILED',
                 422,
                 errors: $e->errors(),
@@ -57,7 +75,7 @@ final class ApiExceptionHandler
                 return null;
             }
 
-            return ApiError::response('Unauthenticated.', 'UNAUTHENTICATED', 401);
+            return ApiError::response(self::HTTP_MESSAGES[401], 'UNAUTHENTICATED', 401);
         });
 
         $exceptions->render(function (HttpExceptionInterface $e, Request $request) {
@@ -67,13 +85,8 @@ final class ApiExceptionHandler
 
             $status = $e->getStatusCode();
 
-            // Never echo framework messages for 404s: they can name internal models.
-            $message = $status === 404
-                ? 'Resource not found.'
-                : ($e->getMessage() ?: (Response::$statusTexts[$status] ?? 'Request failed.'));
-
             return ApiError::response(
-                $message,
+                self::HTTP_MESSAGES[$status] ?? 'Permintaan tidak bisa diproses.',
                 self::HTTP_CODES[$status] ?? 'HTTP_ERROR',
                 $status,
                 headers: $e->getHeaders(),
@@ -86,7 +99,7 @@ final class ApiExceptionHandler
                 return null;
             }
 
-            return ApiError::response('Server error.', 'SERVER_ERROR', 500);
+            return ApiError::response(self::HTTP_MESSAGES[500], 'SERVER_ERROR', 500);
         });
     }
 

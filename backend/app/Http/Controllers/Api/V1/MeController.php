@@ -24,8 +24,8 @@ class MeController extends Controller
      * Returns the signed-in user's own account.
      *
      * @response 200 {"data":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","role":"user","total_points":27,"total_checkins":4,"created_at":"2026-11-03T10:00:00+00:00"}}
-     * @response 401 {"message":"Unauthenticated.","code":"UNAUTHENTICATED"}
-     * @response 403 {"message":"This account has been disabled.","code":"ACCOUNT_DISABLED"}
+     * @response 401 {"message":"Kamu belum masuk. Silakan masuk dulu.","code":"UNAUTHENTICATED"}
+     * @response 403 {"message":"Akun ini dinonaktifkan.","code":"ACCOUNT_DISABLED"}
      */
     public function show(Request $request): MeResource
     {
@@ -41,7 +41,7 @@ class MeController extends Controller
      * @bodyParam username string Lowercase letters, numbers and underscores, 3-20 characters. Example: fauzan_ngopi
      *
      * @response 200 {"data":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","role":"user","total_points":27,"total_checkins":4,"created_at":"2026-11-03T10:00:00+00:00"}}
-     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"username":["The username has already been taken."]}}
+     * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"username":["Username ini sudah dipakai."]}}
      */
     public function update(UpdateProfileRequest $request): MeResource
     {
@@ -59,8 +59,8 @@ class MeController extends Controller
      * @bodyParam current_password string required Example: secret-pass-123
      * @bodyParam password string required At least 8 characters, with letters and numbers, different from the current one. Example: brand-new-pass-1
      *
-     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"current_password":["The password is incorrect."]}}
-     * @response 429 {"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}
+     * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"current_password":["The password is incorrect."]}}
+     * @response 429 {"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}
      */
     public function updatePassword(UpdatePasswordRequest $request): Response
     {
@@ -82,7 +82,7 @@ class MeController extends Controller
      *
      * @bodyParam password string required The current password, as confirmation. Example: secret-pass-123
      *
-     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"password":["The password is incorrect."]}}
+     * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"password":["The password is incorrect."]}}
      */
     public function destroy(DeleteAccountRequest $request, AccountDeleter $accounts): Response
     {

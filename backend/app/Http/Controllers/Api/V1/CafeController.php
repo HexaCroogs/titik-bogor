@@ -37,7 +37,7 @@ class CafeController extends Controller
      * @queryParam page integer Page number. Example: 1
      *
      * @response 200 {"data":[{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"},"address":null,"latitude":-6.5953,"longitude":106.7948,"rating_avg":0.0,"rating_count":0,"distance_m":75}],"links":{"first":"http://localhost:8000/api/v1/cafes?page=1","last":"http://localhost:8000/api/v1/cafes?page=1","prev":null,"next":null},"meta":{"current_page":1,"last_page":1,"per_page":20,"total":1}}
-     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"lat":["The lat field is required when sort is distance."]}}
+     * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"lat":["Latitude wajib diisi jika urutan adalah distance."]}}
      */
     public function index(CafeIndexRequest $request): AnonymousResourceCollection
     {
@@ -96,7 +96,7 @@ class CafeController extends Controller
      * @queryParam radius_m integer Search radius in meters. Example: 1500
      *
      * @response 200 {"data":[{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"},"address":null,"latitude":-6.5953,"longitude":106.7948,"rating_avg":0.0,"rating_count":0,"distance_m":75}]}
-     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"lat":["The lat field is required."]}}
+     * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"lat":["Latitude wajib diisi."]}}
      */
     public function nearby(NearbyRequest $request): AnonymousResourceCollection
     {
@@ -131,7 +131,7 @@ class CafeController extends Controller
      * @queryParam max_distance_m integer Only cafes within this many meters (needs `lat` and `lng`). Example: 3000
      *
      * @response 200 {"data":[{"id":12,"name":"Bean Spot","latitude":-6.5953,"longitude":106.7948,"category_id":1}]}
-     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"bbox":["The bbox must be west,south,east,north with west < east and south < north."]}}
+     * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"bbox":["Area peta tidak valid. Gunakan barat,selatan,timur,utara dengan barat < timur dan selatan < utara."]}}
      */
     public function map(MapRequest $request): AnonymousResourceCollection
     {
@@ -165,7 +165,7 @@ class CafeController extends Controller
 
             if ($west >= $east || $south >= $north) {
                 throw ValidationException::withMessages([
-                    'bbox' => 'The bbox must be west,south,east,north with west < east and south < north.',
+                    'bbox' => 'Area peta tidak valid. Gunakan barat,selatan,timur,utara dengan barat < timur dan selatan < utara.',
                 ]);
             }
 
@@ -187,7 +187,7 @@ class CafeController extends Controller
      * @queryParam lng number Your longitude. Example: 106.7942
      *
      * @response 200 {"data":{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"},"address":"Jalan Raya Pajajaran, Kota Bogor","latitude":-6.5953,"longitude":106.7948,"rating_avg":0.0,"rating_count":0,"distance_m":75,"description":null,"phone":"+6281234567890","website":"https://example.com","opening_hours":"Mo-Su 08:00-22:00","check_in":{"radius_m":100,"points":10,"checked_in_today":false},"review":{"can_review":true,"my_review":null}}}
-     * @response 404 {"message":"Resource not found.","code":"NOT_FOUND"}
+     * @response 404 {"message":"Data tidak ditemukan.","code":"NOT_FOUND"}
      */
     public function show(LocationRequest $request, int $id): CafeDetailResource
     {

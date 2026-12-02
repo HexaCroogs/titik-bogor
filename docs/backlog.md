@@ -30,7 +30,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 
 ## Smaller items
 
-- Translate server error messages (validation errors, "email or password is incorrect") into Indonesian. Today they are English.
 - Password reset by email and email verification (needs a mail provider).
 - Avatar upload (needs a file storage decision).
 - "Open now" badge: needs a real parser for the OpenStreetMap opening hours (only about 10 places have hours).
@@ -80,3 +79,6 @@ Things we decided to do later, or noticed along the way. Move an item to done by
 - Reviews: the author is not told when an admin hides or deletes their review.
 - Retention (config/retention.php, run nightly by data:prune): read notifications are deleted 90 days after reading, push tokens unseen for 60 days are deleted, check-in coordinates older than 90 days are rounded to 2 decimals (about 1 km).
 - Notifications still cannot be deleted or swiped away by the user; only the nightly cleanup removes them
+- Check whether badge names/descriptions and category names in the database are all Indonesian
+- Admin panel stays English on purpose (Filament's built-in labels); revisit only if non-English-speaking staff join
+- API docs (Scribe) text is English; only the example responses were translated

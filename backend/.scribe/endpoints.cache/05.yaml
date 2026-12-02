@@ -247,7 +247,7 @@ endpoints:
         name: sort
         description: ''
         required: false
-        example: rating
+        example: name
         type: string
         enumValues:
           - distance
@@ -274,7 +274,7 @@ endpoints:
       lat: -90
       lng: -179
       max_distance_m: 17
-      sort: rating
+      sort: name
       per_page: 1
     fileParameters: []
     responses:
@@ -287,7 +287,7 @@ endpoints:
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"lat":["The lat field is required when sort is distance."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"lat":["Latitude wajib diisi jika urutan adalah distance."]}}'
         headers: []
         description: ''
     responseFields: []
@@ -406,7 +406,7 @@ endpoints:
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"lat":["The lat field is required."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"lat":["Latitude wajib diisi."]}}'
         headers: []
         description: ''
     responseFields: []
@@ -621,7 +621,7 @@ endpoints:
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"bbox":["The bbox must be west,south,east,north with west < east and south < north."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"bbox":["Area peta tidak valid. Gunakan barat,selatan,timur,utara dengan barat < timur dan selatan < utara."]}}'
         headers: []
         description: ''
     responseFields: []
@@ -728,7 +728,7 @@ endpoints:
       -
         custom: []
         status: 404
-        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        content: '{"message":"Data tidak ditemukan.","code":"NOT_FOUND"}'
         headers: []
         description: ''
     responseFields: []
@@ -838,7 +838,7 @@ endpoints:
         name: mode
         description: ''
         required: false
-        example: walking
+        example: driving
         type: string
         enumValues:
           - walking
@@ -849,7 +849,7 @@ endpoints:
     cleanBodyParameters:
       lat: -89
       lng: -179
-      mode: walking
+      mode: driving
     fileParameters: []
     responses:
       -
@@ -861,19 +861,19 @@ endpoints:
       -
         custom: []
         status: 404
-        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        content: '{"message":"Data tidak ditemukan.","code":"NOT_FOUND"}'
         headers: []
         description: ''
       -
         custom: []
         status: 422
-        content: '{"message":"This place is too far to walk. Try the driving route.","code":"ROUTE_TOO_FAR","details":{"mode":"walking","distance_m":25400,"max_m":10000}}'
+        content: '{"message":"Tempat ini terlalu jauh untuk berjalan kaki. Coba rute berkendara.","code":"ROUTE_TOO_FAR","details":{"mode":"walking","distance_m":25400,"max_m":10000}}'
         headers: []
         description: ''
       -
         custom: []
         status: 503
-        content: '{"message":"Routing is not available right now. Please try again later.","code":"ROUTING_UNAVAILABLE"}'
+        content: '{"message":"Layanan rute sedang tidak tersedia. Coba lagi nanti.","code":"ROUTING_UNAVAILABLE"}'
         headers: []
         description: ''
     responseFields: []
