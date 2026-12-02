@@ -35,7 +35,7 @@ class ReviewService
             ->exists();
 
         if (! $hasCheckedIn) {
-            throw new ApiException('Check in at this place before you review it.', 'REVIEW_REQUIRES_CHECK_IN', 403);
+            throw new ApiException('Check-in dulu di tempat ini sebelum menulis ulasan.', 'REVIEW_REQUIRES_CHECK_IN', 403);
         }
 
         $this->failIfAlreadyReviewed($user, $cafe->id);
@@ -56,7 +56,7 @@ class ReviewService
             // Two requests at the same moment: the database let only one through.
             $this->failIfAlreadyReviewed($user, $cafe->id);
 
-            throw new ApiException('You already reviewed this place.', 'REVIEW_ALREADY_EXISTS', 409);
+            throw new ApiException('Kamu sudah mengulas tempat ini.', 'REVIEW_ALREADY_EXISTS', 409);
         }
 
         return new ReviewOutcome(
@@ -129,7 +129,7 @@ class ReviewService
 
         if ($existingId !== null) {
             throw new ApiException(
-                'You already reviewed this place. Edit your review instead.',
+                'Kamu sudah mengulas tempat ini. Ubah ulasanmu saja.',
                 'REVIEW_ALREADY_EXISTS',
                 409,
                 ['review_id' => (int) $existingId],

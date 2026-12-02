@@ -38,8 +38,8 @@ class AuthController extends Controller
      * @bodyParam device_name string A label for this device, shown with the token. Example: Pixel 8
      *
      * @response 201 {"data":{"token":"1|abcdef123456","token_type":"Bearer","user":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","role":"user","total_points":0,"total_checkins":0,"created_at":"2026-11-03T10:00:00+00:00"}}}
-     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"username":["The username has already been taken."]}}
-     * @response 429 {"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}
+     * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"username":["Username ini sudah dipakai."]}}
+     * @response 429 {"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}
      */
     public function register(RegisterRequest $request): JsonResponse
     {
@@ -60,9 +60,9 @@ class AuthController extends Controller
      * @bodyParam device_name string A label for this device, shown with the token. Example: Pixel 8
      *
      * @response 200 {"data":{"token":"2|abcdef123456","token_type":"Bearer","user":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","role":"user","total_points":0,"total_checkins":0,"created_at":"2026-11-03T10:00:00+00:00"}}}
-     * @response 401 {"message":"The email or password is incorrect.","code":"INVALID_CREDENTIALS"}
-     * @response 403 {"message":"This account has been disabled.","code":"ACCOUNT_DISABLED"}
-     * @response 429 {"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}
+     * @response 401 {"message":"Email atau password salah.","code":"INVALID_CREDENTIALS"}
+     * @response 403 {"message":"Akun ini dinonaktifkan.","code":"ACCOUNT_DISABLED"}
+     * @response 429 {"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}
      */
     public function login(LoginRequest $request): JsonResponse
     {
@@ -72,11 +72,11 @@ class AuthController extends Controller
         $passwordMatches = Hash::check($request->validated('password'), $user->password ?? self::UNKNOWN_USER_HASH);
 
         if (! $user || ! $passwordMatches) {
-            throw new ApiException('The email or password is incorrect.', 'INVALID_CREDENTIALS', 401);
+            throw new ApiException('Email atau password salah.', 'INVALID_CREDENTIALS', 401);
         }
 
         if (! $user->is_active) {
-            throw new ApiException('This account has been disabled.', 'ACCOUNT_DISABLED', 403);
+            throw new ApiException('Akun ini dinonaktifkan.', 'ACCOUNT_DISABLED', 403);
         }
 
         return $this->tokenResponse($user, $request->validated('device_name'), 200);
@@ -89,7 +89,7 @@ class AuthController extends Controller
      *
      * @authenticated
      *
-     * @response 401 {"message":"Unauthenticated.","code":"UNAUTHENTICATED"}
+     * @response 401 {"message":"Kamu belum masuk. Silakan masuk dulu.","code":"UNAUTHENTICATED"}
      */
     public function logout(Request $request): Response
     {

@@ -22,7 +22,7 @@ class DeviceController extends Controller
      * @bodyParam token string required The Firebase registration token of the phone, 20 to 512 characters. Example: fcm-registration-token-of-this-phone
      * @bodyParam platform string `android` (the default) or `ios`. Example: android
      *
-     * @response 422 {"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"token":["The token field is required."]}}
+     * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"token":["The token field is required."]}}
      */
     public function store(DeviceTokenRequest $request): Response
     {

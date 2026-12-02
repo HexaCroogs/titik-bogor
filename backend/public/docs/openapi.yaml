@@ -117,15 +117,15 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     username:
-                      - 'The username has already been taken.'
+                      - 'Username ini sudah dipakai.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -135,7 +135,7 @@ paths:
                       username:
                         type: array
                         example:
-                          - 'The username has already been taken.'
+                          - 'Username ini sudah dipakai.'
                         items:
                           type: string
         429:
@@ -145,12 +145,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Too Many Attempts.'
+                  message: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code: TOO_MANY_REQUESTS
                 properties:
                   message:
                     type: string
-                    example: 'Too Many Attempts.'
+                    example: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code:
                     type: string
                     example: TOO_MANY_REQUESTS
@@ -260,12 +260,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The email or password is incorrect.'
+                  message: 'Email atau password salah.'
                   code: INVALID_CREDENTIALS
                 properties:
                   message:
                     type: string
-                    example: 'The email or password is incorrect.'
+                    example: 'Email atau password salah.'
                   code:
                     type: string
                     example: INVALID_CREDENTIALS
@@ -276,12 +276,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'This account has been disabled.'
+                  message: 'Akun ini dinonaktifkan.'
                   code: ACCOUNT_DISABLED
                 properties:
                   message:
                     type: string
-                    example: 'This account has been disabled.'
+                    example: 'Akun ini dinonaktifkan.'
                   code:
                     type: string
                     example: ACCOUNT_DISABLED
@@ -292,12 +292,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Too Many Attempts.'
+                  message: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code: TOO_MANY_REQUESTS
                 properties:
                   message:
                     type: string
-                    example: 'Too Many Attempts.'
+                    example: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code:
                     type: string
                     example: TOO_MANY_REQUESTS
@@ -341,12 +341,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: Unauthenticated.
+                  message: 'Kamu belum masuk. Silakan masuk dulu.'
                   code: UNAUTHENTICATED
                 properties:
                   message:
                     type: string
-                    example: Unauthenticated.
+                    example: 'Kamu belum masuk. Silakan masuk dulu.'
                   code:
                     type: string
                     example: UNAUTHENTICATED
@@ -769,15 +769,15 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     lat:
-                      - 'The lat field is required when sort is distance.'
+                      - 'Latitude wajib diisi jika urutan adalah distance.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -787,7 +787,7 @@ paths:
                       lat:
                         type: array
                         example:
-                          - 'The lat field is required when sort is distance.'
+                          - 'Latitude wajib diisi jika urutan adalah distance.'
                         items:
                           type: string
       tags:
@@ -832,7 +832,7 @@ paths:
                 sort:
                   type: string
                   description: ''
-                  example: rating
+                  example: name
                   enum:
                     - distance
                     - rating
@@ -965,15 +965,15 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     lat:
-                      - 'The lat field is required.'
+                      - 'Latitude wajib diisi.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -983,7 +983,7 @@ paths:
                       lat:
                         type: array
                         example:
-                          - 'The lat field is required.'
+                          - 'Latitude wajib diisi.'
                         items:
                           type: string
       tags:
@@ -1137,15 +1137,15 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     bbox:
-                      - 'The bbox must be west,south,east,north with west < east and south < north.'
+                      - 'Area peta tidak valid. Gunakan barat,selatan,timur,utara dengan barat < timur dan selatan < utara.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -1155,7 +1155,7 @@ paths:
                       bbox:
                         type: array
                         example:
-                          - 'The bbox must be west,south,east,north with west < east and south < north.'
+                          - 'Area peta tidak valid. Gunakan barat,selatan,timur,utara dengan barat < timur dan selatan < utara.'
                         items:
                           type: string
       tags:
@@ -1342,12 +1342,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Resource not found.'
+                  message: 'Data tidak ditemukan.'
                   code: NOT_FOUND
                 properties:
                   message:
                     type: string
-                    example: 'Resource not found.'
+                    example: 'Data tidak ditemukan.'
                   code:
                     type: string
                     example: NOT_FOUND
@@ -1489,12 +1489,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Resource not found.'
+                  message: 'Data tidak ditemukan.'
                   code: NOT_FOUND
                 properties:
                   message:
                     type: string
-                    example: 'Resource not found.'
+                    example: 'Data tidak ditemukan.'
                   code:
                     type: string
                     example: NOT_FOUND
@@ -1505,7 +1505,7 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'This place is too far to walk. Try the driving route.'
+                  message: 'Tempat ini terlalu jauh untuk berjalan kaki. Coba rute berkendara.'
                   code: ROUTE_TOO_FAR
                   details:
                     mode: walking
@@ -1514,7 +1514,7 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: 'This place is too far to walk. Try the driving route.'
+                    example: 'Tempat ini terlalu jauh untuk berjalan kaki. Coba rute berkendara.'
                   code:
                     type: string
                     example: ROUTE_TOO_FAR
@@ -1537,12 +1537,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Routing is not available right now. Please try again later.'
+                  message: 'Layanan rute sedang tidak tersedia. Coba lagi nanti.'
                   code: ROUTING_UNAVAILABLE
                 properties:
                   message:
                     type: string
-                    example: 'Routing is not available right now. Please try again later.'
+                    example: 'Layanan rute sedang tidak tersedia. Coba lagi nanti.'
                   code:
                     type: string
                     example: ROUTING_UNAVAILABLE
@@ -1566,7 +1566,7 @@ paths:
                 mode:
                   type: string
                   description: ''
-                  example: walking
+                  example: driving
                   enum:
                     - walking
                     - driving
@@ -1867,12 +1867,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Resource not found.'
+                  message: 'Data tidak ditemukan.'
                   code: NOT_FOUND
                 properties:
                   message:
                     type: string
-                    example: 'Resource not found.'
+                    example: 'Data tidak ditemukan.'
                   code:
                     type: string
                     example: NOT_FOUND
@@ -1883,14 +1883,14 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'You already checked in here today.'
+                  message: 'Kamu sudah check-in di sini hari ini.'
                   code: ALREADY_CHECKED_IN
                   details:
                     check_in_date: '2026-11-10'
                 properties:
                   message:
                     type: string
-                    example: 'You already checked in here today.'
+                    example: 'Kamu sudah check-in di sini hari ini.'
                   code:
                     type: string
                     example: ALREADY_CHECKED_IN
@@ -1907,7 +1907,7 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'You are too far from this place to check in.'
+                  message: 'Kamu terlalu jauh dari tempat ini untuk check-in.'
                   code: CHECKIN_OUT_OF_RANGE
                   details:
                     distance_m: 312
@@ -1915,7 +1915,7 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: 'You are too far from this place to check in.'
+                    example: 'Kamu terlalu jauh dari tempat ini untuk check-in.'
                   code:
                     type: string
                     example: CHECKIN_OUT_OF_RANGE
@@ -1935,12 +1935,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Too Many Attempts.'
+                  message: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code: TOO_MANY_REQUESTS
                 properties:
                   message:
                     type: string
-                    example: 'Too Many Attempts.'
+                    example: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code:
                     type: string
                     example: TOO_MANY_REQUESTS
@@ -2002,7 +2002,7 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     token:
@@ -2010,7 +2010,7 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -2447,12 +2447,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Resource not found.'
+                  message: 'Data tidak ditemukan.'
                   code: NOT_FOUND
                 properties:
                   message:
                     type: string
-                    example: 'Resource not found.'
+                    example: 'Data tidak ditemukan.'
                   code:
                     type: string
                     example: NOT_FOUND
@@ -2525,12 +2525,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: Unauthenticated.
+                  message: 'Kamu belum masuk. Silakan masuk dulu.'
                   code: UNAUTHENTICATED
                 properties:
                   message:
                     type: string
-                    example: Unauthenticated.
+                    example: 'Kamu belum masuk. Silakan masuk dulu.'
                   code:
                     type: string
                     example: UNAUTHENTICATED
@@ -2541,12 +2541,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'This account has been disabled.'
+                  message: 'Akun ini dinonaktifkan.'
                   code: ACCOUNT_DISABLED
                 properties:
                   message:
                     type: string
-                    example: 'This account has been disabled.'
+                    example: 'Akun ini dinonaktifkan.'
                   code:
                     type: string
                     example: ACCOUNT_DISABLED
@@ -2609,15 +2609,15 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     username:
-                      - 'The username has already been taken.'
+                      - 'Username ini sudah dipakai.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -2627,7 +2627,7 @@ paths:
                       username:
                         type: array
                         example:
-                          - 'The username has already been taken.'
+                          - 'Username ini sudah dipakai.'
                         items:
                           type: string
       tags:
@@ -2660,7 +2660,7 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     password:
@@ -2668,7 +2668,7 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -2710,7 +2710,7 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     current_password:
@@ -2718,7 +2718,7 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -2738,12 +2738,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Too Many Attempts.'
+                  message: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code: TOO_MANY_REQUESTS
                 properties:
                   message:
                     type: string
-                    example: 'Too Many Attempts.'
+                    example: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code:
                     type: string
                     example: TOO_MANY_REQUESTS
@@ -2905,12 +2905,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Resource not found.'
+                  message: 'Data tidak ditemukan.'
                   code: NOT_FOUND
                 properties:
                   message:
                     type: string
-                    example: 'Resource not found.'
+                    example: 'Data tidak ditemukan.'
                   code:
                     type: string
                     example: NOT_FOUND
@@ -3044,12 +3044,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Check in at this place before you review it.'
+                  message: 'Check-in dulu di tempat ini sebelum menulis ulasan.'
                   code: REVIEW_REQUIRES_CHECK_IN
                 properties:
                   message:
                     type: string
-                    example: 'Check in at this place before you review it.'
+                    example: 'Check-in dulu di tempat ini sebelum menulis ulasan.'
                   code:
                     type: string
                     example: REVIEW_REQUIRES_CHECK_IN
@@ -3060,12 +3060,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Resource not found.'
+                  message: 'Data tidak ditemukan.'
                   code: NOT_FOUND
                 properties:
                   message:
                     type: string
-                    example: 'Resource not found.'
+                    example: 'Data tidak ditemukan.'
                   code:
                     type: string
                     example: NOT_FOUND
@@ -3076,14 +3076,14 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'You already reviewed this place. Edit your review instead.'
+                  message: 'Kamu sudah mengulas tempat ini. Ubah ulasanmu saja.'
                   code: REVIEW_ALREADY_EXISTS
                   details:
                     review_id: 7
                 properties:
                   message:
                     type: string
-                    example: 'You already reviewed this place. Edit your review instead.'
+                    example: 'Kamu sudah mengulas tempat ini. Ubah ulasanmu saja.'
                   code:
                     type: string
                     example: REVIEW_ALREADY_EXISTS
@@ -3100,7 +3100,7 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     rating:
@@ -3108,7 +3108,7 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -3128,12 +3128,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Too Many Attempts.'
+                  message: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code: TOO_MANY_REQUESTS
                 properties:
                   message:
                     type: string
-                    example: 'Too Many Attempts.'
+                    example: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code:
                     type: string
                     example: TOO_MANY_REQUESTS
@@ -3264,12 +3264,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Resource not found.'
+                  message: 'Data tidak ditemukan.'
                   code: NOT_FOUND
                 properties:
                   message:
                     type: string
-                    example: 'Resource not found.'
+                    example: 'Data tidak ditemukan.'
                   code:
                     type: string
                     example: NOT_FOUND
@@ -3280,7 +3280,7 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'Data yang dikirim tidak valid.'
                   code: VALIDATION_FAILED
                   errors:
                     rating:
@@ -3288,7 +3288,7 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'Data yang dikirim tidak valid.'
                   code:
                     type: string
                     example: VALIDATION_FAILED
@@ -3308,12 +3308,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Too Many Attempts.'
+                  message: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code: TOO_MANY_REQUESTS
                 properties:
                   message:
                     type: string
-                    example: 'Too Many Attempts.'
+                    example: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code:
                     type: string
                     example: TOO_MANY_REQUESTS
@@ -3366,12 +3366,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Resource not found.'
+                  message: 'Data tidak ditemukan.'
                   code: NOT_FOUND
                 properties:
                   message:
                     type: string
-                    example: 'Resource not found.'
+                    example: 'Data tidak ditemukan.'
                   code:
                     type: string
                     example: NOT_FOUND
@@ -3382,12 +3382,12 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'Too Many Attempts.'
+                  message: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code: TOO_MANY_REQUESTS
                 properties:
                   message:
                     type: string
-                    example: 'Too Many Attempts.'
+                    example: 'Terlalu banyak percobaan. Coba lagi nanti.'
                   code:
                     type: string
                     example: TOO_MANY_REQUESTS

@@ -13,7 +13,7 @@ class ApiErrorFormatTest extends TestCase
     {
         $this->getJson('/api/v1/does-not-exist')
             ->assertNotFound()
-            ->assertExactJson(['message' => 'Resource not found.', 'code' => 'NOT_FOUND']);
+            ->assertExactJson(['message' => 'Data tidak ditemukan.', 'code' => 'NOT_FOUND']);
     }
 
     public function test_wrong_http_method_uses_the_error_envelope(): void
@@ -41,7 +41,7 @@ class ApiErrorFormatTest extends TestCase
 
         $this->getJson('/api/v1/_secret')
             ->assertUnauthorized()
-            ->assertExactJson(['message' => 'Unauthenticated.', 'code' => 'UNAUTHENTICATED']);
+            ->assertExactJson(['message' => 'Kamu belum masuk. Silakan masuk dulu.', 'code' => 'UNAUTHENTICATED']);
     }
 
     public function test_forbidden_requests_use_the_error_envelope(): void
@@ -82,7 +82,7 @@ class ApiErrorFormatTest extends TestCase
         $response = $this->getJson('/api/v1/_boom');
 
         $response->assertStatus(500)
-            ->assertExactJson(['message' => 'Server error.', 'code' => 'SERVER_ERROR']);
+            ->assertExactJson(['message' => 'Terjadi kesalahan di server.', 'code' => 'SERVER_ERROR']);
         $this->assertStringNotContainsString('secret detail', $response->getContent());
     }
 }

@@ -341,11 +341,11 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;username&quot;: [
-            &quot;The username has already been taken.&quot;
+            &quot;Username ini sudah dipakai.&quot;
         ]
     }
 }</code>
@@ -356,7 +356,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Too Many Attempts.&quot;,
+    &quot;message&quot;: &quot;Terlalu banyak percobaan. Coba lagi nanti.&quot;,
     &quot;code&quot;: &quot;TOO_MANY_REQUESTS&quot;
 }</code>
  </pre>
@@ -572,7 +572,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The email or password is incorrect.&quot;,
+    &quot;message&quot;: &quot;Email atau password salah.&quot;,
     &quot;code&quot;: &quot;INVALID_CREDENTIALS&quot;
 }</code>
  </pre>
@@ -582,7 +582,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;This account has been disabled.&quot;,
+    &quot;message&quot;: &quot;Akun ini dinonaktifkan.&quot;,
     &quot;code&quot;: &quot;ACCOUNT_DISABLED&quot;
 }</code>
  </pre>
@@ -592,7 +592,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Too Many Attempts.&quot;,
+    &quot;message&quot;: &quot;Terlalu banyak percobaan. Coba lagi nanti.&quot;,
     &quot;code&quot;: &quot;TOO_MANY_REQUESTS&quot;
 }</code>
  </pre>
@@ -753,7 +753,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated.&quot;,
+    &quot;message&quot;: &quot;Kamu belum masuk. Silakan masuk dulu.&quot;,
     &quot;code&quot;: &quot;UNAUTHENTICATED&quot;
 }</code>
  </pre>
@@ -1208,7 +1208,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"lat\": -90,
     \"lng\": -179,
     \"max_distance_m\": 17,
-    \"sort\": \"rating\",
+    \"sort\": \"name\",
     \"per_page\": 1
 }"
 </code></pre></div>
@@ -1246,7 +1246,7 @@ let body = {
     "lat": -90,
     "lng": -179,
     "max_distance_m": 17,
-    "sort": "rating",
+    "sort": "name",
     "per_page": 1
 };
 
@@ -1302,11 +1302,11 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;lat&quot;: [
-            &quot;The lat field is required when sort is distance.&quot;
+            &quot;Latitude wajib diisi jika urutan adalah distance.&quot;
         ]
     }
 }</code>
@@ -1584,10 +1584,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="sort"                data-endpoint="GETapi-v1-cafes"
-               value="rating"
+               value="name"
                data-component="body">
     <br>
-<p>Example: <code>rating</code></p>
+<p>Example: <code>name</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>distance</code></li> <li><code>rating</code></li> <li><code>name</code></li></ul>
         </div>
@@ -1696,11 +1696,11 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;lat&quot;: [
-            &quot;The lat field is required.&quot;
+            &quot;Latitude wajib diisi.&quot;
         ]
     }
 }</code>
@@ -1960,11 +1960,11 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;bbox&quot;: [
-            &quot;The bbox must be west,south,east,north with west &lt; east and south &lt; north.&quot;
+            &quot;Area peta tidak valid. Gunakan barat,selatan,timur,utara dengan barat &lt; timur dan selatan &lt; utara.&quot;
         ]
     }
 }</code>
@@ -2324,7 +2324,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;message&quot;: &quot;Data tidak ditemukan.&quot;,
     &quot;code&quot;: &quot;NOT_FOUND&quot;
 }</code>
  </pre>
@@ -2498,7 +2498,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"lat\": -89,
     \"lng\": -179,
-    \"mode\": \"walking\"
+    \"mode\": \"driving\"
 }"
 </code></pre></div>
 
@@ -2525,7 +2525,7 @@ const headers = {
 let body = {
     "lat": -89,
     "lng": -179,
-    "mode": "walking"
+    "mode": "driving"
 };
 
 fetch(url, {
@@ -2577,7 +2577,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;message&quot;: &quot;Data tidak ditemukan.&quot;,
     &quot;code&quot;: &quot;NOT_FOUND&quot;
 }</code>
  </pre>
@@ -2587,7 +2587,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;This place is too far to walk. Try the driving route.&quot;,
+    &quot;message&quot;: &quot;Tempat ini terlalu jauh untuk berjalan kaki. Coba rute berkendara.&quot;,
     &quot;code&quot;: &quot;ROUTE_TOO_FAR&quot;,
     &quot;details&quot;: {
         &quot;mode&quot;: &quot;walking&quot;,
@@ -2602,7 +2602,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Routing is not available right now. Please try again later.&quot;,
+    &quot;message&quot;: &quot;Layanan rute sedang tidak tersedia. Coba lagi nanti.&quot;,
     &quot;code&quot;: &quot;ROUTING_UNAVAILABLE&quot;
 }</code>
  </pre>
@@ -2772,10 +2772,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="mode"                data-endpoint="GETapi-v1-cafes--id--route"
-               value="walking"
+               value="driving"
                data-component="body">
     <br>
-<p>Example: <code>walking</code></p>
+<p>Example: <code>driving</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>walking</code></li> <li><code>driving</code></li></ul>
         </div>
@@ -3102,7 +3102,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;message&quot;: &quot;Data tidak ditemukan.&quot;,
     &quot;code&quot;: &quot;NOT_FOUND&quot;
 }</code>
  </pre>
@@ -3112,7 +3112,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;You already checked in here today.&quot;,
+    &quot;message&quot;: &quot;Kamu sudah check-in di sini hari ini.&quot;,
     &quot;code&quot;: &quot;ALREADY_CHECKED_IN&quot;,
     &quot;details&quot;: {
         &quot;check_in_date&quot;: &quot;2026-11-10&quot;
@@ -3125,7 +3125,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;You are too far from this place to check in.&quot;,
+    &quot;message&quot;: &quot;Kamu terlalu jauh dari tempat ini untuk check-in.&quot;,
     &quot;code&quot;: &quot;CHECKIN_OUT_OF_RANGE&quot;,
     &quot;details&quot;: {
         &quot;distance_m&quot;: 312,
@@ -3139,7 +3139,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Too Many Attempts.&quot;,
+    &quot;message&quot;: &quot;Terlalu banyak percobaan. Coba lagi nanti.&quot;,
     &quot;code&quot;: &quot;TOO_MANY_REQUESTS&quot;
 }</code>
  </pre>
@@ -3373,7 +3373,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;token&quot;: [
@@ -4504,7 +4504,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;message&quot;: &quot;Data tidak ditemukan.&quot;,
     &quot;code&quot;: &quot;NOT_FOUND&quot;
 }</code>
  </pre>
@@ -4675,7 +4675,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated.&quot;,
+    &quot;message&quot;: &quot;Kamu belum masuk. Silakan masuk dulu.&quot;,
     &quot;code&quot;: &quot;UNAUTHENTICATED&quot;
 }</code>
  </pre>
@@ -4685,7 +4685,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;This account has been disabled.&quot;,
+    &quot;message&quot;: &quot;Akun ini dinonaktifkan.&quot;,
     &quot;code&quot;: &quot;ACCOUNT_DISABLED&quot;
 }</code>
  </pre>
@@ -4849,11 +4849,11 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;username&quot;: [
-            &quot;The username has already been taken.&quot;
+            &quot;Username ini sudah dipakai.&quot;
         ]
     }
 }</code>
@@ -5027,7 +5027,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;password&quot;: [
@@ -5191,7 +5191,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;current_password&quot;: [
@@ -5206,7 +5206,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Too Many Attempts.&quot;,
+    &quot;message&quot;: &quot;Terlalu banyak percobaan. Coba lagi nanti.&quot;,
     &quot;code&quot;: &quot;TOO_MANY_REQUESTS&quot;
 }</code>
  </pre>
@@ -5422,7 +5422,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;message&quot;: &quot;Data tidak ditemukan.&quot;,
     &quot;code&quot;: &quot;NOT_FOUND&quot;
 }</code>
  </pre>
@@ -5665,7 +5665,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Check in at this place before you review it.&quot;,
+    &quot;message&quot;: &quot;Check-in dulu di tempat ini sebelum menulis ulasan.&quot;,
     &quot;code&quot;: &quot;REVIEW_REQUIRES_CHECK_IN&quot;
 }</code>
  </pre>
@@ -5675,7 +5675,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;message&quot;: &quot;Data tidak ditemukan.&quot;,
     &quot;code&quot;: &quot;NOT_FOUND&quot;
 }</code>
  </pre>
@@ -5685,7 +5685,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;You already reviewed this place. Edit your review instead.&quot;,
+    &quot;message&quot;: &quot;Kamu sudah mengulas tempat ini. Ubah ulasanmu saja.&quot;,
     &quot;code&quot;: &quot;REVIEW_ALREADY_EXISTS&quot;,
     &quot;details&quot;: {
         &quot;review_id&quot;: 7
@@ -5698,7 +5698,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;rating&quot;: [
@@ -5713,7 +5713,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Too Many Attempts.&quot;,
+    &quot;message&quot;: &quot;Terlalu banyak percobaan. Coba lagi nanti.&quot;,
     &quot;code&quot;: &quot;TOO_MANY_REQUESTS&quot;
 }</code>
  </pre>
@@ -5933,7 +5933,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;message&quot;: &quot;Data tidak ditemukan.&quot;,
     &quot;code&quot;: &quot;NOT_FOUND&quot;
 }</code>
  </pre>
@@ -5943,7 +5943,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;Data yang dikirim tidak valid.&quot;,
     &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
     &quot;errors&quot;: {
         &quot;rating&quot;: [
@@ -5958,7 +5958,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Too Many Attempts.&quot;,
+    &quot;message&quot;: &quot;Terlalu banyak percobaan. Coba lagi nanti.&quot;,
     &quot;code&quot;: &quot;TOO_MANY_REQUESTS&quot;
 }</code>
  </pre>
@@ -6142,7 +6142,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Resource not found.&quot;,
+    &quot;message&quot;: &quot;Data tidak ditemukan.&quot;,
     &quot;code&quot;: &quot;NOT_FOUND&quot;
 }</code>
  </pre>
@@ -6152,7 +6152,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Too Many Attempts.&quot;,
+    &quot;message&quot;: &quot;Terlalu banyak percobaan. Coba lagi nanti.&quot;,
     &quot;code&quot;: &quot;TOO_MANY_REQUESTS&quot;
 }</code>
  </pre>

@@ -31,10 +31,10 @@ class CheckInController extends Controller
      * @bodyParam is_mock boolean Whether Android flagged the location as mocked. Recorded for review; advisory only. Example: false
      *
      * @response 201 {"data":{"id":5,"cafe":{"id":12,"name":"Bean Spot","category":{"id":1,"name":"Kafe","slug":"kafe"}},"checked_in_at":"2026-11-10T03:00:00+00:00","check_in_date":"2026-11-10","distance_m":75,"points_awarded":10,"total_points":40,"rank":{"before":9,"after":7},"new_badges":[{"id":2,"code":"coffee_lover","name":"Penikmat Kopi","description":"5 check-in","icon":"🔥"}]}}
-     * @response 404 {"message":"Resource not found.","code":"NOT_FOUND"}
-     * @response 409 {"message":"You already checked in here today.","code":"ALREADY_CHECKED_IN","details":{"check_in_date":"2026-11-10"}}
-     * @response 422 {"message":"You are too far from this place to check in.","code":"CHECKIN_OUT_OF_RANGE","details":{"distance_m":312,"radius_m":100}}
-     * @response 429 {"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}
+     * @response 404 {"message":"Data tidak ditemukan.","code":"NOT_FOUND"}
+     * @response 409 {"message":"Kamu sudah check-in di sini hari ini.","code":"ALREADY_CHECKED_IN","details":{"check_in_date":"2026-11-10"}}
+     * @response 422 {"message":"Kamu terlalu jauh dari tempat ini untuk check-in.","code":"CHECKIN_OUT_OF_RANGE","details":{"distance_m":312,"radius_m":100}}
+     * @response 429 {"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}
      */
     public function store(StoreCheckInRequest $request, CheckInService $checkIns, int $id): JsonResponse
     {

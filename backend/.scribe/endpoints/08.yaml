@@ -97,7 +97,7 @@ endpoints:
       -
         custom: []
         status: 404
-        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        content: '{"message":"Data tidak ditemukan.","code":"NOT_FOUND"}'
         headers: []
         description: ''
     responseFields: []
@@ -180,31 +180,31 @@ endpoints:
       -
         custom: []
         status: 403
-        content: '{"message":"Check in at this place before you review it.","code":"REVIEW_REQUIRES_CHECK_IN"}'
+        content: '{"message":"Check-in dulu di tempat ini sebelum menulis ulasan.","code":"REVIEW_REQUIRES_CHECK_IN"}'
         headers: []
         description: ''
       -
         custom: []
         status: 404
-        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        content: '{"message":"Data tidak ditemukan.","code":"NOT_FOUND"}'
         headers: []
         description: ''
       -
         custom: []
         status: 409
-        content: '{"message":"You already reviewed this place. Edit your review instead.","code":"REVIEW_ALREADY_EXISTS","details":{"review_id":7}}'
+        content: '{"message":"Kamu sudah mengulas tempat ini. Ubah ulasanmu saja.","code":"REVIEW_ALREADY_EXISTS","details":{"review_id":7}}'
         headers: []
         description: ''
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"rating":["The rating field must be between 1 and 5."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"rating":["The rating field must be between 1 and 5."]}}'
         headers: []
         description: ''
       -
         custom: []
         status: 429
-        content: '{"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}'
+        content: '{"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}'
         headers: []
         description: ''
     responseFields: []
@@ -293,19 +293,19 @@ endpoints:
       -
         custom: []
         status: 404
-        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        content: '{"message":"Data tidak ditemukan.","code":"NOT_FOUND"}'
         headers: []
         description: ''
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"rating":["The rating field is required."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"rating":["The rating field is required."]}}'
         headers: []
         description: ''
       -
         custom: []
         status: 429
-        content: '{"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}'
+        content: '{"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}'
         headers: []
         description: ''
     responseFields: []
@@ -364,13 +364,13 @@ endpoints:
       -
         custom: []
         status: 404
-        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        content: '{"message":"Data tidak ditemukan.","code":"NOT_FOUND"}'
         headers: []
         description: ''
       -
         custom: []
         status: 429
-        content: '{"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}'
+        content: '{"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}'
         headers: []
         description: ''
     responseFields: []

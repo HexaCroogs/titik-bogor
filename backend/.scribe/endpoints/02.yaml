@@ -37,13 +37,13 @@ endpoints:
       -
         custom: []
         status: 401
-        content: '{"message":"Unauthenticated.","code":"UNAUTHENTICATED"}'
+        content: '{"message":"Kamu belum masuk. Silakan masuk dulu.","code":"UNAUTHENTICATED"}'
         headers: []
         description: ''
       -
         custom: []
         status: 403
-        content: '{"message":"This account has been disabled.","code":"ACCOUNT_DISABLED"}'
+        content: '{"message":"Akun ini dinonaktifkan.","code":"ACCOUNT_DISABLED"}'
         headers: []
         description: ''
     responseFields: []
@@ -115,7 +115,7 @@ endpoints:
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"username":["The username has already been taken."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"username":["Username ini sudah dipakai."]}}'
         headers: []
         description: ''
     responseFields: []
@@ -168,7 +168,7 @@ endpoints:
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"password":["The password is incorrect."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"password":["The password is incorrect."]}}'
         headers: []
         description: ''
     responseFields: []
@@ -233,13 +233,13 @@ endpoints:
       -
         custom: []
         status: 422
-        content: '{"message":"The given data was invalid.","code":"VALIDATION_FAILED","errors":{"current_password":["The password is incorrect."]}}'
+        content: '{"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"current_password":["The password is incorrect."]}}'
         headers: []
         description: ''
       -
         custom: []
         status: 429
-        content: '{"message":"Too Many Attempts.","code":"TOO_MANY_REQUESTS"}'
+        content: '{"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}'
         headers: []
         description: ''
     responseFields: []

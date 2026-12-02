@@ -214,7 +214,7 @@ endpoints:
       -
         custom: []
         status: 404
-        content: '{"message":"Resource not found.","code":"NOT_FOUND"}'
+        content: '{"message":"Data tidak ditemukan.","code":"NOT_FOUND"}'
         headers: []
         description: ''
     responseFields: []
