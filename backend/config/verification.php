@@ -18,4 +18,16 @@ return [
     // keeps guessing a code from being worth anybody's time.
     'max_codes_per_hour' => 5,
 
+    // Sign-up checks that the email's domain really receives mail (so "a@asdf.xyz" is refused).
+    // Needs working DNS on the server. Set EMAIL_DNS_CHECK=false in .env to switch it off.
+    // Off while running tests, which have no network.
+    'check_dns' => (bool) env('EMAIL_DNS_CHECK', env('APP_ENV') !== 'testing'),
+
+    // A sign-up that was never confirmed with its code is forgotten after this many hours.
+    'pending_registration_hours' => 24,
+
+    // Accounts that never verified their email are deleted after this many days
+    // (php artisan accounts:prune-unverified, scheduled daily).
+    'unverified_account_days' => 7,
+
 ];

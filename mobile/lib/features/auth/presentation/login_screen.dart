@@ -115,6 +115,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           textAlign: TextAlign.center,
                           style: textTheme.bodyMedium?.copyWith(color: AppColors.red),
                         ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          key: const Key('go-forgot'),
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          onPressed: _submitting ? null : () => context.push('/forgot-password'),
+                          child: const Text(AppStrings.forgotLink),
+                        ),
+                      ),
                       RiseIn(
                         key: const ValueKey('rise-button'),
                         index: 3,

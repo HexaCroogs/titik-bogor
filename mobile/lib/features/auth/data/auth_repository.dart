@@ -14,17 +14,37 @@ class AuthRepository {
 
   static const _deviceName = 'mobile';
 
-  Future<AppUser> register({
+  /// Step one of signing up: the server checks the details and emails a 6-digit code.
+  /// No account exists yet; see [confirmRegistration].
+  Future<void> register({
     required String name,
     required String username,
     required String email,
     required String password,
   }) {
-    return _authenticate('/auth/register', {
-      'name': name,
-      'username': username,
-      'email': email,
-      'password': password,
+    return guardApi(() async {
+      await _dio.post<void>(
+        '/auth/register',
+        data: {
+          'name': name,
+          'username': username,
+          'email': email,
+          'password': password,
+          'device_name': _deviceName,
+        },
+      );
+    });
+  }
+
+  /// Step two: the code from the email makes the account and signs the user in.
+  Future<AppUser> confirmRegistration({required String email, required String code}) {
+    return _authenticate('/auth/register/confirm', {'email': email, 'code': code});
+  }
+
+  /// Emails a new code for a sign-up that is waiting for one.
+  Future<void> resendRegistrationCode(String email) {
+    return guardApi(() async {
+      await _dio.post<void>('/auth/register/resend', data: {'email': email});
     });
   }
 

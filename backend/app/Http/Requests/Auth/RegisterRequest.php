@@ -30,10 +30,13 @@ class RegisterRequest extends FormRequest
      */
     public function rules(): array
     {
+        // With the DNS check, an address on a domain that cannot receive mail is refused.
+        $emailRule = config('verification.check_dns') ? 'email:rfc,dns' : 'email';
+
         return [
             'name' => ['required', 'string', 'max:100'],
             'username' => ['required', ...UsernameRules::make()],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'email' => ['required', 'string', $emailRule, 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', Password::min(8)->letters()->numbers()],
             'device_name' => ['nullable', 'string', 'max:100'],
         ];

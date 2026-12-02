@@ -23,6 +23,7 @@ enum CheckInProblem {
   locationTimeout,
   notFound,
   rateLimited,
+  emailNotVerified,
   offline,
   other,
 }
@@ -51,6 +52,8 @@ class CheckInFailure {
         return const CheckInFailure(CheckInProblem.notFound);
       case 'TOO_MANY_REQUESTS':
         return const CheckInFailure(CheckInProblem.rateLimited);
+      case 'EMAIL_NOT_VERIFIED':
+        return const CheckInFailure(CheckInProblem.emailNotVerified);
       case 'NETWORK_ERROR':
         return const CheckInFailure(CheckInProblem.offline);
       default:
@@ -139,11 +142,30 @@ class CheckInController extends Notifier<CheckInState> {
     }
   }
 
+  /// Admins and verified users may check in. The phone's copy of the user could be out of date
+  /// (verified on another device), so an unverified user is loaded again before being refused.
+  Future<bool> _emailIsVerified() async {
+    final user = ref.read(authControllerProvider).value;
+
+    if (user == null || user.emailVerified || user.isAdmin) return true;
+
+    await ref.read(authControllerProvider.notifier).refreshUser();
+
+    final fresh = ref.read(authControllerProvider).value;
+
+    return fresh == null || fresh.emailVerified || fresh.isAdmin;
+  }
+
   Future<CheckInState> _attempt(int cafeId) async {
     final service = ref.read(locationServiceProvider);
     final repository = ref.read(checkInRepositoryProvider);
 
     try {
+      // The server refuses check-ins until the email is verified. Say so before asking for location.
+      if (!await _emailIsVerified()) {
+        return const CheckInFailed(CheckInFailure(CheckInProblem.emailNotVerified));
+      }
+
       final status = await service.requestPermission();
 
       if (status != LocationStatus.granted) {

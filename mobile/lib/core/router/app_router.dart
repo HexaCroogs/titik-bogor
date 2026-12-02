@@ -3,9 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/auth_controller.dart';
+import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/register_code_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
+import '../../features/auth/presentation/reset_password_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/auth/presentation/verify_email_screen.dart';
+import '../../features/auth/presentation/verify_prompt.dart';
 import '../../features/cafes/presentation/cafe_detail_screen.dart';
 import '../../features/checkins/presentation/check_in_screen.dart';
 import '../../features/directions/presentation/directions_screen.dart';
@@ -26,6 +31,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(authControllerProvider, (_, _) => changed.value++);
   ref.listen(onboardingControllerProvider, (_, _) => changed.value++);
   ref.listen(splashMinimumProvider, (_, _) => changed.value++);
+  ref.listen(verifyPromptProvider, (_, _) => changed.value++);
   ref.onDispose(changed.dispose);
 
   final router = GoRouter(
@@ -47,9 +53,27 @@ final routerProvider = Provider<GoRouter>((ref) {
         return location == '/splash' ? null : '/splash';
       }
 
-      const authRoutes = {'/login', '/register'};
+      const authRoutes = {
+        '/login',
+        '/register',
+        '/register/verify',
+        '/forgot-password',
+        '/reset-password',
+      };
 
-      if (auth.value != null) {
+      final user = auth.value;
+
+      if (user != null) {
+        // Nobody gets past the code screen until the email is verified (admins are exempt).
+        final needsVerify = !user.emailVerified && !user.isAdmin;
+
+        if (needsVerify) {
+          return location == '/verify-email' ? null : '/verify-email';
+        }
+
+        // Verified (or an admin): nothing to do on the code screen.
+        if (!needsVerify && location == '/verify-email') return '/';
+
         final leaving = authRoutes.contains(location) ||
             location == '/splash' ||
             location == '/onboarding';
@@ -80,6 +104,28 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/register',
         pageBuilder: (context, state) => slidePage(state, const RegisterScreen()),
+      ),
+      GoRoute(
+        path: '/register/verify',
+        pageBuilder: (context, state) => slidePage(
+          state,
+          RegisterCodeScreen(email: state.extra is String ? state.extra! as String : ''),
+        ),
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        pageBuilder: (context, state) => slidePage(state, const ForgotPasswordScreen()),
+      ),
+      GoRoute(
+        path: '/reset-password',
+        pageBuilder: (context, state) => slidePage(
+          state,
+          ResetPasswordScreen(email: state.extra is String ? state.extra! as String : ''),
+        ),
+      ),
+      GoRoute(
+        path: '/verify-email',
+        pageBuilder: (context, state) => slidePage(state, const VerifyEmailScreen()),
       ),
       // Full screen, above the bottom navigation bar.
       GoRoute(

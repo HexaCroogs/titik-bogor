@@ -94,6 +94,7 @@ class _ReviewSheetState extends ConsumerState<ReviewSheet> {
     return switch (error.code) {
       'REVIEW_REQUIRES_CHECK_IN' => AppStrings.reviewNeedsCheckInError,
       'REVIEW_ALREADY_EXISTS' => AppStrings.reviewAlreadyExists,
+      'EMAIL_NOT_VERIFIED' => AppStrings.emailNotVerifiedError,
       'TOO_MANY_REQUESTS' => AppStrings.rateLimitBody,
       'NETWORK_ERROR' => AppStrings.offlineBody,
       'NOT_FOUND' => AppStrings.notFoundBody,

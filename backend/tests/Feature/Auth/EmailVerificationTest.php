@@ -8,7 +8,6 @@ use App\Models\User;
 use App\Services\Auth\EmailCodes;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
-use RuntimeException;
 use Tests\TestCase;
 
 class EmailVerificationTest extends TestCase
@@ -25,47 +24,17 @@ class EmailVerificationTest extends TestCase
         return $mails->last()->code;
     }
 
-    /** @return array<string, string> */
-    private function registration(array $overrides = []): array
+    /** An account from before sign-ups waited for their code: not verified yet. */
+    private function unverifiedToken(string $email = 'fauzan@example.com'): string
     {
-        return [
-            'name' => 'Fauzan',
-            'username' => 'fauzan_ngopi',
-            'email' => 'fauzan@example.com',
-            'password' => 'secret-pass-123',
-            ...$overrides,
-        ];
-    }
-
-    public function test_registering_emails_a_code_and_starts_unverified(): void
-    {
-        Mail::fake();
-
-        $this->postJson('/api/v1/auth/register', $this->registration())
-            ->assertCreated()
-            ->assertJsonPath('data.user.email_verified', false);
-
-        $user = User::where('email', 'fauzan@example.com')->firstOrFail();
-        $this->assertNull($user->email_verified_at);
-
-        Mail::assertQueued(EmailCodeMail::class, fn (EmailCodeMail $mail) => $mail->hasTo('fauzan@example.com')
-            && $mail->purpose === EmailCodes::VERIFY
-            && preg_match('/^\d{6}$/', $mail->code) === 1);
-    }
-
-    public function test_registering_still_works_when_the_mail_server_is_down(): void
-    {
-        Mail::shouldReceive('to')->andThrow(new RuntimeException('connection refused'));
-
-        $this->postJson('/api/v1/auth/register', $this->registration())->assertCreated();
-
-        $this->assertDatabaseHas('users', ['email' => 'fauzan@example.com']);
+        return User::factory()->unverified()->create(['email' => $email])->createToken('test')->plainTextToken;
     }
 
     public function test_the_right_code_verifies_the_email(): void
     {
         Mail::fake();
-        $token = $this->postJson('/api/v1/auth/register', $this->registration())->json('data.token');
+        $token = $this->unverifiedToken();
+        $this->withToken($token)->postJson('/api/v1/auth/email/resend')->assertNoContent();
 
         $this->withToken($token)
             ->postJson('/api/v1/auth/email/verify', ['code' => $this->emailedCode()])
@@ -79,7 +48,8 @@ class EmailVerificationTest extends TestCase
     public function test_a_wrong_code_is_refused_and_a_code_works_only_once(): void
     {
         Mail::fake();
-        $token = $this->postJson('/api/v1/auth/register', $this->registration())->json('data.token');
+        $token = $this->unverifiedToken();
+        $this->withToken($token)->postJson('/api/v1/auth/email/resend')->assertNoContent();
         $code = $this->emailedCode();
         $wrong = $code === '000000' ? '111111' : '000000';
 

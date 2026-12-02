@@ -152,6 +152,11 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
           AppStrings.rateLimitTitle,
           AppStrings.rateLimitBody,
         ),
+      CheckInProblem.emailNotVerified => (
+          _Look.error,
+          AppStrings.emailNotVerifiedTitle,
+          AppStrings.emailNotVerifiedBody,
+        ),
       CheckInProblem.offline => (_Look.error, AppStrings.offlineTitle, AppStrings.offlineBody),
       CheckInProblem.other => (
           _Look.error,
@@ -162,7 +167,8 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
 
     // Trying again only helps when something could change.
     final canRetry = failure.problem != CheckInProblem.alreadyToday &&
-        failure.problem != CheckInProblem.notFound;
+        failure.problem != CheckInProblem.notFound &&
+        failure.problem != CheckInProblem.emailNotVerified;
 
     return _Result(
       key: ValueKey('failed-${failure.problem.name}'),
@@ -171,7 +177,13 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
       title: title,
       body: body,
       actions: [
-        if (canRetry)
+        if (failure.problem == CheckInProblem.emailNotVerified)
+          AppButton(
+            key: const Key('check-in-verify'),
+            label: AppStrings.verifyEmailButton,
+            onPressed: () => context.push('/verify-email'),
+          )
+        else if (canRetry)
           AppButton(key: const Key('check-in-retry'), label: AppStrings.tryAgain, onPressed: _retry)
         else
           _backButton(),

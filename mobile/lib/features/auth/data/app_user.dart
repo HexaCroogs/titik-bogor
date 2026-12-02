@@ -13,6 +13,7 @@ class AppUser {
     this.rank,
     this.badgesCount = 0,
     this.createdAt,
+    this.emailVerified = true,
   });
 
   factory AppUser.fromJson(Map<String, dynamic> json) {
@@ -27,6 +28,8 @@ class AppUser {
       rank: json['rank'] as int?,
       badgesCount: (json['badges_count'] as int?) ?? 0,
       createdAt: DateTime.tryParse((json['created_at'] as String?) ?? '')?.toLocal(),
+      // An older server does not send this: nobody is asked to verify then.
+      emailVerified: (json['email_verified'] as bool?) ?? true,
     );
   }
 
@@ -42,6 +45,9 @@ class AppUser {
   final int? rank;
   final int badgesCount;
   final DateTime? createdAt;
+
+  /// Whether the email address was confirmed with the emailed code.
+  final bool emailVerified;
 
   bool get isAdmin => role == 'admin';
 
