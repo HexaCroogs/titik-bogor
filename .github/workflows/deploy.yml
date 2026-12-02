@@ -1,0 +1,89 @@
+name: Deploy stack
+
+# Builds the production images and starts the whole stack (web server, PHP, worker, scheduler,
+# database) on the runner, then asks it a few questions. A broken Dockerfile, compose file or
+# production setting is found in the pull request, not on the server.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/Dockerfile'
+      - 'backend/.dockerignore'
+      - 'backend/composer.json'
+      - 'backend/composer.lock'
+      - 'deploy/**'
+      - '.github/workflows/deploy.yml'
+  pull_request:
+    paths:
+      - 'backend/Dockerfile'
+      - 'backend/.dockerignore'
+      - 'backend/composer.json'
+      - 'backend/composer.lock'
+      - 'deploy/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: deploy
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Make the environment file (the domain is "localhost" here)
+        run: bash make-env.sh localhost
+
+      - name: Check the compose file
+        run: docker compose config --quiet
+
+      - name: Build the images
+        run: docker compose build app web
+
+      - name: Start the stack
+        run: docker compose up -d
+
+      - name: Wait for the web server
+        run: |
+          for i in $(seq 1 40); do
+            if curl -ksf https://localhost/up > /dev/null; then
+              echo "The server answers."
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "The server did not answer in time."
+          exit 1
+
+      - name: Migrate the database
+        run: docker compose exec -T -u www-data app php artisan migrate --force
+
+      - name: The settings are cached and the production check passes
+        run: |
+          docker compose exec -T app test -f bootstrap/cache/config.php
+          docker compose exec -T -u www-data app php artisan security:check
+
+      - name: The admin panel's files are in the image
+        run: docker compose exec -T app sh -c 'ls public/css/filament public/js/filament'
+
+      - name: Ask the server a few questions
+        run: |
+          curl -ksf https://localhost/api/v1/health
+          echo
+          curl -ksf https://localhost/privacy | grep -q "Kebijakan privasi"
+          curl -ksf -o /dev/null https://localhost/admin/login
+          curl -ksI https://localhost/up | grep -i "strict-transport-security"
+          curl -ks -o /dev/null -w '%{http_code}\n' http://localhost/privacy | grep -E '^30[1278]$'
+
+      - name: The worker and the scheduler are running
+        run: |
+          docker compose ps --status running --services | sort
+          test "$(docker compose ps --status running --services | grep -c -E '^(worker|scheduler)$')" = "2"
+
+      - name: Logs (only when something failed)
+        if: failure()
+        run: docker compose logs --no-color --tail=200

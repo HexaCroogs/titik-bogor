@@ -1,0 +1,101 @@
+# Titik Bogor in production: one server, five containers.
+#
+#   web        Caddy: https, certificates, static files; hands PHP requests to "app"
+#   app        PHP-FPM running the Laravel API and the admin panel
+#   worker     the queue worker (pushes, announcements)
+#   scheduler  the nightly jobs (data:prune, points:check, routing:check)
+#   db         PostgreSQL + PostGIS; not reachable from outside the server
+#
+# Run every command from this folder (deploy/). Settings come from deploy/.env.
+# The step-by-step guide is docs/deployment.md.
+
+name: titik-bogor-prod
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-laravel: &laravel
+  image: titik-bogor-app:latest
+  env_file: .env
+  restart: unless-stopped
+  logging: *logging
+  volumes:
+    - storage:/var/www/html/storage
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    <<: *laravel
+    build:
+      context: ../backend
+      target: app
+    # Settings are read once and kept ready; then PHP-FPM starts. A step that fails is only
+    # reported (see `docker compose logs app`), it does not stop the server.
+    command:
+      - sh
+      - -c
+      - |
+        php artisan config:cache || echo "config:cache failed"
+        php artisan view:cache || echo "view:cache failed"
+        php artisan event:cache || echo "event:cache failed"
+        php artisan route:cache || echo "route:cache failed"
+        chown -R www-data:www-data storage bootstrap/cache
+        exec php-fpm
+
+  worker:
+    <<: *laravel
+    user: www-data
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--timeout=60", "--max-time=3600"]
+
+  scheduler:
+    <<: *laravel
+    user: www-data
+    command: ["php", "artisan", "schedule:work"]
+
+  web:
+    build:
+      context: ../backend
+      target: web
+    image: titik-bogor-web:latest
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      - app
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # The certificate lives here. Losing it means asking Let's Encrypt again, which has limits.
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  storage:
+  caddy_data:
+  caddy_config:
