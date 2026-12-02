@@ -10,6 +10,7 @@ import '../../../core/widgets/app_header.dart';
 import '../../../core/widgets/app_segmented.dart';
 import '../../../core/widgets/count_up.dart';
 import '../../../core/widgets/rise_in.dart';
+import '../../about/presentation/about_links.dart';
 import '../../auth/data/app_user.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../checkins/presentation/check_in_history.dart';
@@ -149,6 +150,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ghost: true,
           onPressed: () => ref.read(authControllerProvider.notifier).logout(),
         ),
+        const AboutLinks(),
       ],
     );
   }
