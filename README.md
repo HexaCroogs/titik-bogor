@@ -2,16 +2,16 @@
 
 Bogor cafe discovery and check-in platform: browse cafes on a map, check in with a GPS-verified visit, earn points and badges, climb the leaderboard and leave reviews.
 
-> **Status:** Milestones 0 (foundation) and 1 (authentication and accounts) are complete. Next up: cafe data and admin CRUD. The full requirements, data model and roadmap are in [docs/brief.md](docs/brief.md).
+> **Status:** The app is feature-complete and in its release milestone: hardening, deployment and real-device tuning. The requirements, data model and roadmap are in [docs/brief.md](docs/brief.md).
 
-## Planned features
+## Features
 
 - Browse, search and map the cafes of Bogor, grouped into four categories
 - Check-ins verified on the server against the cafe's location (PostGIS)
 - Points, badges and a leaderboard
 - Reviews, unlocked by a check-in
 - In-app notifications and announcements
-- Admin panel for managing cafes, users and announcements
+- Admin panel for managing cafes, users, reviews and announcements
 
 ## Architecture
 
@@ -20,7 +20,8 @@ Bogor cafe discovery and check-in platform: browse cafes on a map, check in with
 | API | Laravel 13, PHP 8.3+, Sanctum token auth, base path `/api/v1` | `backend/` |
 | Database | PostgreSQL 17 + PostGIS 3.5 (Docker) | `docker/` |
 | Mobile app | Flutter (Android first), Riverpod, Dio | `mobile/` |
-| Admin panel | Filament (planned) | `backend/` |
+| Admin panel | Filament, at `/admin` | `backend/` |
+| Production | Docker Compose: Caddy (https), PHP-FPM, queue worker, scheduler, PostgreSQL | `deploy/` |
 | CI | GitHub Actions | `.github/workflows/` |
 
 ## Prerequisites
@@ -66,7 +67,7 @@ php artisan migrate
 php artisan serve
 ```
 
-Check that it works: `http://127.0.0.1:8000/api/v1/health` should return `{"data":{"status":"ok"}}`.
+Check that it works: `http://127.0.0.1:8000/api/v1/health` should return `{"data":{"status":"ok"}}`. On Windows machines where ports 8000-8010 are reserved, use `php artisan serve --port=9000`.
 
 ### 3. Mobile app
 
@@ -102,9 +103,13 @@ php artisan scribe:generate
 
 Open `backend/public/docs/index.html` in a browser. The OpenAPI spec is `backend/public/docs/openapi.yaml`.
 
+## Deployment
+
+The production setup (one small server, Docker Compose, automatic https) and the commands to deploy, back up and troubleshoot it are in [docs/deployment.md](docs/deployment.md). The public privacy policy is served by the API at `/privacy`.
+
 ## Credits
 
-Map and cafe data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. The app shows this credit on the map. When the map tiles are switched to a provider before release (`TILE_URL_TEMPLATE` in `mobile/env`), add that provider's credit through `TILE_ATTRIBUTION`.
+Map and cafe data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the ODbL. The app shows this credit on the map. OpenStreetMap's public tile server is for development only: release builds use a tile provider with a key (`TILE_URL_TEMPLATE` in `mobile/env`) and show that provider's credit through `TILE_ATTRIBUTION`.
 
 Routes are calculated by [openrouteservice.org](https://openrouteservice.org) (the credit is shown on the route screen); set `ORS_API_KEY` in `backend/.env`. Without a key, the route screen says routing is unavailable and "Buka di Google Maps" still works.
 
@@ -130,7 +135,7 @@ flutter analyze
 flutter test
 ```
 
-The same checks run on every pull request through GitHub Actions.
+The same checks run on every pull request through GitHub Actions. Changes to the Dockerfile or `deploy/` also build and start the whole production stack in CI.
 
 ## Workflow
 

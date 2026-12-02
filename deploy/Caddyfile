@@ -1,0 +1,19 @@
+# Caddy gets and renews the https certificate (Let's Encrypt) for this domain by itself.
+# The domain is APP_DOMAIN in deploy/.env. Ports 80 and 443 must be open and the domain's
+# DNS record must point to this server.
+{$APP_DOMAIN} {
+	root * /var/www/html/public
+
+	encode zstd gzip
+
+	request_body {
+		max_size 10MB
+	}
+
+	header -Server
+
+	# PHP requests go straight to PHP-FPM, so Laravel sees the visitor's real IP address and
+	# knows the connection is https. That is why no TRUSTED_PROXIES setting is needed.
+	php_fastcgi app:9000
+	file_server
+}

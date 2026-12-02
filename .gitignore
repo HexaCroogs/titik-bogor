@@ -15,6 +15,7 @@ Thumbs.db
 .env.*
 !.env.example
 mobile/env/dev.json
+mobile/env/prod.json
 
 # Firebase config (injected, never committed)
 google-services.json
