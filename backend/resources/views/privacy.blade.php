@@ -87,6 +87,7 @@
         <li>Posisi check-in yang lebih dari 90 hari dibulatkan sehingga hanya menunjukkan area kira-kira 1 km.</li>
         <li>Notifikasi yang sudah dibaca dihapus setelah 90 hari.</li>
         <li>Token perangkat yang tidak aktif selama 60 hari dihapus.</li>
+        <li>Data pendaftaran yang belum dikonfirmasi dengan kode dari email dihapus setelah 24 jam. Akun baru dibuat setelah kodenya benar.</li>
     </ul>
 
     <h2>Kendalimu</h2>

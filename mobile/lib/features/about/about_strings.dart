@@ -10,7 +10,7 @@ abstract final class AboutStrings {
   static const creditsMapBody =
       'Peta, jalan, dan data tempat ngopi berasal dari OpenStreetMap, '
       'dan tersedia di bawah lisensi Open Database License (ODbL).';
-  static const creditsMapAttribution = '© kontributor OpenStreetMap';
+  static const creditsMapAttribution = '\u00A9 kontributor OpenStreetMap';
   static const creditsMapLink = 'openstreetmap.org/copyright';
   static const creditsMapUrl = 'https://www.openstreetmap.org/copyright';
 
@@ -36,7 +36,7 @@ abstract final class AboutStrings {
   static const licensesButton = 'Lihat semua lisensi';
 
   // Privacy policy
-  static const privacyUpdated = 'Berlaku sejak 2 Desember 2026';
+  static const privacyUpdated = 'Berlaku sejak 4 Desember 2026';
   static const privacyIntro =
       'Titik Bogor membantumu menemukan tempat ngopi di Bogor dan mengumpulkan poin dari check-in. '
       'Halaman ini menjelaskan data apa yang kami simpan, untuk apa, dan apa yang bisa kamu lakukan.';
@@ -44,6 +44,7 @@ abstract final class AboutStrings {
   static const privacyDataHeading = 'Data yang kami simpan';
   static const privacyDataBullets = [
     'Akun: nama, username, email, dan password. Password disimpan dalam bentuk hash, jadi tidak bisa kami baca.',
+    'Kode verifikasi: kode 6 digit untuk memverifikasi email dan mengatur ulang password. Kode disimpan dalam bentuk hash dan berlaku 15 menit.',
     'Check-in: tempat, waktu, posisi (lintang dan bujur) serta akurasi GPS dari ponselmu, dan tanda apakah ponselmu melaporkan lokasi palsu.',
     'Ulasan dan rating yang kamu tulis.',
     'Poin, badge, dan notifikasi di dalam aplikasi.',
@@ -77,6 +78,7 @@ abstract final class AboutStrings {
     'Gambar peta diambil dari penyedia peta (lihat halaman Kredit). Penyedia peta bisa melihat alamat IP dan area peta yang kamu buka.',
     'Untuk menghitung rute, titik awal dan tujuan dikirim lewat server kami ke OpenRouteService.',
     'Notifikasi push diantar oleh Firebase Cloud Messaging (Google) memakai token perangkatmu.',
+    'Email berisi kode verifikasi dikirim lewat Gmail (Google), sehingga Google memproses alamat emailmu dan isi pesan itu.',
     'Tombol "Buka di Google Maps" membuka aplikasi lain di ponselmu. Data yang kamu bagikan di sana tunduk pada kebijakan aplikasi itu.',
   ];
 
@@ -86,12 +88,13 @@ abstract final class AboutStrings {
     'Posisi check-in yang lebih dari 90 hari dibulatkan sehingga hanya menunjukkan area kira-kira 1 km.',
     'Notifikasi yang sudah dibaca dihapus setelah 90 hari.',
     'Token perangkat yang tidak aktif selama 60 hari dihapus.',
+    'Data pendaftaran yang belum dikonfirmasi dengan kode dari email dihapus setelah 24 jam. Akun baru dibuat setelah kodenya benar.',
   ];
 
   static const privacyRightsHeading = 'Kendalimu';
   static const privacyRightsBullets = [
     'Ubah nama dan username di Profil, tab Edit profil.',
-    'Ubah password di Profil, tab Keamanan.',
+    'Ubah password di Profil, tab Keamanan. Jika lupa, pakai "Lupa password?" di halaman masuk.',
     'Hapus akun di Profil, tab Keamanan. Akunmu dan seluruh datanya dihapus permanen dan tidak bisa dikembalikan.',
   ];
 

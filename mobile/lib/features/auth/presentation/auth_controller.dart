@@ -5,6 +5,8 @@ import '../../../core/storage/token_storage.dart';
 import '../../push/presentation/push_registration.dart';
 import '../data/app_user.dart';
 import '../data/auth_repository.dart';
+import '../data/email_code_repository.dart';
+import 'verify_prompt.dart';
 
 /// Who is signed in: `null` means signed out.
 ///
@@ -37,25 +39,47 @@ class AuthController extends AsyncNotifier<AppUser?> {
     state = AsyncData(user);
   }
 
+  /// Step one of signing up. The server emails a code; nobody is signed in and no account
+  /// exists until [confirmRegistration] succeeds.
   Future<void> register({
     required String name,
     required String username,
     required String email,
     required String password,
   }) async {
-    final user = await ref.read(authRepositoryProvider).register(
+    await ref.read(authRepositoryProvider).register(
           name: name,
           username: username,
           email: email,
           password: password,
         );
+    // The code screen counts down the "send again" button from now.
+    ref.read(verifyPromptProvider.notifier).codeSent();
+  }
+
+  /// Step two: the right code makes the account, and the router moves on to the home screen.
+  Future<void> confirmRegistration({required String email, required String code}) async {
+    final user = await ref.read(authRepositoryProvider).confirmRegistration(email: email, code: code);
     state = AsyncData(user);
   }
+
+  Future<void> resendRegistrationCode(String email) {
+    return ref.read(authRepositoryProvider).resendRegistrationCode(email);
+  }
+
+  /// Checks the emailed code. On success the user is verified and the app moves on.
+  Future<void> verifyEmail(String code) async {
+    final user = await ref.read(emailCodeRepositoryProvider).verifyEmail(code);
+    state = AsyncData(user);
+  }
+
+  Future<void> resendVerification() => ref.read(emailCodeRepositoryProvider).resendVerification();
 
   Future<void> logout() async {
     // Take this phone off the account while the token still works.
     await ref.read(pushRegistrationProvider).unregister();
     await ref.read(authRepositoryProvider).logout();
+    ref.read(verifyPromptProvider.notifier).reset();
     state = const AsyncData(null);
   }
 
@@ -70,6 +94,7 @@ class AuthController extends AsyncNotifier<AppUser?> {
     // The server already removed this account's phones with the account.
     await ref.read(pushRegistrationProvider).forget();
     await ref.read(tokenStorageProvider).clear();
+    ref.read(verifyPromptProvider.notifier).reset();
     state = const AsyncData(null);
   }
 

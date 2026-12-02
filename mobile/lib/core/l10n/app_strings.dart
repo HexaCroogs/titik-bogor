@@ -19,6 +19,7 @@ abstract final class AppStrings {
   static const loginButton = 'Masuk';
   static const noAccount = 'Belum punya akun?';
   static const registerLink = 'Daftar';
+  static const forgotLink = 'Lupa password?';
 
   // Register
   static const registerTitle = 'Buat akun';
@@ -215,6 +216,11 @@ abstract final class AppStrings {
   static const offlineBody = 'Periksa koneksi internetmu, lalu coba lagi.';
   static const checkInErrorTitle = 'Terjadi kesalahan';
   static const checkInErrorBody = 'Check-in belum berhasil. Coba lagi.';
+  static const emailNotVerifiedTitle = 'Verifikasi email dulu';
+  static const emailNotVerifiedBody =
+      'Check-in baru bisa dipakai setelah emailmu terverifikasi. Masukkan kode 6 digit dari emailmu.';
+  static const emailNotVerifiedError = 'Verifikasi emailmu dulu sebelum menulis ulasan.';
+  static const verifyEmailButton = 'Verifikasi email';
   static const backToPlace = 'Kembali';
   static const findOtherPlace = 'Cari tempat lain';
 
@@ -280,4 +286,36 @@ abstract final class AppStrings {
       'Akunmu dan seluruh datanya dihapus permanen dan tidak bisa dikembalikan. '
       'Masukkan password untuk konfirmasi.';
   static const cancel = 'Batal';
+
+  // Email code (verify email, forgot password)
+  static const codeLabel = 'Kode 6 digit';
+  static const codeHint = '123456';
+  static const codeInvalid = 'Kode terdiri dari 6 digit';
+  static const resendCode = 'Kirim ulang kode';
+  static String resendIn(int seconds) => 'Kirim ulang kode ($seconds dtk)';
+  static const codeResent = 'Kode baru sudah dikirim. Cek emailmu.';
+
+  static const verifyTitle = 'Verifikasi email';
+  static String verifyBody(String email) =>
+      'Kami mengirim kode 6 digit ke $email. Masukkan kode itu di bawah. Cek juga folder spam.';
+  static const verifyButton = 'Verifikasi';
+  static const registerCodeTitle = 'Konfirmasi email';
+  static String registerCodeBody(String email) =>
+      'Kami mengirim kode 6 digit ke $email. Akunmu dibuat setelah kodenya benar. Cek juga folder spam.';
+  static const registerCodeButton = 'Buat akun';
+  static const registerCodeWrongEmail = 'Salah alamat email? Kembali, ubah emailnya, lalu daftar lagi.';
+  static const accountCreated = 'Akun dibuat. Selamat datang!';
+  static const verifyLogout = 'Keluar';
+  static const verifyWrongEmail = 'Salah alamat email? Keluar, lalu daftar lagi dengan email yang benar.';
+  static const verifyDone = 'Email terverifikasi';
+
+  static const forgotTitle = 'Lupa password';
+  static const forgotBody =
+      'Masukkan email akunmu. Kami kirim kode 6 digit untuk membuat password baru.';
+  static const forgotButton = 'Kirim kode';
+  static const resetTitle = 'Password baru';
+  static const resetBody =
+      'Jika emailnya terdaftar, kode 6 digit sudah dikirim. Masukkan kode itu dan password barumu.';
+  static const resetButton = 'Simpan password';
+  static const passwordReset = 'Password diubah. Silakan masuk dengan password barumu.';
 }

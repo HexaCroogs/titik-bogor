@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -46,14 +48,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       _error = null;
     });
 
+    final email = _email.text.trim();
+
     try {
       await ref.read(authControllerProvider.notifier).register(
             name: _name.text.trim(),
             username: _username.text.trim(),
-            email: _email.text.trim(),
+            email: email,
             password: _password.text,
           );
-      // On success the router redirects to the home screen.
+
+      // The code is on its way. The account is made when it is entered.
+      if (mounted) unawaited(context.push('/register/verify', extra: email));
     } on ApiError catch (e) {
       if (mounted) setState(() => _error = e);
     } finally {

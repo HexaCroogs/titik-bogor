@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\MeCheckInController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\PasswordResetController;
+use App\Http\Controllers\Api\V1\RegistrationController;
 use App\Http\Controllers\Api\V1\ReviewController;
 use App\Http\Middleware\RequireVerifiedEmail;
 use App\Http\Middleware\TrackLastSeen;
@@ -23,7 +24,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', HealthController::class);
 
 Route::prefix('auth')->group(function () {
-    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:auth');
+    // Signing up takes two steps: details + emailed code, then the code. The account is made
+    // by the second step only.
+    Route::post('/register', [RegistrationController::class, 'register'])->middleware('throttle:auth');
+    Route::post('/register/confirm', [RegistrationController::class, 'confirm'])->middleware('throttle:10,1,register-confirm');
+    Route::post('/register/resend', [RegistrationController::class, 'resend'])->middleware('throttle:3,1,register-resend');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
