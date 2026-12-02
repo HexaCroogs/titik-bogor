@@ -76,6 +76,9 @@ bash deploy.sh                 # builds and starts everything; the first build t
 Then, still in `~/titik-bogor/deploy`:
 
 ```bash
+# the four categories and the badges (safe to run again; it never switches a badge on or off)
+docker compose exec -u www-data app php artisan db:seed --force
+
 # the cafes (from backend/database/data/cafes.csv)
 docker compose exec -u www-data app php artisan cafes:import
 

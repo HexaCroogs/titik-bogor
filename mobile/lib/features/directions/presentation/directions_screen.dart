@@ -18,6 +18,7 @@ import '../../../core/widgets/app_header.dart';
 import '../../../core/widgets/app_segmented.dart';
 import '../../cafes/data/cafe_models.dart';
 import '../../cafes/presentation/cafe_map_providers.dart';
+import '../../cafes/presentation/widgets/cafe_pin.dart';
 import '../../location/data/location_service.dart';
 import '../../location/presentation/location_controller.dart';
 import '../data/route_models.dart';
@@ -234,12 +235,10 @@ class _DirectionsScreenState extends ConsumerState<DirectionsScreen> {
                     markers: [
                       Marker(
                         point: destination,
-                        width: 40,
-                        height: 40,
-                        alignment: Alignment.topCenter,
-                        child: const Center(
-                          child: Text('\u{1F4CD}', style: TextStyle(fontSize: 32)),
-                        ),
+                        width: CafePins.width,
+                        height: CafePins.height,
+                        alignment: CafePins.markerAlignment,
+                        child: CafePin(slug: cafe.category.slug, label: cafe.name),
                       ),
                       if (dot != null)
                         Marker(

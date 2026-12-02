@@ -68,6 +68,10 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # The map pins (one picture per category; the 2.0x and 3.0x folders hold the sharper copies).
+  assets:
+    - assets/pins/
+
   fonts:
     - family: Fraunces
       fonts:
