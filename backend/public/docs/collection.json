@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Titik Bogor API",
-        "_postman_id": "23169a8f-1537-492b-b5b4-972d35b315be",
+        "_postman_id": "009b9a46-03d3-4759-895d-712e04437280",
         "description": "REST API for the Titik Bogor cafe discovery and check-in app.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -584,7 +584,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"driving\"}"
+                            "raw": "{\"lat\":-89,\"lng\":-179,\"mode\":\"walking\"}"
                         },
                         "description": "The route from a point (usually the user's position) to an active cafe, calculated by OpenRouteService and cached briefly. `points` are `[latitude, longitude]` pairs, in order from start to finish; `bbox` is `[west, south, east, north]`. Walking is refused beyond 10 km (straight line)."
                     },
