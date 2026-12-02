@@ -138,6 +138,29 @@ Restore into the running database (this replaces what is in it):
 docker compose exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < ~/backups/FILE.dump
 ```
 
+### Send email (verification and "forgot password" codes)
+
+The app emails a 6-digit code when somebody signs up or forgets their password. The plain way that needs no own domain is Gmail:
+
+1. Make a new Gmail account just for the app (for example `titikbogor.app@gmail.com`). Do not use your personal one.
+2. In that account turn on 2-Step Verification, then make an app password (Google Account, Security, 2-Step Verification, App passwords). Google shows 16 letters once. Treat it like a password: it never goes in git or in a chat.
+3. On the server:
+   ```bash
+   cd ~/titik-bogor/deploy
+   nano .env
+   ```
+   Fill in `MAIL_USERNAME` (the Gmail address), `MAIL_PASSWORD` (the 16 letters, without spaces) and `MAIL_FROM_ADDRESS` (the same Gmail address). Save with Ctrl+O, Enter, Ctrl+X.
+4. Restart, so the app and the queue worker read the new settings, and send yourself a test:
+   ```bash
+   docker compose up -d --force-recreate app worker
+   docker compose exec -u www-data app php artisan mail:test you@example.com
+   ```
+   It must end with "Sent". Check the inbox and the spam folder.
+
+Gmail allows about 500 emails a day for a normal account, which is plenty for now. Move to a real mail service on your own domain before many people use the app (see the backlog).
+
+If `mail:test` says the connection failed, the server may block outgoing mail ports: tell me the exact message.
+
 ### Switch on push notifications
 
 1. Copy the Firebase service account file to the server (from PowerShell on your PC):

@@ -7,12 +7,15 @@ use App\Http\Controllers\Api\V1\CafeRouteController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CheckInController;
 use App\Http\Controllers\Api\V1\DeviceController;
+use App\Http\Controllers\Api\V1\EmailVerificationController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\LeaderboardController;
 use App\Http\Controllers\Api\V1\MeCheckInController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\NotificationController;
+use App\Http\Controllers\Api\V1\PasswordResetController;
 use App\Http\Controllers\Api\V1\ReviewController;
+use App\Http\Middleware\RequireVerifiedEmail;
 use App\Http\Middleware\TrackLastSeen;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +27,17 @@ Route::prefix('auth')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+
+    // "Forgot password": a code by email, then a new password. The last part of each limit is
+    // a name, so these limits are not shared with other routes.
+    Route::post('/password/forgot', [PasswordResetController::class, 'forgot'])->middleware('throttle:5,1,password-forgot');
+    Route::post('/password/reset', [PasswordResetController::class, 'reset'])->middleware('throttle:10,1,password-reset');
+
+    // Proving the email address works. Open to unverified users, of course.
+    Route::middleware(['auth:sanctum', 'active'])->group(function () {
+        Route::post('/email/resend', [EmailVerificationController::class, 'resend'])->middleware('throttle:3,1,email-resend');
+        Route::post('/email/verify', [EmailVerificationController::class, 'verify'])->middleware('throttle:10,1,email-verify');
+    });
 });
 
 Route::middleware(['auth:sanctum', 'active', TrackLastSeen::class])->group(function () {
@@ -55,12 +69,12 @@ Route::middleware(['auth:sanctum', 'active', TrackLastSeen::class])->group(funct
             ->middleware('throttle:routes');
         Route::post('/{id}/check-ins', [CheckInController::class, 'store'])
             ->whereNumber('id')
-            ->middleware('throttle:checkins');
+            ->middleware([RequireVerifiedEmail::class, 'throttle:checkins']);
         Route::get('/{id}/reviews', [ReviewController::class, 'index'])->whereNumber('id');
         // Writing, editing and deleting reviews share one limit per user (see config/reviews.php).
         Route::post('/{id}/reviews', [ReviewController::class, 'store'])
             ->whereNumber('id')
-            ->middleware('throttle:'.config('reviews.writes_per_minute').',1');
+            ->middleware([RequireVerifiedEmail::class, 'throttle:'.config('reviews.writes_per_minute').',1']);
     });
 
     Route::prefix('notifications')->group(function () {
@@ -72,7 +86,7 @@ Route::middleware(['auth:sanctum', 'active', TrackLastSeen::class])->group(funct
 
     Route::put('/reviews/{id}', [ReviewController::class, 'update'])
         ->whereNumber('id')
-        ->middleware('throttle:'.config('reviews.writes_per_minute').',1');
+        ->middleware([RequireVerifiedEmail::class, 'throttle:'.config('reviews.writes_per_minute').',1']);
     Route::delete('/reviews/{id}', [ReviewController::class, 'destroy'])
         ->whereNumber('id')
         ->middleware('throttle:'.config('reviews.writes_per_minute').',1');

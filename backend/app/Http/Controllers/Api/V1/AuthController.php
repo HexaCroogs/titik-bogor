@@ -8,10 +8,12 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\MeResource;
 use App\Models\User;
+use App\Services\Auth\EmailCodes;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
+use Throwable;
 
 /**
  * @group Authentication
@@ -27,7 +29,7 @@ class AuthController extends Controller
     /**
      * Register
      *
-     * Creates an account and signs the user in. Usernames and emails are stored in lowercase.
+     * Creates an account, signs the user in, and emails a 6-digit code to verify the address (see "Verify my email"). Until the email is verified the user can look around, but cannot check in or write reviews. Usernames and emails are stored in lowercase.
      *
      * @unauthenticated
      *
@@ -37,13 +39,20 @@ class AuthController extends Controller
      * @bodyParam password string required At least 8 characters, with letters and numbers. Example: secret-pass-123
      * @bodyParam device_name string A label for this device, shown with the token. Example: Pixel 8
      *
-     * @response 201 {"data":{"token":"1|abcdef123456","token_type":"Bearer","user":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","role":"user","total_points":0,"total_checkins":0,"created_at":"2026-11-03T10:00:00+00:00"}}}
+     * @response 201 {"data":{"token":"1|abcdef123456","token_type":"Bearer","user":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","email_verified":false,"role":"user","total_points":0,"total_checkins":0,"created_at":"2026-11-03T10:00:00+00:00"}}}
      * @response 422 {"message":"Data yang dikirim tidak valid.","code":"VALIDATION_FAILED","errors":{"username":["Username ini sudah dipakai."]}}
      * @response 429 {"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}
      */
-    public function register(RegisterRequest $request): JsonResponse
+    public function register(RegisterRequest $request, EmailCodes $codes): JsonResponse
     {
         $user = User::create($request->safe()->only(['name', 'username', 'email', 'password']));
+
+        try {
+            $codes->send($user->email, EmailCodes::VERIFY);
+        } catch (Throwable $e) {
+            // Signing up must work even when the mail server is down. The app offers "send the code again".
+            report($e);
+        }
 
         return $this->tokenResponse($user, $request->validated('device_name'), 201);
     }
@@ -59,7 +68,7 @@ class AuthController extends Controller
      * @bodyParam password string required Example: secret-pass-123
      * @bodyParam device_name string A label for this device, shown with the token. Example: Pixel 8
      *
-     * @response 200 {"data":{"token":"2|abcdef123456","token_type":"Bearer","user":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","role":"user","total_points":0,"total_checkins":0,"created_at":"2026-11-03T10:00:00+00:00"}}}
+     * @response 200 {"data":{"token":"2|abcdef123456","token_type":"Bearer","user":{"id":1,"name":"Muhammad Fauzan","username":"fauzan_ngopi","email":"fauzan@example.com","email_verified":false,"role":"user","total_points":0,"total_checkins":0,"created_at":"2026-11-03T10:00:00+00:00"}}}
      * @response 401 {"message":"Email atau password salah.","code":"INVALID_CREDENTIALS"}
      * @response 403 {"message":"Akun ini dinonaktifkan.","code":"ACCOUNT_DISABLED"}
      * @response 429 {"message":"Terlalu banyak percobaan. Coba lagi nanti.","code":"TOO_MANY_REQUESTS"}

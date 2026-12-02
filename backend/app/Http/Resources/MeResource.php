@@ -24,6 +24,7 @@ class MeResource extends JsonResource
             'name' => $this->name,
             'username' => $this->username,
             'email' => $this->email,
+            'email_verified' => $this->hasVerifiedEmail(),
             'role' => $this->role->value,
             'total_points' => $this->total_points,
             'total_checkins' => $this->total_checkins,
