@@ -129,18 +129,25 @@ void main() {
     await pumpApp(tester, repository);
     await signUp(tester);
 
-    await tester.tap(find.byKey(const Key('resend')));
-    await tester.pump();
-    await tester.pump();
-
-    expect(repository.resentTo, ['test@example.com']);
-    expect(find.text(AppStrings.codeResent), findsOneWidget);
+    // A code went out a moment ago, so the button is still counting down.
     expect(tester.widget<TextButton>(find.byKey(const Key('resend'))).onPressed, isNull);
 
     // The clock runs out.
     await tester.pump(const Duration(seconds: 61));
 
     expect(tester.widget<TextButton>(find.byKey(const Key('resend'))).onPressed, isNotNull);
+
+    await tester.tap(find.byKey(const Key('resend')));
+    await tester.pump();
+    await tester.pump();
+
+    expect(repository.resentTo, ['test@example.com']);
+    expect(find.text(AppStrings.codeResent), findsOneWidget);
+
+    // And now it waits again.
+    expect(tester.widget<TextButton>(find.byKey(const Key('resend'))).onPressed, isNull);
+
+    await tester.pump(const Duration(seconds: 61));
   });
 
   testWidgets('the form still shows the server errors and stays on the form', (tester) async {
